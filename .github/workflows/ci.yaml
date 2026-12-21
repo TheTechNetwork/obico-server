@@ -726,10 +726,14 @@ jobs:
           from lib.detection_model import darknet_ready, onnx_ready
           print("darknet_ready", darknet_ready, "onnx_ready", onnx_ready)
           assert darknet_ready, "the darknet backend failed to load"'
-          docker run --rm "${TAG}" python3 -c '
-          import importlib.metadata as m
-          got = m.version("onnxruntime-gpu")
-          assert got == "1.19.2", f"onnxruntime-gpu is {got}, not the pinned 1.19.2"
+          # The expected version is read from the base Dockerfile's pin, so a
+          # Renovate bump there cannot leave this check behind.
+          want="$(grep -oE 'onnxruntime-gpu==[0-9.]+' ml_api/Dockerfile.base_amd64 | head -n 1 | cut -d= -f3)"
+          test -n "${want}"
+          docker run --rm -e WANT="${want}" "${TAG}" python3 -c '
+          import importlib.metadata as m, os
+          got, want = m.version("onnxruntime-gpu"), os.environ["WANT"]
+          assert got == want, f"onnxruntime-gpu is {got}, not the pinned {want}"
           print("onnxruntime-gpu", got)'
 
       # Every image this project ships must agree on the OpenCV major: the

@@ -2,14 +2,19 @@
 # Cuda image with cuDNN dev version libraries, required to compile darknet
 # Building Darknet-cuda-cudnn image
 # -----------------------------------------------------------------------------
-FROM nvcr.io/nvidia/cuda:11.4.3-cudnn8-devel-ubuntu20.04 as darknet_builder
+# CUDA 12 / cuDNN 9 on Ubuntu 24.04 (Python 3.12): the CUDA 11.4 / Ubuntu 20.04
+# base carried Python 3.8, which is end-of-life.
+FROM nvcr.io/nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04@sha256:24c8e3581ea6330038b0d374920721983312627f8adbfcf390bdb4b399d280ed AS darknet_builder
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
 # Lock darknet version for reproducibility
 RUN git clone https://github.com/AlexeyAB/darknet && cd darknet && git checkout 59c86222c5387bffd9108a21885f80e980ece234
-# compile GPU version
+# compile GPU version. CUDA 12 dropped compute_35, darknet's default first
+# target: build Maxwell through Blackwell, plus PTX for anything newer.
 RUN cd darknet \
+  && sed -i '/^ARCH=/,/^$/{/^ARCH=/!{/^\s*-gencode/d}}' Makefile \
+  && sed -i 's/^ARCH=.*/ARCH= -gencode arch=compute_52,code=sm_52 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_75,code=sm_75 -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=[sm_120,compute_120]/' Makefile \
   && sed -i 's/GPU=0/GPU=1/' Makefile \
   && sed -i 's/CUDNN=0/CUDNN=1/' Makefile \
   && sed -i 's/CUDNN_HALF=0/CUDNN_HALF=1/' Makefile \
@@ -25,12 +30,16 @@ RUN cd darknet \
 # Cuda image with cuDNN runtime (smaller) without dev packages
 # Output: GPU + CPU image
 # -----------------------------------------------------------------------------
-FROM nvcr.io/nvidia/cuda:11.4.3-cudnn8-runtime-ubuntu20.04 as ml_api_base_amd64
+FROM nvcr.io/nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04@sha256:ac55d124da4882b497f732d8dfd9a702d5447a5f29d08d56da6f64f0a1eb34bc AS ml_api_base_amd64
 
 COPY --from=darknet_builder /darknet /darknet
 
 WORKDIR /app
-RUN apt update && apt install --no-install-recommends -y ca-certificates python3-pip wget
+RUN apt update && apt install --no-install-recommends -y ca-certificates python3-venv wget
+# Ubuntu 24.04's Python is externally managed (PEP 668): install into a venv,
+# first on PATH, so `pip` and `python3` here and in ml_api/Dockerfile use it.
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
 RUN pip install --upgrade pip
 # opencv pinned at the last 4.x that bounds numpy on both sides. The published
 # base holds OpenCV 4.9, whose wheel declares a numpy floor with no ceiling —
@@ -38,15 +47,10 @@ RUN pip install --upgrade pip
 # fixes that without leaving the major every deployment is already running.
 # The wheel is abi3, which is why one version serves the other bases too.
 #
-# onnxruntime-gpu is pinned at what an unpinned install already resolves to,
-# which is the only claim being made here. It does not settle the open
-# question: from 1.19 these wheels target CUDA 12 while this base is CUDA
-# 11.4, so a session on CUDAExecutionProvider may well fail on real hardware.
-# Importing the module succeeds either way, so no CI job can see that, and
-# darknet is the GPU backend this image actually uses (lib/detection_model.py
-# tries it first). Answering it needs a GPU. Pinning at least makes the next
-# change to this dependency an explicit diff instead of a silent resolve.
-RUN pip install opencv_python_headless==4.12.0.88 onnxruntime-gpu==1.19.2
+# onnxruntime-gpu wheels since 1.19 target CUDA 12 and cuDNN 9, which this base
+# now is, so CUDAExecutionProvider and the base agree. Only a GPU can prove a
+# session runs on it; CI checks that the wheel imports.
+RUN pip install opencv_python_headless==4.12.0.88 onnxruntime-gpu==1.32.0
 
 ADD requirements.txt .
 RUN pip install -r requirements.txt

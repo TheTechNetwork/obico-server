@@ -8,9 +8,9 @@
 # alone serves inference. The result is an order of magnitude smaller and builds
 # without an NVIDIA toolchain.
 #
-# Python 3.8 mirrors the runtime of the CUDA base image (Ubuntu 20.04). Keep it
+# Python 3.12 mirrors the runtime of the CUDA base image (Ubuntu 24.04). Keep it
 # in lockstep with that base and with the pinned inference dependencies below.
-FROM python:3.8-slim
+FROM python:3.12-slim-trixie@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
 
 # libgomp1: OpenMP runtime required by ONNX Runtime.
 # libglib2.0-0: shared object required by opencv-python-headless.
@@ -24,7 +24,7 @@ WORKDIR /app
 # CPU inference stack: onnxruntime (not onnxruntime-gpu) and the headless OpenCV
 # build (no GUI/X11 dependencies). Both pinned to releases with wheels for amd64 and
 # aarch64 at this Python — opencv ships one abi3 wheel per architecture,
-# onnxruntime a cp38 one. The opencv version matches what the three base
+# onnxruntime a cp312 one. The opencv version matches what the three base
 # Dockerfiles now pin, but those bases are built by hand and are not rebuilt
 # here, so until someone runs ml_api/scripts/build_base_images.sh the published
 # bases still carry 4.9. What holds across every variant meanwhile is the
@@ -33,7 +33,7 @@ WORKDIR /app
 # handing a numpy-1 ABI extension a numpy 2 to load.
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir \
-        onnxruntime==1.16.3 \
+        onnxruntime==1.32.0 \
         opencv-python-headless==4.12.0.88
 
 COPY requirements.txt ./

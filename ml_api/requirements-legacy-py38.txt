@@ -1,0 +1,11 @@
+# Jetson JetPack 4 only (Dockerfile.base_arm64): NVIDIA's onnxruntime-gpu wheel
+# for that platform exists for Python 3.8 alone, and 3.8 is end-of-life. These
+# are the newest releases that still install on 3.8; they do not get every fix
+# the main requirements.txt carries. Retire this file with the JetPack 4 image.
+flask==3.0.3
+gunicorn==23.0.0
+newrelic==11.5.0
+requests==2.32.4
+sentry_sdk[flask]==2.43.0
+Flask-Compress==1.15
+backoff==2.2.1
