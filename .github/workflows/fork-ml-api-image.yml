@@ -144,6 +144,7 @@ jobs:
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ env.IMAGE }}:ci-test
+          output-format: table
           fail-build: true
           severity-cutoff: critical
           only-fixed: true
