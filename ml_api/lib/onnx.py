@@ -28,11 +28,22 @@ class OnnxNet:
             providers = ['CPUExecutionProvider']
             provider_options = None
 
+        # An explicit thread count stops ONNX Runtime pinning threads to CPUs,
+        # which fails (pthread_setaffinity_np EINVAL) in containers limited to
+        # a subset of the host's CPUs. ML_API_THREADS overrides; the default is
+        # the CPUs this process may run on.
+        onnxruntime.disable_telemetry_events()
+        sess_options = onnxruntime.SessionOptions()
+        sess_options.intra_op_num_threads = int(
+            os.environ.get('ML_API_THREADS') or len(os.sched_getaffinity(0)))
+
         if provider_options is None:
-            self.session = onnxruntime.InferenceSession(onnx_path, providers=providers)
+            self.session = onnxruntime.InferenceSession(
+                onnx_path, sess_options=sess_options, providers=providers)
         else:
             self.session = onnxruntime.InferenceSession(
                 onnx_path,
+                sess_options=sess_options,
                 providers=providers,
                 provider_options=provider_options,
             )
