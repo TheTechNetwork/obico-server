@@ -9,7 +9,7 @@
 # neither. l4t-jetpack is the full SDK container and is the documented place to
 # compile against JetPack 6; its size does not reach the published image because
 # only /darknet is copied out of it.
-FROM nvcr.io/nvidia/l4t-jetpack:r36.4.0 AS darknet_builder_jetson_jp6
+FROM nvcr.io/nvidia/l4t-jetpack:r36.4.0@sha256:34ccf0f3b63c6da9eee45f2e79de9bf7fdf3beda9abfd72bbf285ae9d40bb673 AS darknet_builder_jetson_jp6
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
@@ -57,7 +57,7 @@ RUN cd darknet \
 # board. The major version is the part that has to agree — a JetPack 5 board
 # (CUDA 11.4) or a JetPack 4.6 one (CUDA 10.2) cannot load it, which is why the
 # JetPack 4.6 base is a separate file rather than a tag on this one.
-FROM nvcr.io/nvidia/l4t-cuda:12.6.11-runtime AS ml_api_base_jetson_jp6
+FROM nvcr.io/nvidia/l4t-cuda:12.6.11-runtime@sha256:49853e9fe2a0305efa51fcbb3426eea1bca658085f2d26bb40347711434849b1 AS ml_api_base_jetson_jp6
 
 COPY --from=darknet_builder_jetson_jp6 /darknet /darknet
 

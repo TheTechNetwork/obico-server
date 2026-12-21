@@ -48,7 +48,7 @@ jobs:
       short_sha: ${{ steps.ver.outputs.short_sha }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Full history so the commit date and any tags are available for
           # versioning.
@@ -133,7 +133,7 @@ jobs:
             runner: ubuntu-24.04-arm
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         # Versioning moved to the version job, so a shallow checkout of HEAD is
         # enough to build the image.
 
@@ -148,7 +148,7 @@ jobs:
         run: sh .github/scripts/stage_frontend.sh
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
         with:
           # The container driver keeps its own registry config, so the daemon's
           # mirror setting would not reach it. mirror.gcr.io is a pull-through
@@ -160,7 +160,7 @@ jobs:
               mirrors = ["mirror.gcr.io"]
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -174,7 +174,7 @@ jobs:
       # first. Annotations belong to that index too.
       - name: Docker labels
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         with:
           images: ${{ needs.version.outputs.ns }}/obico-${{ matrix.name }}
           # No tag is minted here: this build pushes by digest.
@@ -187,7 +187,7 @@ jobs:
 
       - name: Build and push by digest
         id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: ${{ matrix.context }}
           file: ${{ matrix.file }}
@@ -252,7 +252,7 @@ jobs:
           touch "/tmp/digests/${DIGEST#sha256:}"
 
       - name: Upload digest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: digests-${{ matrix.name }}-${{ steps.platform.outputs.pair }}
           path: /tmp/digests/*
@@ -299,7 +299,7 @@ jobs:
             platforms: linux/amd64,linux/arm64
     steps:
       - name: Download digests
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           # Prefix match: a future image whose name prefixes another's would
           # collect its digests too. The count check below catches it, but the
@@ -309,7 +309,7 @@ jobs:
           merge-multiple: true
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
         with:
           # The container driver keeps its own registry config, so the daemon's
           # mirror setting would not reach it. mirror.gcr.io is a pull-through
@@ -321,7 +321,7 @@ jobs:
               mirrors = ["mirror.gcr.io"]
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -329,7 +329,7 @@ jobs:
 
       - name: Docker metadata
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         env:
           # Annotate the index itself: the per-platform labels set during the
           # build are invisible on the tag users actually inspect. Custom
@@ -359,7 +359,7 @@ jobs:
       # and to anyone who checks, a missing signature is indistinguishable
       # from a tampered one.
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
 
       - name: Create the manifest list and push
         env:
@@ -563,10 +563,10 @@ jobs:
             # a user at it.
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
         with:
           # The container driver keeps its own registry config, so the daemon's
           # mirror setting would not reach it. mirror.gcr.io is a pull-through
@@ -578,7 +578,7 @@ jobs:
               mirrors = ["mirror.gcr.io"]
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -600,7 +600,7 @@ jobs:
       # list, this is not a copy of anything: nothing over there emits them.
       - name: Docker labels and annotations
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         env:
           # Annotate the index itself: the per-platform labels below are
           # invisible on the tag users actually inspect. Custom values have to
@@ -633,7 +633,7 @@ jobs:
       # up recommending that tag to users has to carry the same caveat.
       - name: Build and push by digest
         id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: ml_api
           file: ml_api/Dockerfile
@@ -727,7 +727,7 @@ jobs:
           echo "${DIGEST}" > "/tmp/single/${{ matrix.name }}"
 
       - name: Upload the digest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: single-${{ matrix.name }}
           path: /tmp/single/*
@@ -766,11 +766,11 @@ jobs:
     continue-on-error: ${{ matrix.best_effort || false }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Download the digest
         id: digest
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: single-${{ matrix.name }}
           path: /tmp/single
@@ -787,7 +787,7 @@ jobs:
           echo "digest=${digest}" >> "${GITHUB_OUTPUT}"
 
       - name: Log in to GHCR
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -798,7 +798,7 @@ jobs:
       # the note in build-single.
       - name: Docker tags
         id: meta
-        uses: docker/metadata-action@v5
+        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5
         with:
           images: ${{ needs.version.outputs.ns }}/obico-${{ matrix.name }}
           tags: |
@@ -815,10 +815,10 @@ jobs:
             type=raw,value=latest,enable=${{ github.ref_name == github.event.repository.default_branch && !startsWith(matrix.name, 'ml-api-jetson') }}
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 
       # Before any name exists. The build pushed by digest, so there is
       # something to sign and nothing anyone could pull yet — which matters
@@ -929,12 +929,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         # Only the working tree is packaged; the version comes from the version
         # job, so no history is needed.
 
       - name: Set up Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
         with:
           # Pin a version new enough to map Chart.yaml sources[0] to the
           # org.opencontainers.image.source OCI annotation on push (since 3.12).
@@ -947,7 +947,7 @@ jobs:
         # config file, which Helm's own registry login does not populate. Without
         # this the chart push would succeed but cosign would fail to push the
         # signature to GHCR unauthenticated.
-        uses: docker/login-action@v3
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -1055,14 +1055,14 @@ jobs:
       # likely causes of a signing failure to before the push rather than
       # after it.
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3
 
       # Ahead of the push for the same reason as cosign above: if this download
       # fails afterwards the chart is published carrying only the day-granular
       # CalVer, and the only immutable name it could be pinned by never
       # appears.
       - name: Set up ORAS
-        uses: oras-project/setup-oras@v1
+        uses: oras-project/setup-oras@22ce207df3b08e061f537244349aac6ae1d214f6 # v1
 
       - name: Package the chart
         run: helm package charts/obico

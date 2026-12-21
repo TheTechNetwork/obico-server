@@ -2,7 +2,7 @@
 
 # This will not use cuDNN because no headers included
 # should be compatible with Jetpack 4xx
-FROM nvcr.io/nvidia/l4t-tensorrt:r8.0.1-runtime as darknet_builder_jetson
+FROM nvcr.io/nvidia/l4t-tensorrt:r8.0.1-runtime@sha256:8f3ead547ecfd714b310c2be7786f382a4a523d5da1f5bee8737ff8b44bb29e5 as darknet_builder_jetson
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
@@ -26,7 +26,7 @@ RUN cd darknet \
   # && sed -i 's/CUDNN_HALF=1/CUDNN_HALF=0/' Makefile \
 
 # Output image will not have darknet compilation layers to make it smaller
-FROM nvcr.io/nvidia/l4t-tensorrt:r8.0.1-runtime as ml_api_base_jetson
+FROM nvcr.io/nvidia/l4t-tensorrt:r8.0.1-runtime@sha256:8f3ead547ecfd714b310c2be7786f382a4a523d5da1f5bee8737ff8b44bb29e5 as ml_api_base_jetson
 
 COPY --from=darknet_builder_jetson /darknet /darknet
 

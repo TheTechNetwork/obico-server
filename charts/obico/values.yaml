@@ -209,7 +209,7 @@ redis:
   image:
     repository: redis
     # renovate: datasource=docker depName=redis
-    tag: "8.8-alpine"
+    tag: "8.8-alpine@sha256:4b830f6ad71812b89ad3b7763b41db50258020b466deed3be33cfd60b40a0180"
     pullPolicy: IfNotPresent
   # -- External Redis URL, used when redis.enabled is false
   externalUrl: ""

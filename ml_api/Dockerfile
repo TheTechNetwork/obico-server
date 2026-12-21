@@ -1,5 +1,5 @@
 ARG IMAGE_TAG_SUFFIX=
-FROM thespaghettidetective/ml_api_base:1.4${IMAGE_TAG_SUFFIX}
+FROM thespaghettidetective/ml_api_base:1.4@sha256:563ca908eb82b33dcd51fc2a0f6b93e53ed4e8aa924fbc2ad41a220aeb854845${IMAGE_TAG_SUFFIX}
 
 RUN apt update && apt install -y curl
 

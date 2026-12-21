@@ -2,7 +2,7 @@
 # Cuda image with cuDNN dev version libraries, required to compile darknet
 # Building Darknet-cuda-cudnn image
 # -----------------------------------------------------------------------------
-FROM nvcr.io/nvidia/cuda:11.4.3-cudnn8-devel-ubuntu20.04 as darknet_builder
+FROM nvcr.io/nvidia/cuda:11.4.3-cudnn8-devel-ubuntu20.04@sha256:6a25ce9a21cf6f9e37bc09022e2177fd8bf6cfb8fca47400a1409f37252985ff as darknet_builder
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
@@ -25,7 +25,7 @@ RUN cd darknet \
 # Cuda image with cuDNN runtime (smaller) without dev packages
 # Output: GPU + CPU image
 # -----------------------------------------------------------------------------
-FROM nvcr.io/nvidia/cuda:11.4.3-cudnn8-runtime-ubuntu20.04 as ml_api_base_amd64
+FROM nvcr.io/nvidia/cuda:11.4.3-cudnn8-runtime-ubuntu20.04@sha256:7970b3b1f13167d9cf92506176f1cccdf651f36112ce55bf6826dc139444bbab as ml_api_base_amd64
 
 COPY --from=darknet_builder /darknet /darknet
 
