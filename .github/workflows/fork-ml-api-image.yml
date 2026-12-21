@@ -1,0 +1,109 @@
+# Fork: build the Obico ML API (CPU, ONNX) and publish it to
+# ghcr.io/thetechnetwork/obico-ml-api, following home-operations/containers:
+# a `rolling` tag plus one per commit (consumers pin the digest), rootless as
+# nobody, build provenance and an SBOM attested, a grype scan, and a smoke test
+# on a read-only root that runs a real detection.
+name: Fork ML API image
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ml_api/**
+      - .github/workflows/fork-ml-api-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fork-ml-api-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.repository_owner == 'TheTechNetwork'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    env:
+      IMAGE: ghcr.io/thetechnetwork/obico-ml-api
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,format=short
+            type=raw,value=rolling
+
+      - id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: ml_api
+          file: ml_api/Containerfile.fork
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          provenance: false
+          cache-from: type=gha,scope=obico-ml-api
+          cache-to: type=gha,mode=max,scope=obico-ml-api
+
+      - name: Smoke test (read-only root, rootless, real detection)
+        run: |
+          img=website/static/img/user-guides/spaghetti-examples
+          (cd "$img" && python3 -m http.server 8099 --bind 0.0.0.0 >/dev/null 2>&1 &)
+          docker run -d --name ml --read-only --tmpfs /tmp:rw --network host \
+            -e ML_API_TOKEN=ci-token -e ML_API_ALLOWED_HOSTS=127.0.0.1:8099 \
+            "${IMAGE}@${{ steps.build.outputs.digest }}"
+          test "$(docker exec ml id -u)" = 65534
+          ok=0
+          for i in $(seq 1 60); do [ "$(curl -fsS localhost:3333/hc/)" = ok ] && { ok=1; break; }; sleep 2; done
+          if [ "$ok" != 1 ]; then docker logs ml 2>&1 | tail -50; exit 1; fi
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'localhost:3333/p/?img=http://127.0.0.1:8099/11.png')" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer ci-token' 'localhost:3333/p/?img=http://169.254.169.254/')" = 403
+          out=$(curl -fsS -H 'Authorization: Bearer ci-token' 'localhost:3333/p/?img=http://127.0.0.1:8099/11.png')
+          echo "$out"
+          echo "$out" | grep -q '"failure"'
+
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+          format: spdx-json
+          output-file: sbom.spdx.json
+
+      - name: Attest SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          sbom-path: sbom.spdx.json
+          push-to-registry: true
+
+      - name: Scan for vulnerabilities
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          image: ${{ env.IMAGE }}@${{ steps.build.outputs.digest }}
+          fail-build: true
+          severity-cutoff: critical
+          only-fixed: true

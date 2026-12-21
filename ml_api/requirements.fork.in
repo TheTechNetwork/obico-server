@@ -1,0 +1,11 @@
+# Fork image (Containerfile.fork): CPU-only ONNX inference. Lock with:
+#   uv pip compile requirements.fork.in --python-version 3.14 --python-platform x86_64-manylinux_2_28 --generate-hashes -o requirements.fork.lock
+flask
+gunicorn
+requests
+sentry-sdk[flask]
+Flask-Compress
+backoff
+onnxruntime
+opencv-python-headless
+numpy

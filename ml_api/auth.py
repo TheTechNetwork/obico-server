@@ -1,16 +1,21 @@
+import hmac
 import os
 from functools import wraps
-from flask import Flask, request, Response
+from flask import request, Response
 
-ML_API_TOKEN=os.environ.get("ML_API_TOKEN")
+ML_API_TOKEN = os.environ.get("ML_API_TOKEN")
+
 
 def token_required(f):
     @wraps(f)
     def check_authorization(*args, **kwargs):
-        if request.headers.get("Authorization") == 'Bearer {}'.format(ML_API_TOKEN):
+        # Constant-time compare: a plain == leaks how many leading bytes of a
+        # guess were right through response timing.
+        expected = 'Bearer {}'.format(ML_API_TOKEN).encode()
+        given = (request.headers.get("Authorization") or '').encode()
+        if hmac.compare_digest(given, expected):
             return f()
-        else:
-            return Response(status=401)
+        return Response(status=401)
 
     @wraps(f)
     def passthru(*args, **kwargs):

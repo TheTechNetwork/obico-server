@@ -1,0 +1,61 @@
+# Fork image: the Obico failure-detection API, CPU-only ONNX inference.
+#
+# Built and published by .github/workflows/fork-ml-api-image.yml as
+# ghcr.io/thetechnetwork/obico-ml-api, following home-operations/containers:
+# pinned base digest, rootless as nobody (65534), catatonit as PID 1, runs on a
+# read-only root with tmpfs /tmp, model baked in and checksum-verified so the
+# container needs no network at startup.
+#
+# Differences from upstream Containerfile.cpu: current Python and dependencies
+# from a hash-locked file (requirements.fork.lock), no newrelic, constant-time
+# token check (auth.py) and an optional image-host allowlist
+# (ML_API_ALLOWED_HOSTS, server.py).
+
+FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# catatonit: init that reaps and forwards signals. libgomp1: OpenMP runtime
+# ONNX Runtime needs. libglib2.0-0: required by opencv-python-headless.
+# curl/ca-certificates only for the model fetch below.
+RUN apt-get update \
+    && apt-get install --no-install-recommends --assume-yes \
+        catatonit curl ca-certificates libgomp1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.fork.lock ./
+RUN pip install --require-hashes --requirement requirements.fork.lock
+# pip itself is not needed at runtime and carries its own advisories.
+RUN pip uninstall --yes pip
+
+# Model before the source copy, so code edits don't re-download it.
+COPY model/*.url model/*.sha256 /app/model/
+COPY scripts/fetch_verified.sh /usr/local/bin/fetch_verified
+RUN mkdir -p /model_cache/ml_api/onnx \
+    && fetch_verified "$(tr -d '\r' < model/model-weights.onnx.url)" \
+        /model_cache/ml_api/onnx/model-weights.onnx 50000000 \
+        "$(tr -d '\r' < model/model-weights.onnx.sha256)" \
+    && apt-get purge --assume-yes --auto-remove curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY auth.py deadline.py detect.py server.py wsgi.py /app/
+COPY lib /app/lib
+COPY model /app/model
+
+USER 65534:65534
+EXPOSE 3333
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s \
+    CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:3333/hc/',timeout=4).read()==b'ok' else 1)"
+
+# --timeout: the model loads at import, inside worker boot; gunicorn's 30 s
+# default would kill and respawn the worker forever on a slow box.
+# --worker-tmp-dir: the heartbeat file has to live on the tmpfs, since the
+# root is read-only.
+ENTRYPOINT ["/usr/bin/catatonit", "--"]
+CMD ["gunicorn", "--bind", "0.0.0.0:3333", "--workers", "1", "--timeout", "120", "--worker-tmp-dir", "/tmp", "wsgi"]

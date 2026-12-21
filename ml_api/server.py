@@ -4,6 +4,7 @@ import flask
 from flask_compress import Compress
 from flask import abort, make_response, request, jsonify
 from os import path, environ
+from urllib.parse import urlsplit
 import logging
 import sentry_sdk
 from sentry_sdk.integrations.flask import FlaskIntegration
@@ -43,6 +44,22 @@ status = dict()
 # SECURITY WARNING: don't run with debug turned on in production!
 app.config['DEBUG'] = environ.get('DEBUG') == 'True'
 
+# /p/ fetches whatever URL it is handed. When ML_API_ALLOWED_HOSTS is set
+# (comma-separated host or host:port), any other host is refused, so the
+# endpoint cannot be pointed at arbitrary internal services.
+ALLOWED_HOSTS = {h.strip().lower() for h in environ.get('ML_API_ALLOWED_HOSTS', '').split(',') if h.strip()}
+
+
+def _host_allowed(url):
+    if not ALLOWED_HOSTS:
+        return True
+    parts = urlsplit(url)
+    if parts.scheme not in ('http', 'https') or not parts.hostname:
+        return False
+    host = parts.hostname.lower()
+    return host in ALLOWED_HOSTS or (parts.port is not None and f'{host}:{parts.port}' in ALLOWED_HOSTS)
+
+
 model_dir = path.join(path.dirname(path.realpath(__file__)), 'model')
 net_main = load_net(path.join(model_dir, 'model.cfg'), path.join(model_dir, 'model.meta'))
 
@@ -80,6 +97,8 @@ def get_p():
         return jsonify(detections=[]), 503
 
     if 'img' in request.args:
+        if not _host_allowed(request.args['img']):
+            return jsonify(detections=[], message='Image host not allowed'), 403
         try:
             # Use longer timeout for Google Cloud Storage as it's slower
             if 'storage.googleapis.com' in request.args['img']:
