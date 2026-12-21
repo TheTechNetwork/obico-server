@@ -21,7 +21,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # catatonit: init that reaps and forwards signals. libgomp1: OpenMP runtime
 # ONNX Runtime needs. libglib2.0-0: required by opencv-python-headless.
 # curl/ca-certificates only for the model fetch below.
+# upgrade: the base is pinned by digest, so pick up Debian security fixes
+# released since that digest (Renovate moves the digest itself).
 RUN apt-get update \
+    && apt-get upgrade --assume-yes \
     && apt-get install --no-install-recommends --assume-yes \
         catatonit curl ca-certificates libgomp1 libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*

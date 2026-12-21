@@ -33,7 +33,8 @@ jobs:
             echo "main already contains upstream $latest"; exit 0
           fi
           title="Upstream release $latest is not merged into main"
-          if gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length' | grep -qv '^0$'; then
+          open=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length')
+          if [ "$open" != 0 ]; then
             echo "issue already open"; exit 0
           fi
           current=$(git describe --tags --abbrev=0 --match '[0-9][0-9][0-9][0-9].[0-9]*.[0-9]*' HEAD 2>/dev/null || echo none)

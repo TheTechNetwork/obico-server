@@ -92,13 +92,13 @@ jobs:
             "${IMAGE}:ci-test"
           test "$(docker exec ml id -u)" = 65534
           ok=0
-          for i in $(seq 1 60); do [ "$(curl -fsS localhost:3333/hc/)" = ok ] && { ok=1; break; }; sleep 2; done
+          for _ in $(seq 1 60); do [ "$(curl -fsS localhost:3333/hc/)" = ok ] && { ok=1; break; }; sleep 2; done
           if [ "$ok" != 1 ]; then docker logs ml 2>&1 | tail -50; exit 1; fi
           test "$(curl -s -o /dev/null -w '%{http_code}' 'localhost:3333/p/?img=http://127.0.0.1:8099/11.png')" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer ci-token' 'localhost:3333/p/?img=http://169.254.169.254/')" = 403
           out=$(curl -fsS -H 'Authorization: Bearer ci-token' 'localhost:3333/p/?img=http://127.0.0.1:8099/11.png')
           echo "$out"
-          echo "$out" | grep -q '"failure"'
+          grep -q '"failure"' <<<"$out"
 
       - id: build
         if: github.event_name != 'pull_request'
@@ -144,6 +144,7 @@ jobs:
         uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           image: ${{ env.IMAGE }}:ci-test
+          output-format: table
           fail-build: true
           severity-cutoff: critical
           only-fixed: true

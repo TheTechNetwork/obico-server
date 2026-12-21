@@ -1,0 +1,13 @@
+# Fork: grype config for ghcr.io/thetechnetwork/obico-ml-api (Containerfile.fork).
+ignore:
+  # FFmpeg 9.0.2 bundled inside the opencv-python-headless 5.1.0.95 wheel; the
+  # CVEs are fixed in FFmpeg 9.1, and no OpenCV wheel ships it yet (checked
+  # 2026-12-20). The ML API server never reaches FFmpeg: it decodes JPEG/PNG
+  # with cv2.imdecode and resizes; video I/O is only in detect.py, a CLI the
+  # image never runs. Keyed to 9.0.2 so the next OpenCV wheel (Renovate) is
+  # scanned in full — delete this rule then.
+  - package:
+      name: ffmpeg
+      version: 9.0.2
+      type: binary
+    reason: "Bundled in opencv-python-headless 5.1.0.95; FFmpeg code paths unreachable from the ML API server; no fixed wheel yet (2026-12-20)."
