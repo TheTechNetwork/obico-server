@@ -1,6 +1,7 @@
 # Fork: build the Obico ML API (CPU, ONNX) and publish it to
 # ghcr.io/thetechnetwork/obico-ml-api, following home-operations/containers:
-# a `rolling` tag plus one per commit (consumers pin the digest), rootless as
+# `rolling`, the upstream release it is built on (e.g. 2026.12.5) and one per
+# commit (consumers pin the digest), rootless as
 # nobody, build provenance and an SBOM attested, a grype scan, and a smoke test
 # on a read-only root that runs a real detection.
 name: Fork ML API image
@@ -34,6 +35,20 @@ jobs:
       IMAGE: ghcr.io/thetechnetwork/obico-ml-api
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - id: version
+        name: Find the upstream release this build is based on
+        run: |
+          # The fork carries none of upstream's tags; take them from upstream.
+          # Only release tags (YYYY.M.D), not ml-models-* and the like.
+          git fetch -q --no-tags https://github.com/TheSpaghettiDetective/obico-server.git \
+            '+refs/tags/*:refs/tags/*'
+          v=$(git describe --tags --abbrev=0 --match '[0-9][0-9][0-9][0-9].[0-9]*.[0-9]*' HEAD 2>/dev/null || true)
+          echo "upstream=$v" >> "$GITHUB_OUTPUT"
+          echo "Based on upstream ${v:-<no release tag>}"
+
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -45,6 +60,7 @@ jobs:
         with:
           images: ${{ env.IMAGE }}
           tags: |
+            type=raw,value=${{ steps.version.outputs.upstream }},enable=${{ steps.version.outputs.upstream != '' }}
             type=sha,format=short
             type=raw,value=rolling
 

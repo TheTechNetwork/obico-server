@@ -16,3 +16,14 @@ Changes from upstream:
 
 Run it on 127.0.0.1 or a private network with `ML_API_TOKEN` set: `/p/` fetches the URL
 it is given.
+
+## Tracking upstream
+
+Our work lives on `main` (the default branch). `release` is left as upstream had it:
+pushing to it would start upstream's own image workflows.
+
+- `.github/workflows/upstream-watch.yml` checks daily and opens an issue when upstream
+  publishes a release tag (`YYYY.M.D`) that `main` doesn't contain yet.
+- To take it: `git fetch https://github.com/TheSpaghettiDetective/obico-server.git tag <ver>`,
+  `git merge <ver>` on `main`, push. The image is then tagged `<ver>` as well as `rolling`
+  and the short commit SHA.

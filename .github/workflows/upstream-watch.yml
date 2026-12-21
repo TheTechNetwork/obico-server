@@ -1,0 +1,44 @@
+# Fork: tell us when upstream publishes a release that main doesn't have yet.
+# Opens one issue per release; the merge itself is done by hand (or by an
+# agent), because GITHUB_TOKEN cannot push upstream's workflow-file changes.
+name: Upstream watch
+
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    if: github.repository_owner == 'TheTechNetwork'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Compare main with upstream's newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: https://github.com/TheSpaghettiDetective/obico-server.git
+        run: |
+          git fetch -q --no-tags "$UPSTREAM" '+refs/tags/*:refs/tags/*'
+          latest=$(git tag --list '[0-9][0-9][0-9][0-9].[0-9]*.[0-9]*' | sort -V | tail -1)
+          test -n "$latest"
+          if git merge-base --is-ancestor "$latest" HEAD; then
+            echo "main already contains upstream $latest"; exit 0
+          fi
+          title="Upstream release $latest is not merged into main"
+          if gh issue list --state open --search "in:title \"$title\"" --json number --jq 'length' | grep -qv '^0$'; then
+            echo "issue already open"; exit 0
+          fi
+          current=$(git describe --tags --abbrev=0 --match '[0-9][0-9][0-9][0-9].[0-9]*.[0-9]*' HEAD 2>/dev/null || echo none)
+          gh issue create --title "$title" --body "main is on upstream **$current**; upstream released **$latest**.
+
+          Merge it: \`git fetch $UPSTREAM tag $latest && git merge $latest\` on main, check \`ml_api/\` still builds (Containerfile.fork, requirements.fork.lock), push. The image workflow then tags the build \`$latest\`.
+
+          Changes: https://github.com/TheSpaghettiDetective/obico-server/compare/$current...$latest"
