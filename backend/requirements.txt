@@ -1,5 +1,5 @@
 -i https://pypi.org/simple
-aiohttp==3.9.1; python_version >= '3.8'
+aiohttp==3.14.4; python_version >= '3.8'
 aiohttp-retry==2.9.1; python_version >= '3.7'
 aiosignal==1.4.0; python_version >= '3.9'
 amqp==5.4.1; python_version >= '3.10'
