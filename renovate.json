@@ -39,6 +39,23 @@
         "pip_requirements"
       ],
       "enabled": true
+    },
+    {
+      "description": "ml_api/Dockerfile builds on the ml_api base built in the same CI run (and per tag in the release workflow); its FROM composes the tag from IMAGE_TAG_SUFFIX, so a digest both breaks the reference and would pin the old published base.",
+      "matchFileNames": [
+        "ml_api/Dockerfile"
+      ],
+      "matchDepNames": [
+        "thespaghettidetective/ml_api_base"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "The chart's README is generated from values.yaml by helm-docs, which Renovate cannot run: a digest pin there always fails the 'generated README is current' check. Tags stay as they are; image versions still update.",
+      "matchFileNames": [
+        "charts/**"
+      ],
+      "pinDigests": false
     }
   ]
 }
