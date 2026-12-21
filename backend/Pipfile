@@ -76,7 +76,7 @@ instructor = "==1.5.1"
 google-api-python-client = "==2.159.0"
 google-auth = "==2.37.0"
 google-auth-httplib2 = "==0.2.0"
-setuptools = "==75.8.0"
+setuptools = "==84.1.0"
 # moonraker is shipped on PYTHONPATH (not pip-installed) in the web image and
 # in CI, and its file_manager imports this importlib.metadata backport
 # directly; the old hand-built web:base image provided it, so it must be
