@@ -8,11 +8,13 @@ EXPOSE 3333
 
 # The URL files and requirements come first, so a source edit does not
 # invalidate the pip layer or force a re-download of ~400MB of weights.
-COPY requirements.txt /app/
+COPY requirements.txt requirements-legacy-py38.txt /app/
 COPY model/*.url model/*.sha256 /app/model/
 COPY scripts/fetch_verified.sh /usr/local/bin/fetch_verified
+# A base on an old Python names its own requirements file in
+# ML_API_REQUIREMENTS (the JetPack 4 base: requirements-legacy-py38.txt).
 RUN pip install --no-cache-dir --upgrade pip \
- && pip install --no-cache-dir -r requirements.txt
+ && pip install --no-cache-dir -r "${ML_API_REQUIREMENTS:-requirements.txt}"
 
 # Each format is fetched only if this base can read it. The bases differ in
 # which inference backends they carry, and a weight file no backend can load is

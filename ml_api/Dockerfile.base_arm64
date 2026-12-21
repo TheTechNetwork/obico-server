@@ -61,7 +61,11 @@ RUN pip install --upgrade pip
 # version serves every base despite their different Python versions.
 RUN pip install opencv_python_headless==4.12.0.88
 
-ADD requirements.txt ./
-RUN pip install -r requirements.txt
+# Python 3.8 is end-of-life, but NVIDIA's onnxruntime-gpu wheel for JetPack 4
+# above exists for 3.8 only; this base installs the newest releases 3.8 can
+# still take, and tells ml_api/Dockerfile to do the same.
+ENV ML_API_REQUIREMENTS=requirements-legacy-py38.txt
+ADD requirements-legacy-py38.txt ./
+RUN pip install -r requirements-legacy-py38.txt
 
 EXPOSE 3333
