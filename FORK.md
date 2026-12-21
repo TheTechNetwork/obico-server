@@ -27,3 +27,14 @@ pushing to it would start upstream's own image workflows.
 - To take it: `git fetch https://github.com/TheSpaghettiDetective/obico-server.git tag <ver>`,
   `git merge <ver>` on `main`, push. The image is then tagged `<ver>` as well as `rolling`
   and the short commit SHA.
+
+## Dependencies
+
+Renovate (shared `unabandoned/renovate-config` preset) keeps `main` current; non-major
+updates automerge once CI is green. The frontend (Vue 2) is left out.
+
+- `backend/requirements.txt` is what the images and CI install, and what Renovate updates.
+  After merging an upstream release, regenerate both backend locks so they agree:
+  `cd backend && pipenv lock --python 3.12 && pipenv requirements > requirements.txt`.
+- `ml_api/requirements.fork.lock` (our image) is hash-locked; upstream's own ML image files
+  are not built here and Renovate leaves them alone.
