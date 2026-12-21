@@ -39,7 +39,7 @@ on:
   # while the other moves the checksum beside it — and without this nothing
   # would report the result.
   push:
-    branches: [master, release]
+    branches: [master, release, main]
     # The same list as above. Without it a merge touching only frontend/ would
     # start three base builds and four image builds, and the cost reasoning in
     # the comment above would quietly not apply to half the triggers.
