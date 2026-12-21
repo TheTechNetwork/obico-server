@@ -98,7 +98,7 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -H 'Authorization: Bearer ci-token' 'localhost:3333/p/?img=http://169.254.169.254/')" = 403
           out=$(curl -fsS -H 'Authorization: Bearer ci-token' 'localhost:3333/p/?img=http://127.0.0.1:8099/11.png')
           echo "$out"
-          echo "$out" | grep -q '"failure"'
+          grep -q '"failure"' <<<"$out"
 
       - id: build
         if: github.event_name != 'pull_request'
