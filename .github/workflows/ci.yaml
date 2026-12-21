@@ -79,7 +79,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # The import assertion decides which module names to import from a
       # directory listing, and the interesting cases (a wheel's sidecar
@@ -201,7 +201,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Helm
         uses: azure/setup-helm@v4
@@ -290,7 +290,7 @@ jobs:
       DATABASE_URL: sqlite:///obico_test.sqlite3
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -362,7 +362,7 @@ jobs:
             file: ml_api/Containerfile.cpu
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Pull Docker Hub through a mirror
         run: .github/scripts/use_registry_mirror.sh
@@ -623,7 +623,7 @@ jobs:
             runner: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Pull Docker Hub through a mirror
         run: .github/scripts/use_registry_mirror.sh
