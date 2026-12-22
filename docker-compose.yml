@@ -115,7 +115,7 @@ services:
 
   redis:
     restart: unless-stopped
-    image: redis:7.2-alpine
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     healthcheck:
       test: ["CMD", "redis-cli", "--raw", "incr", "ping" ]
       start_period: 15s
