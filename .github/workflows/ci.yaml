@@ -199,6 +199,9 @@ jobs:
           python3 .github/scripts/assert_probes_match_loaders.py ml_api/Dockerfile ml_api/lib
 
       - name: Pull Docker Hub through a mirror
+        # Restarts dockerd through systemd, which only GitHub-hosted runners
+        # have; on the self-hosted runners docker is a sidecar daemon.
+        if: runner.environment == 'github-hosted'
         run: .github/scripts/use_registry_mirror.sh
 
       - name: Fetch the image the negative tests run against
@@ -440,6 +443,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Pull Docker Hub through a mirror
+        # Restarts dockerd through systemd, which only GitHub-hosted runners
+        # have; on the self-hosted runners docker is a sidecar daemon.
+        if: runner.environment == 'github-hosted'
         run: .github/scripts/use_registry_mirror.sh
 
       # The checked-in frontend/builds is a release artifact: master's copy
@@ -703,6 +709,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Pull Docker Hub through a mirror
+        # Restarts dockerd through systemd, which only GitHub-hosted runners
+        # have; on the self-hosted runners docker is a sidecar daemon.
+        if: runner.environment == 'github-hosted'
         run: .github/scripts/use_registry_mirror.sh
 
       # Plain docker build, no buildx: the second build resolves the first
