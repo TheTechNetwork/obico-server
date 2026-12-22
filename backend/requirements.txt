@@ -95,7 +95,7 @@ ipdb==0.13.13; python_version >= '2.7' and python_version != '3.0' and python_ve
 ipython==9.19.1; python_version >= '3.11'
 ipython-pygments-lexers==1.2.0; python_version >= '3.11'
 jedi==0.20.2; python_version >= '3.10'
-jiter==0.5.0; python_version >= '3.8'
+jiter==0.21.0; python_version >= '3.8'
 jsonfield==3.2.0; python_version >= '3.10'
 jwcrypto==1.6.4; python_version >= '3.9'
 kombu[redis]==5.7.0; python_version >= '3.10'
