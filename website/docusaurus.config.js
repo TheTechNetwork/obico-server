@@ -10,12 +10,20 @@ module.exports = {
   trailingSlash: true,
   projectName: 'public',
   organizationName: 'Obico',
-  onBrokenLinks: 'throw',
+  // Blog posts and their images live outside this repo (deployed separately), so links to /blog
+  // are broken in a repo checkout; warn instead of failing.
+  onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'throw',
   favicon: '/img/favicon.png',
   themes: ['@docusaurus/theme-mermaid'],
   markdown: {
     mermaid: true,
+    hooks: {
+      // website/static/img/blogs is a symlink to ../../../../blogs_img, which only exists on the
+      // deploy host, so images under /img/blogs are missing in a repo checkout. Docusaurus 3.10
+      // fails the build on a missing image; warn instead.
+      onBrokenMarkdownImages: 'warn',
+    },
   },
   themeConfig: {
     announcementBar: {

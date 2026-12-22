@@ -252,7 +252,7 @@ jobs:
           touch "/tmp/digests/${DIGEST#sha256:}"
 
       - name: Upload digest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: digests-${{ matrix.name }}-${{ steps.platform.outputs.pair }}
           path: /tmp/digests/*
@@ -727,7 +727,7 @@ jobs:
           echo "${DIGEST}" > "/tmp/single/${{ matrix.name }}"
 
       - name: Upload the digest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: single-${{ matrix.name }}
           path: /tmp/single/*
@@ -934,13 +934,13 @@ jobs:
         # job, so no history is needed.
 
       - name: Set up Helm
-        uses: azure/setup-helm@v4
+        uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4.3.1
         with:
           # Pin a version new enough to map Chart.yaml sources[0] to the
           # org.opencontainers.image.source OCI annotation on push (since 3.12).
           # That annotation is what links the GHCR package to this repository and
           # keeps a later re-push from failing on a permission check.
-          version: v3.18.4
+          version: v3.22.2
 
       - name: Log in to GHCR (Docker config)
         # cosign (via go-containerregistry) reads credentials from the Docker
