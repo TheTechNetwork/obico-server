@@ -115,7 +115,8 @@ jobs:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.website == 'true'
     runs-on: thetechnetwork-runners
-    timeout-minutes: 15
+    # Nine locales at 2-3 minutes each on the self-hosted runners.
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: website
