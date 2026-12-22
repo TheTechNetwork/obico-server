@@ -365,7 +365,9 @@ jobs:
       - name: Fetch moonraker at the sha the image pins
         run: |
           set -euo pipefail
-          sha="$(grep -oE '[0-9a-f]{40}' backend/Dockerfile | head -n 1)"
+          # The moonraker checkout line only: a digest-pinned FROM line also holds
+          # 40-hex runs, so the first match in the file is not necessarily this.
+          sha="$(sed -n 's|^RUN git -C /moonraker checkout \([0-9a-f]\{40\}\)$|\1|p' backend/Dockerfile)"
           test -n "${sha}"
           git clone --quiet https://github.com/Arksine/moonraker.git "${RUNNER_TEMP}/moonraker"
           git -C "${RUNNER_TEMP}/moonraker" checkout --quiet "${sha}"
