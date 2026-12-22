@@ -4,7 +4,7 @@
 # -----------------------------------------------------------------------------
 # CUDA 12 / cuDNN 9 on Ubuntu 24.04 (Python 3.12): the CUDA 11.4 / Ubuntu 20.04
 # base carried Python 3.8, which is end-of-life.
-FROM nvcr.io/nvidia/cuda:12.8.1-cudnn-devel-ubuntu24.04@sha256:24c8e3581ea6330038b0d374920721983312627f8adbfcf390bdb4b399d280ed AS darknet_builder
+FROM nvcr.io/nvidia/cuda:12.9.2-cudnn-devel-ubuntu24.04@sha256:5a480db8cbf90098ca816d7e77f07ce5cb4c43353530b6a84915c2dd99c4e0b6 AS darknet_builder
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
@@ -30,7 +30,7 @@ RUN cd darknet \
 # Cuda image with cuDNN runtime (smaller) without dev packages
 # Output: GPU + CPU image
 # -----------------------------------------------------------------------------
-FROM nvcr.io/nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04@sha256:ac55d124da4882b497f732d8dfd9a702d5447a5f29d08d56da6f64f0a1eb34bc AS ml_api_base_amd64
+FROM nvcr.io/nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04@sha256:070f8f2672df1b05b84c0409a5fd1d54ddfd646e5b9d8dee7878131271b563fc AS ml_api_base_amd64
 
 COPY --from=darknet_builder /darknet /darknet
 
