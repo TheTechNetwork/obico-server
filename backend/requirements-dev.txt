@@ -2,4 +2,4 @@
 # site_specific_allauth_google_provider/tests.py imports pytest at module level even
 # though the suite runs under manage.py test.
 -r requirements.txt
-pytest==9.1.1
+pytest==9.2.0
