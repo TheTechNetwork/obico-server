@@ -20,7 +20,7 @@ blinker==1.9.0; python_version >= '3.9'
 brotli==1.2.1
 bson==0.5.10
 cachecontrol==0.15.0; python_version >= '3.10'
-cachetools==5.5.2; python_version >= '3.7'
+cachetools==8.0.5; python_version >= '3.7'
 cbor2==6.3.0; python_version >= '3.10'
 celery[redis]==5.7.0; python_version >= '3.10'
 certifi==2026.11.20; python_version >= '3.7'
