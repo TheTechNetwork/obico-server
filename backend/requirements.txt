@@ -42,7 +42,7 @@ discord-webhook==1.4.1; python_version >= '3.10' and python_version < '4.0'
 distro==1.9.0; python_version >= '3.6'
 dj-database-url==3.2.0; python_version >= '3.11'
 django==5.2.20; python_version >= '3.10'
-django-allauth[socialaccount]==65.21.1; python_version >= '3.11'
+django-allauth[socialaccount]==65.23.2; python_version >= '3.11'
 django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f
 django-cors-headers==4.9.0; python_version >= '3.9'
 django-crispy-forms==2.7; python_version >= '3.10'
