@@ -27,7 +27,7 @@
     "prism-react-renderer": "^2.0.0",
     "react": "18",
     "react-dom": "18",
-    "react-medium-image-zoom": "^4.3.5",
+    "react-medium-image-zoom": "^5.0.0",
     "url-loader": "^4.1.1"
   },
   "browserslist": {
