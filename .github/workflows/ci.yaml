@@ -71,7 +71,6 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
-      pull-requests: read
     outputs:
       scripts: ${{ steps.areas.outputs.scripts }}
       chart: ${{ steps.areas.outputs.chart }}
@@ -80,17 +79,23 @@ jobs:
       bases: ${{ steps.areas.outputs.bases }}
       website: ${{ steps.areas.outputs.website }}
     steps:
+      # Plain git rather than the gh CLI, which the self-hosted runner image
+      # does not ship. Full history so the PR's base commit is present.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
       - id: areas
         env:
-          GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
-          PR: ${{ github.event.pull_request.number }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
           if [ "$EVENT" != pull_request ]; then
             for a in scripts chart backend images bases website; do echo "$a=true"; done >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename')
+          files=$(git diff --name-only "$BASE...$HEAD")
           printf '%s\n' "$files"
           has() { if grep -qE "$1" <<<"$files"; then echo true; else echo false; fi; }
           # A change to this workflow or the scripts it runs checks everything.
