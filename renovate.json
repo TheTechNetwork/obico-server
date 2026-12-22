@@ -4,6 +4,7 @@
     "github>unabandoned/renovate-config"
   ],
   "forkProcessing": "enabled",
+  "rebaseWhen": "conflicted",
   "ignorePaths": [
     "frontend/**",
     "**/node_modules/**"
