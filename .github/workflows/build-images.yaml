@@ -940,7 +940,7 @@ jobs:
           # org.opencontainers.image.source OCI annotation on push (since 3.12).
           # That annotation is what links the GHCR package to this repository and
           # keeps a later re-push from failing on a permission check.
-          version: v3.18.4
+          version: v3.22.2
 
       - name: Log in to GHCR (Docker config)
         # cosign (via go-containerregistry) reads credentials from the Docker
