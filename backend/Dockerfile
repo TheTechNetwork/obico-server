@@ -3,7 +3,7 @@
 # thespaghettidetective/web:base image (which is Python 3.10 and caps Pillow
 # at 12.x). The steps mirror backend/Dockerfile.base so the two stay
 # equivalent.
-FROM python:3.12-alpine3.22
+FROM python:3.12-alpine3.22@sha256:a190708a2dec1bd18b1decb539f8e8f5407abaa9bf39cacda583f7f8c11db322
 
 WORKDIR /app
 EXPOSE 3334
