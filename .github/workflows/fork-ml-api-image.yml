@@ -28,7 +28,7 @@ concurrency:
 jobs:
   build:
     if: github.repository_owner == 'TheTechNetwork'
-    runs-on: thetechnetwork-runners
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write

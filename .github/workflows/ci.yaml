@@ -67,7 +67,7 @@ permissions:
 jobs:
   changes:
     name: Changed areas
-    runs-on: thetechnetwork-runners
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
@@ -128,7 +128,7 @@ jobs:
   website:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.website == 'true'
-    runs-on: thetechnetwork-runners
+    runs-on: ubuntu-latest
     # Nine locales at 2-3 minutes each on the self-hosted runners.
     timeout-minutes: 40
     defaults:
@@ -152,7 +152,7 @@ jobs:
   scripts:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.scripts == 'true'
-    runs-on: thetechnetwork-runners
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout
@@ -292,7 +292,7 @@ jobs:
   chart:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.chart == 'true'
-    runs-on: thetechnetwork-runners
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -374,7 +374,7 @@ jobs:
   backend-tests:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.backend == 'true'
-    runs-on: thetechnetwork-runners
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     services:
       # channels talks to redis for the websocket layer, and some of the api
@@ -464,7 +464,7 @@ jobs:
         # these four lines describe the two axes rather than four builds.
         include:
           - platform: amd64
-            runner: thetechnetwork-runners
+            runner: ubuntu-24.04
           - platform: arm64
             runner: ubuntu-24.04-arm
           - name: web
@@ -738,7 +738,7 @@ jobs:
             tag: 1.4-linux-amd64
             suffix: -linux-amd64
             rknn: absent
-            runner: thetechnetwork-runners
+            runner: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
