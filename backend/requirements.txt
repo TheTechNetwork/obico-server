@@ -146,7 +146,7 @@ django==5.2.20
     #   django-widget-tweaks
     #   djangorestframework
     #   jsonfield
-django-allauth==65.23.2
+django-allauth==65.23.3
     # via -r requirements.in
 django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f
     # via -r requirements.in
@@ -160,7 +160,7 @@ django-debug-toolbar==9.0.0
     # via -r requirements.in
 django-extensions==4.1
     # via -r requirements.in
-django-hijack==3.7.9
+django-hijack==3.9.0
     # via -r requirements.in
 django-ipware==9.0.1
     # via -r requirements.in
