@@ -1,7 +1,7 @@
 # -----------------------------------------------------------------------------
-# LEGACY amd64 base, for Maxwell and Pascal GPUs (GTX 9xx / 10xx, Tesla
-# M- and P-series). Deliberately held on CUDA 12: CUDA 13 dropped sm_52 and
-# sm_61, so Dockerfile.base_amd64 no longer builds for them. This file exists
+# LEGACY amd64 base, for Maxwell, Pascal and Volta GPUs (GTX 9xx / 10xx, Titan V,
+# Tesla M-, P- and V-series). Deliberately held on CUDA 12: CUDA 13 dropped
+# sm_52, sm_61 and sm_70, so Dockerfile.base_amd64 no longer builds for them. This file exists
 # so those cards keep a working image instead of the main base staying old
 # for their sake. Published as ml_api_base:1.4-linux-amd64-legacy; build the
 # inference image with IMAGE_TAG_SUFFIX=-linux-amd64-legacy. Held in

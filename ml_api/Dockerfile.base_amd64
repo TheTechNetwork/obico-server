@@ -5,18 +5,20 @@
 # CUDA 13 / cuDNN 9 on Ubuntu 24.04 (Python 3.12). Not the ubuntu26.04 CUDA
 # images: their Python is 3.14, and the pinned OpenCV 4.12 needs numpy <2.3,
 # which has no cp314 wheels. Maxwell and Pascal GPUs, which CUDA 13 dropped,
-# have their own base: Dockerfile.base_amd64_legacy.
+# (and Volta) have their own base: Dockerfile.base_amd64_legacy.
 FROM nvcr.io/nvidia/cuda:13.5.1-cudnn-devel-ubuntu24.04@sha256:4911635169eb95f61de7336c29d8cef4990505b423491c45c0a6c3518d8c37ef AS darknet_builder
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
 # Lock darknet version for reproducibility
 RUN git clone https://github.com/AlexeyAB/darknet && cd darknet && git checkout 59c86222c5387bffd9108a21885f80e980ece234
-# compile GPU version. CUDA 13 dropped Maxwell (sm_52) and Pascal (sm_61); those
-# are built by Dockerfile.base_amd64_legacy. Turing through Blackwell here, plus
-# PTX for anything newer.
+# compile GPU version. CUDA 13 dropped Maxwell (sm_52), Pascal (sm_61) and
+# Volta (sm_70); those are built by Dockerfile.base_amd64_legacy. Turing through
+# Blackwell here, plus PTX for anything newer. darknet's Makefile also appends
+# a Volta target whenever CUDNN_HALF is on, so that line goes too.
 RUN cd darknet \
   && sed -i '/^ARCH=/,/^$/{/^ARCH=/!{/^\s*-gencode/d}}' Makefile \
+  && sed -i '/^ARCH+= -gencode arch=compute_70,/d' Makefile \
   && sed -i 's/^ARCH=.*/ARCH= -gencode arch=compute_75,code=sm_75 -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=[sm_120,compute_120]/' Makefile \
   && sed -i 's/GPU=0/GPU=1/' Makefile \
   && sed -i 's/CUDNN=0/CUDNN=1/' Makefile \
