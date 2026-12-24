@@ -174,7 +174,7 @@ jobs:
       # first. Annotations belong to that index too.
       - name: Docker labels
         id: meta
-        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ needs.version.outputs.ns }}/obico-${{ matrix.name }}
           # No tag is minted here: this build pushes by digest.
@@ -329,7 +329,7 @@ jobs:
 
       - name: Docker metadata
         id: meta
-        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         env:
           # Annotate the index itself: the per-platform labels set during the
           # build are invisible on the tag users actually inspect. Custom
@@ -600,7 +600,7 @@ jobs:
       # list, this is not a copy of anything: nothing over there emits them.
       - name: Docker labels and annotations
         id: meta
-        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         env:
           # Annotate the index itself: the per-platform labels below are
           # invisible on the tag users actually inspect. Custom values have to
@@ -798,7 +798,7 @@ jobs:
       # the note in build-single.
       - name: Docker tags
         id: meta
-        uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ needs.version.outputs.ns }}/obico-${{ matrix.name }}
           tags: |
