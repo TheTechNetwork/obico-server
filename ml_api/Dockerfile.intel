@@ -42,7 +42,7 @@ RUN python3 -m pip install --no-cache-dir --upgrade pip \
     && python3 -m pip install --no-cache-dir \
         onnxruntime-openvino==1.24.1 \
         opencv-python-headless==4.12.0.88 \
-    && find /usr/local/lib/python3.12/site-packages/onnxruntime \
+    && find "$(python3 -c 'import os, onnxruntime; print(os.path.dirname(onnxruntime.__file__))')" \
         -type f -name '*.so*' -exec patchelf --clear-execstack {} + \
     && python3 -m pip install --no-cache-dir --requirement requirements.txt
 
