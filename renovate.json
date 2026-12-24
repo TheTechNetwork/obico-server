@@ -223,6 +223,24 @@
         "python"
       ],
       "allowedVersions": "<3.15"
+    },
+    {
+      "description": "Hold httpx at 0.28: firebase-admin (7.8.0) pins httpx==0.28.1 exactly (#114). Lift when firebase-admin moves.",
+      "matchPackageNames": [
+        "httpx"
+      ],
+      "allowedVersions": "<0.29"
+    },
+    {
+      "description": "rknn-toolkit-lite2 and the librknnrt runtime in ml_api/Dockerfile.base_rk3588 are one pair, and Renovate only sees the toolkit. It gets its own PR, and CI's pair check fails it until the runtime URL, size and sha256 are bumped to the same release on the same branch.",
+      "matchPackageNames": [
+        "rknn-toolkit-lite2"
+      ],
+      "groupName": null,
+      "separateMinorPatch": true,
+      "prBodyNotes": [
+        "Bump the librknnrt runtime in `ml_api/Dockerfile.base_rk3588` to the same release (commit URL, size floor, sha256) on this branch; CI's pair check fails until both match."
+      ]
     }
   ]
 }
