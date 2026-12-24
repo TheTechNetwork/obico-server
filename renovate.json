@@ -119,6 +119,27 @@
         "charts/**"
       ],
       "pinDigests": false
+    },
+    {
+      "description": "Hold openai below 3: openai 3 moved from httpx to httpx2, and JusPrin passes the OpenAI client an httpx.Client with its own JusPrinResponsesTransport (backend/app/jusprin/responses_transport.py). Lift when that transport is ported to httpx2.",
+      "matchPackageNames": [
+        "openai"
+      ],
+      "allowedVersions": "<3"
+    },
+    {
+      "description": "Hold priority below 2: twisted[http2] (via daphne/channels) requires priority>=1.1.0,<2.0. Lift when twisted allows 2.",
+      "matchPackageNames": [
+        "priority"
+      ],
+      "allowedVersions": "<2"
+    },
+    {
+      "description": "Hold python-dateutil below 3: celery 5.7 pins python-dateutil==2.9.0.post0. Lift when celery allows a newer one.",
+      "matchPackageNames": [
+        "python-dateutil"
+      ],
+      "allowedVersions": "<3"
     }
   ]
 }
