@@ -1,9 +1,12 @@
+import json
 import socket
 from unittest.mock import patch
 
 import requests
 import telebot.apihelper
 
+from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 from django.test import TestCase
 from django.test.utils import override_settings
 from rest_framework.serializers import ValidationError
@@ -12,11 +15,14 @@ from allauth.account.models import EmailAddress
 from django.contrib.sites.models import Site
 from django.core import mail
 
+from app.context_processors import settings_export
 from app.models import SiteSyndicate, User
 from app.models.syndicate_models import Syndicate
+from lib.pushbullet import Pushbullet, PushbulletError
 from notifications.handlers import handler
 from notifications.plugins.discord import DiscordNotificationPlugin
 from notifications.plugins.email import EmailNotificationPlugin
+from notifications.plugins.pushbullet import PushBulletNotificationPlugin
 from notifications.plugins.telegram import TelegramNotificationPlugin
 from notifications.plugins.twilio import TwillioNotificationPlugin
 
@@ -67,6 +73,62 @@ class TwilioNumberNormalizationTestCase(TestCase):
 
         mock_client_cls.return_value.messages.create.assert_called_once_with(
             body='test', to='+14155550132', from_='+15550100')
+
+
+class PushbulletTestCase(TestCase):
+
+    def setUp(self):
+        self.plugin = PushBulletNotificationPlugin()
+
+    def response(self, status_code=200, data=None):
+        resp = requests.Response()
+        resp.status_code = status_code
+        resp._content = json.dumps(data or {}).encode()
+        return resp
+
+    @patch('lib.pushbullet.requests.Session.request')
+    def test_validate_config_accepts_a_token_pushbullet_accepts(self, mock_request):
+        mock_request.return_value = self.response(data={'iden': 'user'})
+        self.assertEqual(self.plugin.validate_config({'access_token': ' token '}), {'access_token': 'token'})
+
+    @patch('lib.pushbullet.requests.Session.request')
+    def test_validate_config_rejects_a_token_pushbullet_rejects(self, mock_request):
+        mock_request.return_value = self.response(status_code=401)
+        with self.assertRaises(ValidationError):
+            self.plugin.validate_config({'access_token': 'bad'})
+
+    @override_settings(SITE_IS_PUBLIC=True)
+    @patch('lib.pushbullet.requests.Session.request')
+    def test_a_snapshot_is_pushed_as_a_file(self, mock_request):
+        mock_request.return_value = self.response()
+        self.plugin.call_pushbullet('token', 'title', 'body', 'https://obico/', 'https://obico/snapshot.jpg')
+        mock_request.assert_called_once_with('POST', 'https://api.pushbullet.com/v2/pushes', json={
+            'type': 'file', 'file_url': 'https://obico/snapshot.jpg', 'file_name': 'Snapshot.jpg',
+            'file_type': 'image/jpeg', 'title': 'title', 'body': 'body'})
+
+    @override_settings(SITE_IS_PUBLIC=True)
+    @patch('lib.pushbullet.requests.Session.request')
+    def test_a_push_pushbullet_refuses_raises(self, mock_request):
+        mock_request.return_value = self.response(status_code=400)
+        with self.assertRaises(PushbulletError):
+            self.plugin.call_pushbullet('token', 'title', 'body', 'https://obico/', '')
+
+    @patch('lib.pushbullet.requests.post')
+    @patch('lib.pushbullet.requests.Session.request')
+    def test_upload_does_not_send_the_token_to_the_storage_host(self, mock_request, mock_post):
+        mock_request.return_value = self.response(
+            data={'upload_url': 'https://storage/', 'file_url': 'https://dl/x.jpg', 'data': {'k': 'v'}})
+        self.assertEqual(Pushbullet('token').upload_file(b'jpg', 'x.jpg', 'image/jpeg'), 'https://dl/x.jpg')
+        mock_post.assert_called_once_with('https://storage/', data={'k': 'v'}, files={'file': b'jpg'})
+
+
+class SettingsExportTestCase(TestCase):
+
+    def test_exports_only_the_listed_settings(self):
+        exported = settings_export(None)['settings']
+        self.assertEqual(set(exported), set(settings.SETTINGS_EXPORT))
+        with self.assertRaises(ImproperlyConfigured):
+            exported['SECRET_KEY']
 
 
 class DiscordWebhookUrlTestCase(TestCase):

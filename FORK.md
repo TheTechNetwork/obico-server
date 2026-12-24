@@ -33,8 +33,12 @@ pushing to it would start upstream's own image workflows.
 Renovate (shared `unabandoned/renovate-config` preset) keeps `main` current; non-major
 updates automerge once CI is green. The frontend (Vue 2) is left out.
 
-- `backend/requirements.txt` is what the images and CI install, and what Renovate updates.
-  After merging an upstream release, regenerate both backend locks so they agree:
-  `cd backend && pipenv lock --python 3.12 && pipenv requirements > requirements.txt`.
+- `backend/requirements.txt` is what the images and CI install. It is a uv lock generated from
+  `backend/requirements.in`; the command is at the top of the lock. Don't generate it from the
+  Pipfile: that is upstream's, and still lists packages we dropped as abandoned (authy,
+  django-jstemplate, django-settings-export, ipdb, jsonfield, nplusone, oauth2client,
+  pushbullet.py, requests-toolbelt, six). After merging an upstream release, copy any package
+  upstream added to its Pipfile into `requirements.in`, regenerate the lock, and check that the
+  merge didn't bring back an import of a dropped one.
 - `ml_api/requirements.fork.lock` (our image) is hash-locked; upstream's own ML image files
   are not built here and Renovate leaves them alone.

@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 from django.conf import settings
 import base64
-from six.moves.urllib.parse import urlencode, quote
+from urllib.parse import urlencode, quote
 
 import importlib
 
