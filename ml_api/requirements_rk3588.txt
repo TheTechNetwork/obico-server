@@ -2,4 +2,4 @@
 # Pinned to match the librknnrt.so baked into Dockerfile.base_rk3588: the
 # toolkit and the runtime are one pair, and letting either float means the
 # next rebuild can pick up a mismatched half.
-rknn-toolkit-lite2==2.3.2
+rknn-toolkit-lite2==2.5.0
