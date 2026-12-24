@@ -176,6 +176,53 @@
         "ubuntu"
       ],
       "allowedVersions": "<26"
+    },
+    {
+      "description": "Python runtime upgrades come as their own PR, never inside the grouped non-major Docker or Actions updates: a new minor Python needs wheels for every dependency, and one missing breaks the whole group (#111).",
+      "matchPackageNames": [
+        "python",
+        "actions/python-versions"
+      ],
+      "groupName": "Python runtime"
+    },
+    {
+      "description": "Intel/OpenVINO image on Python <3.14: onnxruntime-openvino ships wheels only up to cp313. Lift when it ships cp314.",
+      "matchFileNames": [
+        "ml_api/Dockerfile.intel"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.14"
+    },
+    {
+      "description": "ML CPU image on Python 3.12, in lockstep with the CUDA base (Ubuntu 24.04's Python), as Containerfile.cpu says. OpenCV 4.12 also bounds numpy below 2.3, which has no cp314 wheels. Lift together with the CUDA base's Python.",
+      "matchFileNames": [
+        "ml_api/Containerfile.cpu"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.13"
+    },
+    {
+      "description": "Fork ML image on Python <3.15: onnxruntime 1.32 ships wheels only up to cp314. Lift when onnxruntime ships cp315.",
+      "matchFileNames": [
+        "ml_api/Containerfile.fork"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.15"
     }
   ]
 }
