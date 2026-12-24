@@ -309,7 +309,7 @@ class OctoPrintConsumer(WebsocketConsumer):
         if text_data:
             data = scrub_surrogates(json.loads(text_data))
         else:
-            data = bson.loads(bytes_data)
+            data = bson.decode(bytes_data)
 
         if 'janus' in data:
             channels.send_janus_to_web(
@@ -340,7 +340,7 @@ class OctoPrintConsumer(WebsocketConsumer):
     def printer_message(self, data):
         as_binary = data.get('as_binary', False)
         if as_binary:
-            self.send(text_data=None, bytes_data=bson.dumps(data))
+            self.send(text_data=None, bytes_data=bson.encode(data))
         else:
             self.send(text_data=json.dumps(data))
 

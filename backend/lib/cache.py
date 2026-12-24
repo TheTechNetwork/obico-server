@@ -183,7 +183,7 @@ def octoprinttunnel_http_response_set(ref, data,
 
     key = f"{TUNNEL_PREFIX}.{ref}"
     with BREDIS.pipeline() as pipe:
-        pipe.lpush(key, bson.dumps(data))
+        pipe.lpush(key, bson.encode(data))
         pipe.expire(key, expire_secs)
         pipe.execute()
 
@@ -195,7 +195,7 @@ def octoprinttunnel_http_response_get(ref, timeout_secs=TUNNEL_RSP_TIMEOUT_SECS)
     ret = BREDIS.blpop(key, timeout=timeout_secs)
     if ret is not None and ret[1] is not None:
         BREDIS.delete(key)
-        return bson.loads(ret[1])
+        return bson.decode(ret[1])
     return None
 
 

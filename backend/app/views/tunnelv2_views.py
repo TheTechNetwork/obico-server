@@ -527,7 +527,7 @@ def _tunnel_http_req_and_wait_for_resp(octoprinttunnel, path, method, req_header
         }
     )
     # The size of the message the printer's websocket consumer sends: send_msg_to_printer adds 'type'.
-    message_size = len(bson.dumps(dict(msg[1], type='printer.message')))
+    message_size = len(bson.encode(dict(msg[1], type='printer.message')))
     if message_size > WEBSOCKET_MAX_MESSAGE_SIZE:
         logger.info(f'Refused a {message_size}-byte tunnel request {method} {path} for printer {octoprinttunnel.printer.id}')
         return HttpResponse(TOO_LARGE_HTML, status=413)
