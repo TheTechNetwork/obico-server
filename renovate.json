@@ -15,6 +15,11 @@
     "frontend/**",
     "**/node_modules/**"
   ],
+  "pip-compile": {
+    "managerFilePatterns": [
+      "/(^|/)backend/requirements\\.txt$/"
+    ]
+  },
   "packageRules": [
     {
       "description": "Throttle CI load: one PR for all non-major Python dependencies updates instead of one each, so a wave of bumps costs one CI run. Majors stay separate.",
@@ -241,6 +246,16 @@
       "prBodyNotes": [
         "Bump the librknnrt runtime in `ml_api/Dockerfile.base_rk3588` to the same release (commit URL, size floor, sha256) on this branch; CI's pair check fails until both match."
       ]
+    },
+    {
+      "description": "backend/requirements.txt is a uv lock generated from backend/requirements.in, so pip-compile owns it: it bumps requirements.in and regenerates the lock in one PR. pip_requirements would bump a transitive pin on its own, which is what kept breaking (#114: jiter vs instructor, packaging vs kombu).",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchFileNames": [
+        "backend/requirements.txt"
+      ],
+      "enabled": false
     }
   ]
 }
