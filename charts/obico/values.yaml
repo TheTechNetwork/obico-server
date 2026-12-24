@@ -202,10 +202,13 @@ mlApi:
       cpu: "2"
 
 # -- Bundled Redis (Celery broker + Django Channels + cache)
+# @default -- see the redis.* rows below
 redis:
   # -- Deploy a minimal in-cluster Redis. Disable to use an external Redis.
   enabled: true
-  # -- Redis image (pinned; not tied to the chart appVersion)
+  # -- Redis image (pinned; not tied to the chart appVersion). The tag is kept
+  # out of the generated table so Renovate's tag bumps don't leave README.md stale.
+  # @default -- `redis`, tag pinned in values.yaml
   image:
     repository: redis
     # renovate: datasource=docker depName=redis
