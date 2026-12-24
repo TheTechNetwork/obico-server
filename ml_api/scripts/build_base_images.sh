@@ -28,6 +28,10 @@ VERSION_BASE=${PREFIX}/ml_api_base:${VERSION}
 echo Building $VERSION_BASE
 docker build --platform linux/amd64 -f Dockerfile.base_amd64 -t ${VERSION_BASE}-linux-amd64 .
 docker push ${VERSION_BASE}-linux-amd64
+# amd64 for Maxwell/Pascal GPUs: deliberately held on CUDA 12, which CUDA 13
+# dropped. Its own tag, outside the 1.4 manifest.
+docker build --platform linux/amd64 -f Dockerfile.base_amd64_legacy -t ${VERSION_BASE}-linux-amd64-legacy .
+docker push ${VERSION_BASE}-linux-amd64-legacy
 # arm64(jetson)
 docker build --platform linux/arm64 -f Dockerfile.base_arm64 -t ${VERSION_BASE}-linux-arm64 .
 docker push ${VERSION_BASE}-linux-arm64

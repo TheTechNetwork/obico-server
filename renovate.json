@@ -140,6 +140,42 @@
         "python-dateutil"
       ],
       "allowedVersions": "<3"
+    },
+    {
+      "description": "Legacy amd64 base, deliberately on CUDA 12 for Maxwell and Pascal GPUs (CUDA 13 dropped sm_52/sm_61). The main base, Dockerfile.base_amd64, is not held.",
+      "matchFileNames": [
+        "ml_api/Dockerfile.base_amd64_legacy"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "nvcr.io/nvidia/cuda"
+      ],
+      "allowedVersions": "<13"
+    },
+    {
+      "description": "Legacy amd64 base: onnxruntime-gpu 1.26 is the last PyPI build for CUDA 12; 1.27+ is built for CUDA 13.",
+      "matchFileNames": [
+        "ml_api/Dockerfile.base_amd64_legacy"
+      ],
+      "matchPackageNames": [
+        "onnxruntime-gpu"
+      ],
+      "allowedVersions": "<1.27"
+    },
+    {
+      "description": "RK3588 base, deliberately on Ubuntu 24.04: rknn-toolkit-lite2 ships wheels only up to cp312, and 26.04's Python is 3.14. Lift when Rockchip ships cp314 wheels.",
+      "matchFileNames": [
+        "ml_api/Dockerfile.base_rk3588"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ubuntu"
+      ],
+      "allowedVersions": "<26"
     }
   ]
 }
