@@ -152,7 +152,7 @@ jobs:
   scripts:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.scripts == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - name: Checkout
@@ -292,7 +292,7 @@ jobs:
   chart:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.chart == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -374,7 +374,7 @@ jobs:
   backend-tests:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.backend == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     services:
       # channels talks to redis for the websocket layer, and some of the api
@@ -739,6 +739,14 @@ jobs:
             suffix: -linux-amd64
             rknn: absent
             runner: ubuntu-24.04
+          # Maxwell and Pascal GPUs, which CUDA 13 dropped: the same image on a
+          # base deliberately held on CUDA 12 (see Dockerfile.base_amd64_legacy).
+          - name: cuda-legacy
+            file: ml_api/Dockerfile.base_amd64_legacy
+            tag: 1.4-linux-amd64-legacy
+            suffix: -linux-amd64-legacy
+            rknn: absent
+            runner: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -823,7 +831,7 @@ jobs:
       # and the downloaded weights in one go. The Jetson leg cannot be started
       # without Tegra drivers, so it imports what it can.
       - name: Assert the image starts and loads a model
-        if: matrix.name == 'cuda'
+        if: startsWith(matrix.name, 'cuda')
         env:
           TAG: obico-ml-api-${{ matrix.name }}:verify
         run: |
@@ -838,9 +846,10 @@ jobs:
       # session on CUDAExecutionProvider would start. Only a GPU can answer
       # that. What is checked is that the version installed is the pinned one.
       - name: Report which inference backends loaded
-        if: matrix.name == 'cuda'
+        if: startsWith(matrix.name, 'cuda')
         env:
           TAG: obico-ml-api-${{ matrix.name }}:verify
+          FILE: ${{ matrix.file }}
         run: |
           set -euo pipefail
           docker run --rm "${TAG}" python3 -c '
@@ -849,7 +858,7 @@ jobs:
           assert darknet_ready, "the darknet backend failed to load"'
           # The expected version is read from the base Dockerfile's pin, so a
           # Renovate bump there cannot leave this check behind.
-          want="$(grep -oE 'onnxruntime-gpu==[0-9.]+' ml_api/Dockerfile.base_amd64 | head -n 1 | cut -d= -f3)"
+          want="$(grep -oE 'onnxruntime-gpu==[0-9.]+' "${FILE}" | head -n 1 | cut -d= -f3)"
           test -n "${want}"
           docker run --rm -e WANT="${want}" "${TAG}" python3 -c '
           import importlib.metadata as m, os

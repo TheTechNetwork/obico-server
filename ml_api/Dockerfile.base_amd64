@@ -2,19 +2,24 @@
 # Cuda image with cuDNN dev version libraries, required to compile darknet
 # Building Darknet-cuda-cudnn image
 # -----------------------------------------------------------------------------
-# CUDA 12 / cuDNN 9 on Ubuntu 24.04 (Python 3.12): the CUDA 11.4 / Ubuntu 20.04
-# base carried Python 3.8, which is end-of-life.
-FROM nvcr.io/nvidia/cuda:12.9.2-cudnn-devel-ubuntu24.04@sha256:5a480db8cbf90098ca816d7e77f07ce5cb4c43353530b6a84915c2dd99c4e0b6 AS darknet_builder
+# CUDA 13 / cuDNN 9 on Ubuntu 24.04 (Python 3.12). Not the ubuntu26.04 CUDA
+# images: their Python is 3.14, and the pinned OpenCV 4.12 needs numpy <2.3,
+# which has no cp314 wheels. Maxwell and Pascal GPUs, which CUDA 13 dropped,
+# (and Volta) have their own base: Dockerfile.base_amd64_legacy.
+FROM nvcr.io/nvidia/cuda:13.5.1-cudnn-devel-ubuntu24.04@sha256:4911635169eb95f61de7336c29d8cef4990505b423491c45c0a6c3518d8c37ef AS darknet_builder
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install -y ca-certificates build-essential gcc g++ cmake git
 WORKDIR /
 # Lock darknet version for reproducibility
 RUN git clone https://github.com/AlexeyAB/darknet && cd darknet && git checkout 59c86222c5387bffd9108a21885f80e980ece234
-# compile GPU version. CUDA 12 dropped compute_35, darknet's default first
-# target: build Maxwell through Blackwell, plus PTX for anything newer.
+# compile GPU version. CUDA 13 dropped Maxwell (sm_52), Pascal (sm_61) and
+# Volta (sm_70); those are built by Dockerfile.base_amd64_legacy. Turing through
+# Blackwell here, plus PTX for anything newer. darknet's Makefile also appends
+# a Volta target whenever CUDNN_HALF is on, so that line goes too.
 RUN cd darknet \
   && sed -i '/^ARCH=/,/^$/{/^ARCH=/!{/^\s*-gencode/d}}' Makefile \
-  && sed -i 's/^ARCH=.*/ARCH= -gencode arch=compute_52,code=sm_52 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_75,code=sm_75 -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=[sm_120,compute_120]/' Makefile \
+  && sed -i '/^ARCH+= -gencode arch=compute_70,/d' Makefile \
+  && sed -i 's/^ARCH=.*/ARCH= -gencode arch=compute_75,code=sm_75 -gencode arch=compute_86,code=sm_86 -gencode arch=compute_89,code=sm_89 -gencode arch=compute_120,code=[sm_120,compute_120]/' Makefile \
   && sed -i 's/GPU=0/GPU=1/' Makefile \
   && sed -i 's/CUDNN=0/CUDNN=1/' Makefile \
   && sed -i 's/CUDNN_HALF=0/CUDNN_HALF=1/' Makefile \
@@ -30,7 +35,7 @@ RUN cd darknet \
 # Cuda image with cuDNN runtime (smaller) without dev packages
 # Output: GPU + CPU image
 # -----------------------------------------------------------------------------
-FROM nvcr.io/nvidia/cuda:12.9.2-cudnn-runtime-ubuntu24.04@sha256:070f8f2672df1b05b84c0409a5fd1d54ddfd646e5b9d8dee7878131271b563fc AS ml_api_base_amd64
+FROM nvcr.io/nvidia/cuda:13.5.1-cudnn-runtime-ubuntu24.04@sha256:a655819abc3a2bc27eeecc98cab0afb8f0bcca70bdf4a2fdad47d91430d740dc AS ml_api_base_amd64
 
 COPY --from=darknet_builder /darknet /darknet
 
@@ -47,9 +52,10 @@ RUN pip install --upgrade pip
 # fixes that without leaving the major every deployment is already running.
 # The wheel is abi3, which is why one version serves the other bases too.
 #
-# onnxruntime-gpu wheels since 1.19 target CUDA 12 and cuDNN 9, which this base
-# now is, so CUDAExecutionProvider and the base agree. Only a GPU can prove a
-# session runs on it; CI checks that the wheel imports.
+# onnxruntime-gpu on PyPI is a CUDA 13 build from 1.27, which this base now is,
+# so CUDAExecutionProvider and the base agree (on the CUDA 12 base they did
+# not). Only a GPU can prove a session runs on it; CI checks that the wheel
+# imports.
 RUN pip install opencv_python_headless==4.12.0.88 onnxruntime-gpu==1.32.0
 
 ADD requirements.txt .

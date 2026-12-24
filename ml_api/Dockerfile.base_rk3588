@@ -1,11 +1,19 @@
 # RK3588-specific base image (e.g. Turing Pi RK1)
 # No CUDA/TensorRT - uses Rockchip NPU via rknn-toolkit-lite2
 
-FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f as ml_api_base_rk3588
+# Deliberately 24.04, not 26.04: rknn-toolkit-lite2 ships wheels only up to
+# cp312, and 24.04's Python is 3.12 (26.04's is 3.14). Held below 26 in
+# renovate.json until Rockchip ships newer wheels.
+FROM ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 AS ml_api_base_rk3588
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install --no-install-recommends -y \
-    ca-certificates python3-pip wget curl
+    ca-certificates python3-venv wget curl
+# Ubuntu 24.04's Python is externally managed (PEP 668): install into a venv,
+# first on PATH, so `pip` and `python3` here and in ml_api/Dockerfile use it.
+# Same as the amd64 base.
+RUN python3 -m venv /opt/venv
+ENV PATH="/opt/venv/bin:${PATH}"
 
 # Pinned to a commit, not master: this runtime has to match the
 # rknn-toolkit-lite2 version in requirements_rk3588.txt, and a moving branch
