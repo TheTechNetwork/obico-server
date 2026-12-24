@@ -152,7 +152,7 @@ jobs:
   scripts:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.scripts == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     steps:
       - name: Checkout
@@ -292,7 +292,7 @@ jobs:
   chart:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.chart == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -374,7 +374,7 @@ jobs:
   backend-tests:
     needs: changes
     if: github.event_name != 'schedule' && needs.changes.outputs.backend == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     services:
       # channels talks to redis for the websocket layer, and some of the api

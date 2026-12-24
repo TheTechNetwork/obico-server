@@ -1,7 +1,7 @@
 # RK3588-specific base image (e.g. Turing Pi RK1)
 # No CUDA/TensorRT - uses Rockchip NPU via rknn-toolkit-lite2
 
-FROM ubuntu:22.04@sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f as ml_api_base_rk3588
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd as ml_api_base_rk3588
 
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt update && apt install --no-install-recommends -y \
