@@ -49,7 +49,6 @@ nplusone==1.0.0
 numpy==2.5.5
 oauth2client==4.1.3
 openai==2.54.0
-packaging==26.3
 phonenumbers==9.0.46
 pillow==13.0.0
 psycopg2-binary==2.9.13
