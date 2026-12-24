@@ -379,7 +379,6 @@ opentelemetry-semantic-conventions==0.67b2
     # via opentelemetry-sdk
 packaging==26.3
     # via
-    #   -r requirements.in
     #   django-safedelete
     #   incremental
     #   kombu
