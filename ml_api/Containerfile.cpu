@@ -10,7 +10,7 @@
 #
 # Python 3.12 mirrors the runtime of the CUDA base image (Ubuntu 24.04). Keep it
 # in lockstep with that base and with the pinned inference dependencies below.
-FROM python:3.12-slim-trixie@sha256:d348349087e79cfc52b4a3eda389c62ff9cee8f71f01cafb9e0f4e3e7eb70c14
+FROM python:3.14-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76
 
 # libgomp1: OpenMP runtime required by ONNX Runtime.
 # libglib2.0-0: shared object required by opencv-python-headless.
