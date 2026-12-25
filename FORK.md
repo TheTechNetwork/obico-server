@@ -45,3 +45,6 @@ updates automerge once CI is green. The frontend (Vue 2) is left out.
 - `website/package.json` uses Yarn `resolutions` to swap Docusaurus's abandoned `file-loader`,
   `url-loader` and `@svgr/webpack` for our `@unabandoned` forks. Drop an entry once Docusaurus
   stops asking for that package.
+  The other entries (`css-what`, `parse5`, `serialize-javascript`, `tinypool`, `uuid`,
+  `websocket-driver`) lift build tools past security advisories their parents' version ranges
+  still hold them under. Drop each one once its parents ask for a fixed version.
