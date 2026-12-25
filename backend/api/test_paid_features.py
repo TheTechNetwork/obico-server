@@ -357,6 +357,13 @@ class SmsTestMessageAnswerTestCase(TestCase):
         create.assert_not_called()
 
     @patch.dict('os.environ', {'TWILIO_ACCOUNT_SID': 'sid', 'TWILIO_AUTH_TOKEN': 'token', 'TWILIO_FROM_NUMBER': '+15550100'})
+    def test_a_failure_does_not_show_the_errors_own_text(self, create):
+        create.side_effect = RuntimeError('10.0.0.7 refused sid')
+        response = self.press_test({'phone_country_code': '+1', 'phone_number': '2025550123'})
+        self.assertEqual((response.status_code, response.json()['status']), (418, 'error'))
+        self.assertNotIn('10.0.0.7', response.content.decode())
+
+    @patch.dict('os.environ', {'TWILIO_ACCOUNT_SID': 'sid', 'TWILIO_AUTH_TOKEN': 'token', 'TWILIO_FROM_NUMBER': '+15550100'})
     def test_a_good_number_is_sent(self, create):
         response = self.press_test({'phone_country_code': '+1', 'phone_number': '2025550123'})
         self.assertEqual((response.status_code, response.json()['status']), (200, 'sent'))

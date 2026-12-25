@@ -16,9 +16,9 @@
         </div>
     {% else %}
     <div id="auth-div">
-        <p>Access Token: </p>
-        <p>Expires In: </p>
-        <p>Token Type: </p>
+        <p>Access Token: <span id="access-token"></span></p>
+        <p>Expires In: <span id="expires-in"></span></p>
+        <p>Token Type: <span id="token-type"></span></p>
     </div>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -40,10 +40,10 @@
                     );
                 }
 
-                var html = '<p>Access Token: ' + hashParams['access_token'] + '</p>';
-                html += '<p>Expires In: ' + hashParams['expires_in'] + '</p>';
-                html += '<p>Token Type: ' + hashParams['token_type'] + '</p>';
-                document.getElementById('auth-div').innerHTML = html;
+                // As text, never as HTML: the address can come from anyone
+                document.getElementById('access-token').textContent = hashParams['access_token'];
+                document.getElementById('expires-in').textContent = hashParams['expires_in'];
+                document.getElementById('token-type').textContent = hashParams['token_type'];
             }
         });
     </script>

@@ -33,7 +33,6 @@ asgiref==3.14.0
     #   daphne
     #   django
     #   django-allauth
-    #   django-cors-headers
 attrs==26.1.0
     # via
     #   aiohttp
@@ -44,9 +43,7 @@ autobahn==26.11.2
 automat==25.4.16
     # via twisted
 backoff==2.2.1
-    # via
-    #   -r requirements.in
-    #   langfuse
+    # via langfuse
 billiard==4.3.2
     # via celery
 brotli==1.2.1
@@ -118,10 +115,8 @@ django==6.1.4
     #   crispy-bootstrap4
     #   dj-database-url
     #   django-allauth
-    #   django-cors-headers
     #   django-crispy-forms
     #   django-debug-toolbar
-    #   django-extensions
     #   django-hijack
     #   django-ipware
     #   django-oauth-toolkit
@@ -136,15 +131,11 @@ django-allauth==65.23.3
     # via -r requirements.in
 django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f
     # via -r requirements.in
-django-cors-headers==4.9.0
-    # via -r requirements.in
 django-crispy-forms==2.7
     # via
     #   crispy-bootstrap4
     #   django-slick-reporting
 django-debug-toolbar==9.0.0
-    # via -r requirements.in
-django-extensions==4.1
     # via -r requirements.in
 django-hijack==3.9.0
     # via -r requirements.in

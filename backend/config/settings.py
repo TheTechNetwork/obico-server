@@ -76,7 +76,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django.contrib.sites',
-    'django_extensions',
     'django.contrib.humanize',
     'channels',
     'whitenoise.runserver_nostatic',
@@ -84,7 +83,6 @@ INSTALLED_APPS = [
     'simple_history',
     'widget_tweaks',
     'rest_framework',
-    'corsheaders',
     'safedelete',
     'qr_code',
     'app',  # app has to come before allauth for template override to work
@@ -109,7 +107,6 @@ MIDDLEWARE = [
     'app.middleware.TSDWhiteNoiseMiddleware',
     'app.middleware.TSDGZipMiddleware',
     'app.middleware.RefreshSessionMiddleware',
-    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'app.jusprin.middleware.jusprin_lang_middleware',
     'django.middleware.common.CommonMiddleware',

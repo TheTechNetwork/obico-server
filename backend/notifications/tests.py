@@ -1,4 +1,5 @@
 import json
+import smtplib
 import socket
 from datetime import datetime, timedelta
 from unittest.mock import patch
@@ -217,6 +218,36 @@ class EmailUnsubscribeHeadersTestCase(TestCase):
         self.assertIn(
             f'/unsubscribe_email/?unsub_token={self.user.unsub_token}&list=print_done>',
             message['List-Unsubscribe'])
+
+
+@override_settings(EMAIL_HOST='smtp.example.invalid')
+@patch('notifications.plugins.email.time.sleep')
+@patch('notifications.plugins.email.EmailMessage.send')
+class EmailRetryTestCase(TestCase):
+
+    def send(self):
+        from notifications.plugin import UserContext
+        user = UserContext(id=1, email='retry@example.invalid', syndicate_name='base', first_name='', last_name='',
+                           unsub_token='x', dh_balance=0, is_pro=True)
+        EmailNotificationPlugin()._send_email(
+            email='retry@example.invalid', subject='s', message='m', headers={}, attachments=None, user=user)
+
+    def test_a_dropped_connection_is_tried_again(self, send, sleep):
+        send.side_effect = [smtplib.SMTPServerDisconnected(), smtplib.SMTPResponseException(451, b'later'), 1]
+        self.send()
+        self.assertEqual((send.call_count, sleep.call_count), (3, 2))
+
+    def test_it_gives_up_after_three_tries(self, send, sleep):
+        send.side_effect = smtplib.SMTPServerDisconnected()
+        with self.assertRaises(smtplib.SMTPServerDisconnected):
+            self.send()
+        self.assertEqual((send.call_count, sleep.call_count), (3, 2))
+
+    def test_another_error_is_not_tried_again(self, send, sleep):
+        send.side_effect = smtplib.SMTPRecipientsRefused({})
+        with self.assertRaises(smtplib.SMTPRecipientsRefused):
+            self.send()
+        self.assertEqual(send.call_count, 1)
 
 
 @patch.dict('os.environ', {'TELEGRAM_BOT_TOKEN': '123456:test-bot-secret'})
