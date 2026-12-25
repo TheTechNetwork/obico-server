@@ -474,7 +474,9 @@ CHANNEL_LAYERS = {
     'default': {
         'BACKEND': 'channels_redis.core.RedisChannelLayer',
         'CONFIG': {
-            "hosts": [REDIS_URL],
+            # channels_redis waits for messages 5 seconds at a time. redis-py gives up on
+            # a read after 5 seconds by default, which would close every quiet websocket.
+            "hosts": [{"address": REDIS_URL, "socket_timeout": 15}],
             'capacity': 1500,
             'expiry': 60,
         },

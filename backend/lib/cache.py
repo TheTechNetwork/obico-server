@@ -9,14 +9,16 @@ from typing import List, Optional
 REDIS = redis.Redis.from_url(
     settings.REDIS_URL, encoding="utf-8", decode_responses=True)
 
-# for binary messages, decoding must be omitted
-BREDIS = redis.Redis.from_url(settings.REDIS_URL, decode_responses=False)
-
 # redis key prefix
 TUNNEL_PREFIX = "octoprinttunnel"
 
 # max wait time for response from plugin
 TUNNEL_RSP_TIMEOUT_SECS = 55  # Nginx in production has gateway timeout = 60s. Needs to be shorter than that
+
+# for binary messages, decoding must be omitted
+# octoprinttunnel_http_response_get waits this long for one read, so the read must not time out first.
+BREDIS = redis.Redis.from_url(
+    settings.REDIS_URL, decode_responses=False, socket_timeout=TUNNEL_RSP_TIMEOUT_SECS + 5)
 
 # drop unconsumed response from redis after this seconds
 TUNNEL_RSP_EXPIRE_SECS = 60
