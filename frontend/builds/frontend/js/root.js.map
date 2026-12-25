@@ -1,1 +1,1 @@
-{"version":3,"file":"root.js","sources":["../../../src/main.js"],"sourcesContent":["import mountVue from '@src/mount'\nimport { routes, components } from '@src/pages'\n\nmountVue(routes, components)\n"],"names":["mountVue","routes","components"],"mappings":"oDAGAA,EAASC,EAAQC,CAAU"}
+{"version":3,"file":"root.js","names":["mountVue","routes","components"],"sources":["../../../src/main.js"],"sourcesContent":["import mountVue from '@src/mount'\nimport { routes, components } from '@src/pages'\n\nmountVue(routes, components)\n"],"mappings":"A,0CAGAA,EAASC,EAAQC,CAAU"}

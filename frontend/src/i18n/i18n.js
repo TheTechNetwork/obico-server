@@ -50,11 +50,12 @@ const getCurrentLanguage = () => {
     return savedLanguage
   }
 
-  // Fall back to backend page context
-  const lang = language().replace(/_/g, '-');
+  // Fall back to backend page context, which has the whole Accept-Language header,
+  // such as "fr-FR,fr;q=0.9,en;q=0.8". The first language is the preferred one.
+  const lang = language().split(/[,;]/)[0].trim().replace(/_/g, '-');
   if (lang === 'zh') return 'zh-CN';
-  if (lang === 'zh_Hans' || lang === 'zh-Hans') return 'zh-CN';
-  if (lang === 'zh_Hant' || lang === 'zh-Hant') return 'zh-TW';
+  if (lang === 'zh-Hans') return 'zh-CN';
+  if (lang === 'zh-Hant') return 'zh-TW';
   return lang;
 };
 

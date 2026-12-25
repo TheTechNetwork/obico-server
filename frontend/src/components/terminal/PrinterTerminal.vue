@@ -171,6 +171,7 @@ export default {
   },
 
   created() {
+    // eslint-disable-next-line vue/no-mutating-props -- printerComm is a connection, not state
     this.printerComm.onTerminalFeedReceived = this.onNextTerminalFeed
     this.terminalSetup()
   },

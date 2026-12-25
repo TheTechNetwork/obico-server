@@ -2,7 +2,7 @@
 import assign from 'lodash/assign'
 import swal from '@src/lib/swal'
 import ifvisible from 'ifvisible'
-import pako from 'pako'
+import { ungzip } from 'pako'
 import { toArrayBuffer, sanitizeEventText } from '@src/lib/utils'
 import { clearPrinterTransientState } from '@src/lib/printer-transient-state'
 import i18n from '@src/i18n/i18n.js'
@@ -100,7 +100,7 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
       window.location.protocol.replace('http', 'ws') + '//' + window.location.host + self.wsUri
     )
     self.ws.onmessage = function (e) {
-      let msg = {}
+      let msg
       try {
         msg = JSON.parse(e.data)
       } catch (error) {
@@ -133,7 +133,7 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
     self.webrtcConnections.set(webcamName, webrtc);
 
     function parseJsonData(jsonData) {
-      let msg = {}
+      let msg
       try {
         msg = JSON.parse(jsonData)
       } catch (error) {
@@ -164,7 +164,7 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
           parseJsonData(maybeBin)
         } else {
           toArrayBuffer(maybeBin, (arrayBuffer) => {
-            parseJsonData(pako.ungzip(new Uint8Array(arrayBuffer), { to: 'string' }))
+            parseJsonData(ungzip(new Uint8Array(arrayBuffer), { toText: true }))
           })
         }
       }
