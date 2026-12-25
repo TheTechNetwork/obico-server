@@ -38,7 +38,7 @@ attrs==26.1.0
     #   aiohttp
     #   service-identity
     #   twisted
-autobahn==26.11.2
+autobahn==26.12.1
     # via daphne
 automat==25.4.16
     # via twisted
@@ -159,7 +159,7 @@ djangorestframework==3.18.3
     # via -r requirements.in
 dnspython==2.9.2
     # via pymongo
-docstring-parser==0.16
+docstring-parser==0.18.0
     # via instructor
 firebase-admin==7.8.0
     # via -r requirements.in
@@ -242,7 +242,7 @@ httpx2==2.18.2
     # via
     #   -r requirements.in
     #   openai
-hyperframe==6.2.0
+hyperframe==6.2.1
     # via h2
 hyperlink==21.0.0
     # via
@@ -280,7 +280,7 @@ langfuse==5.3.0
     # via -r requirements.in
 lazy-importer==0.1.0
     # via importlib-metadata
-markdown==3.11.4
+markdown==3.11.5
     # via apprise
 markdown-it-py==4.4.0
     # via rich
@@ -389,7 +389,7 @@ pydantic-core==2.50.5
     # via
     #   instructor
     #   pydantic
-pygments==2.21.0
+pygments==2.21.1
     # via rich
 pyjwt==2.15.1
     # via
@@ -481,7 +481,7 @@ twisted==26.10.0
     # via
     #   -r requirements.in
     #   daphne
-txaio==26.11.1
+txaio==26.12.1
     # via autobahn
 typer==0.29.5
     # via instructor
