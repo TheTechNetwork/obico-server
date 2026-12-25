@@ -56,7 +56,7 @@ in a browser, uploads G-code, sends a JusPrin message and prints on a simulated 
 - `ml_api/requirements.fork.lock` (our image) is hash-locked; upstream's own ML image files
   are not built here and Renovate leaves them alone.
 - `website/package.json` uses Yarn `resolutions` to swap abandoned packages that Docusaurus pulls in
-  for our `@unabandoned` forks: `file-loader`, `url-loader`, `@svgr/webpack`, `serve-static`,
+  for our `@unabandoned` forks: `file-loader`, `url-loader`, `null-loader`, `@svgr/webpack`, `serve-static`,
   `readable-stream`, `events` and `xml-js`. Drop an entry once nothing asks for that package.
   `send` and `color-convert` also have forks, but Express 4 needs `send.mime` and `ansi-styles` 4
   needs a CommonJS `color-convert`, which the forks dropped.

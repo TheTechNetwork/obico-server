@@ -32,6 +32,7 @@
     "css-what": "^8.1.0",
     "events": "npm:@unabandoned/events@^3.3.7",
     "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
+    "null-loader": "npm:@unabandoned/null-loader@^5.0.0",
     "parse5": "^8.1.1",
     "readable-stream": "npm:@unabandoned/readable-stream@^4.8.6",
     "serialize-javascript": "^7.1.6",
