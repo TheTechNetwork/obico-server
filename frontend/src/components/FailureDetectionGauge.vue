@@ -2,14 +2,34 @@
   <div class="obico-gauge-container">
     <span id="title" :style="{ color: titleColor }">{{ titleText }}</span>
     <div class="obico-gauge">
-      <canvas ref="gauge"></canvas>
+      <svg width="240" height="240" viewBox="-120 -120 240 240" aria-hidden="true">
+        <path class="plate" :d="arc(94, 114)" />
+        <path
+          v-for="(color, index) in colors.bands"
+          :key="index"
+          :d="arc(95, 112, index * 60 + 0.7, index * 60 + 59.3)"
+          :fill="color"
+        />
+        <line
+          v-for="angle in [15, 30, 45, 75, 90, 105, 135, 150, 165]"
+          :key="angle"
+          class="tick"
+          x1="-112"
+          x2="-104"
+          :transform="`rotate(${angle})`"
+        />
+        <g class="needle" :style="{ transform: `rotate(${needleAngle}deg)` }">
+          <path d="M -101 -1 L 24 -2.5 V 0 H -101 Z" :fill="colors.needleShade" />
+          <path d="M -101 1 L 24 2.5 V 0 H -101 Z" :fill="colors.needle" />
+        </g>
+        <circle class="hub" r="11" />
+      </svg>
     </div>
     <hr />
   </div>
 </template>
 
 <script>
-import { RadialGauge } from 'canvas-gauges'
 import { Themes } from '@static/js/color-scheme'
 import { currentThemeValue } from '@src/lib/color-scheme-controller'
 
@@ -25,57 +45,19 @@ export default {
       type: Boolean,
       default: true,
     },
-
-    options: {
-      // https://canvas-gauges.com/documentation/user-guide/configuration
-      type: Object,
-      default: null,
-    },
   },
 
   computed: {
-    computedOptions() {
-      if (this.options !== null) {
-        return this.options
+    colors() {
+      if (this.isWatching) {
+        return { bands: ['#5cb85c', '#f0ad4e', '#d9534f'], needle: '#f59084', needleShade: '#c4a09b' }
       }
-
-      const inactiveColor = {
-        highlight1: currentThemeValue() === Themes.Light ? '#929292' : '#8395a7',
-        highlight2: currentThemeValue() === Themes.Light ? '#b7b7b7' : '#a8bacc',
-        highlight3: currentThemeValue() === Themes.Light ? '#7b7b7b' : '#6c7e90',
-        needle: currentThemeValue() === Themes.Light ? '#2d3e4f' : '#ffffff',
-      }
-
-      return {
-        valueDec: 0,
-        valueInt: 0,
-        width: 240,
-        height: 240,
-        units: false,
-        box: false,
-        minValue: 0,
-        maxValue: 100,
-        majorTicks: ['', '', '', ''],
-        minorTicks: 4,
-        highlights: [
-          { from: 0, to: 33, color: this.isWatching ? '#5cb85c' : inactiveColor.highlight1 },
-          { from: 33, to: 67, color: this.isWatching ? '#f0ad4e' : inactiveColor.highlight2 },
-          { from: 67, to: 100, color: this.isWatching ? '#d9534f' : inactiveColor.highlight3 },
-        ],
-        colorPlate: 'rgba(255,255,255,.0)',
-        colorTitle: '#5cb85c',
-        colorStrokeTicks: '#EBEBEB',
-        colorNeedleEnd: this.isWatching ? 'rgba(255, 160, 122, .9)' : inactiveColor.needle,
-        colorNeedle: this.isWatching ? 'rgba(240, 128, 128, 1)' : inactiveColor.needle,
-        colorNeedleShadowUp: this.isWatching ? 'rgba(2,255,255,0.2)' : inactiveColor.needle,
-        valueBox: false,
-        animationRule: 'bounce',
-        animationDuration: 500,
-        animatedValue: true,
-        startAngle: 90,
-        ticksAngle: 180,
-        borders: false,
-      }
+      return currentThemeValue() === Themes.Light
+        ? { bands: ['#929292', '#b7b7b7', '#7b7b7b'], needle: '#2d3e4f', needleShade: '#2d3e4f' }
+        : { bands: ['#8395a7', '#a8bacc', '#6c7e90'], needle: '#ffffff', needleShade: '#ffffff' }
+    },
+    needleAngle() {
+      return Math.min(Math.max(this.value, 0), 100) * 1.8
     },
     value() {
       return this.normalizedP * 100
@@ -112,28 +94,18 @@ export default {
     },
   },
 
-  watch: {
-    value(value) {
-      this.gauge.value = value
-    },
-    computedOptions(options) {
-      this.gauge.update(options)
-    },
-  },
-
-  mounted() {
-    this.gauge = new RadialGauge({
-      ...this.computedOptions,
-      renderTo: this.$refs.gauge,
-      value: this.value,
-    }).draw()
-  },
-
-  beforeUnmount() {
-    this.gauge.destroy()
-  },
-
   methods: {
+    // A band of the half circle, in degrees from its left end
+    arc(inner, outer, from = 0, to = 180) {
+      const point = (radius, angle) => {
+        const radians = (angle * Math.PI) / 180
+        return `${-radius * Math.cos(radians)} ${-radius * Math.sin(radians)}`
+      }
+      return (
+        `M ${point(outer, from)} A ${outer} ${outer} 0 0 1 ${point(outer, to)} ` +
+        `L ${point(inner, to)} A ${inner} ${inner} 0 0 0 ${point(inner, from)} Z`
+      )
+    },
     level() {
       if (this.value > 66) {
         return 2
@@ -163,6 +135,17 @@ export default {
     padding: 8px
     margin-bottom: -150px
     pointer-events: none
+  .plate
+    fill: #EBEBEB
+  .tick
+    stroke: #666
+  .needle
+    transition: transform .5s cubic-bezier(.34, 1.56, .64, 1)
+    filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, .25))
+  .hub
+    fill: #EBEBEB
+    stroke: #D5D5D5
+    stroke-width: 2
   hr
     background-color: #EBEBEB
     height: 1px
