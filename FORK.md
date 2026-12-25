@@ -41,6 +41,10 @@ in a browser, uploads G-code, sends a JusPrin message and prints on a simulated 
   pushbullet.py, requests-toolbelt, six). After merging an upstream release, copy any package
   upstream added to its Pipfile into `requirements.in`, regenerate the lock, and check that the
   merge didn't bring back an import of a dropped one.
+- The backend runs on the newest Django; upstream stays on 5.2. Django 6.1 needs PostgreSQL 15 or
+  newer. After merging an upstream release, run the tests with `-W default` and look for
+  `RemovedInDjango` warnings. The `EMAIL_*` settings give one today: they work until Django
+  2028, and stay because upstream uses them.
 - `frontend/` builds with Vite instead of upstream's Vue CLI 4, which is abandoned.
   `backend/app/templatetags/vue.py` loads the result, or the Vite dev server when
   `WEBPACK_LOADER_ENABLED` is true, so `django-webpack-loader` is gone too. In code merged from
