@@ -21,6 +21,7 @@ annotated-types==0.8.0
 anyio==4.16.0
     # via
     #   httpx
+    #   httpx2
     #   openai
 apprise==2.4.0
     # via -r requirements.in
@@ -108,11 +109,9 @@ cryptography==51.0.1
     #   service-identity
 daphne==4.2.3
     # via channels
-distro==1.9.0
-    # via openai
 dj-database-url==3.2.0
     # via -r requirements.in
-django==5.2.20
+django==6.1.4
     # via
     #   -r requirements.in
     #   channels
@@ -225,7 +224,9 @@ grpcio-status==1.86.1
 gunicorn==27.0.1
     # via -r requirements.in
 h11==0.16.0
-    # via httpcore
+    # via
+    #   httpcore
+    #   httpcore2
 h2==4.4.1
     # via
     #   httpx
@@ -234,6 +235,8 @@ hpack==4.2.0
     # via h2
 httpcore==1.0.9
     # via httpx
+httpcore2==2.18.2
+    # via httpx2
 httplib2==0.32.1
     # via
     #   google-api-python-client
@@ -244,6 +247,9 @@ httpx==0.28.1
     #   firebase-admin
     #   instructor
     #   langfuse
+httpx2==2.18.2
+    # via
+    #   -r requirements.in
     #   openai
 hyperframe==6.2.0
     # via h2
@@ -255,6 +261,7 @@ idna==3.22
     # via
     #   anyio
     #   httpx
+    #   httpx2
     #   hyperlink
     #   instructor
     #   requests
@@ -308,7 +315,7 @@ oauthlib==4.0.1
     #   django-allauth
     #   django-oauth-toolkit
     #   requests-oauthlib
-openai==2.54.0
+openai==3.76.1
     # via
     #   -r requirements.in
     #   instructor
@@ -472,9 +479,11 @@ sqlparse==0.6.1
 tenacity==9.2.1
     # via instructor
 tqdm==4.70.2
+    # via instructor
+truststore==0.10.5
     # via
-    #   instructor
-    #   openai
+    #   httpcore2
+    #   httpx2
 twilio==9.14.1
     # via -r requirements.in
 twisted==26.10.0

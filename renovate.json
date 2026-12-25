@@ -84,13 +84,6 @@
       "enabled": false
     },
     {
-      "description": "Stay on the Django LTS line upstream chose (Pipfile: django==5.2.*).",
-      "matchPackageNames": [
-        "django"
-      ],
-      "allowedVersions": "<6"
-    },
-    {
       "description": "The Jetson JetPack 4 base is held on Python 3.8 (end-of-life) by NVIDIA's onnxruntime-gpu wheel; its requirements are the newest releases 3.8 can take, so Renovate leaves that file alone. Retire it with the image.",
       "matchFileNames": [
         "ml_api/requirements-legacy-py38.txt"
@@ -123,13 +116,6 @@
         "charts/**"
       ],
       "pinDigests": false
-    },
-    {
-      "description": "Hold openai below 3: openai 3 moved from httpx to httpx2, and JusPrin passes the OpenAI client an httpx.Client with its own JusPrinResponsesTransport (backend/app/jusprin/responses_transport.py). Lift when that transport is ported to httpx2.",
-      "matchPackageNames": [
-        "openai"
-      ],
-      "allowedVersions": "<3"
     },
     {
       "description": "Hold priority below 2: twisted[http2] (via daphne/channels) requires priority>=1.1.0,<2.0. Lift when twisted allows 2.",

@@ -27,12 +27,13 @@ django-safedelete==1.5.0
 django-simple-history==3.13.0
 django-slick-reporting==1.5.1
 django-widget-tweaks==1.7.0
-django==5.2.20
+django==6.1.4
 djangorestframework==3.18.3
 firebase-admin==7.8.0
 google-api-python-client==2.204.1
 gunicorn==27.0.1
 httpx[http2]==0.28.1
+httpx2==2.18.2
 importlib-metadata==10.2.0
 # Not imported here: moonraker, which lib/gcode_metadata.py loads, needs it.
 inotify-simple==2.0.1
@@ -40,7 +41,7 @@ instructor==1.18.0
 langfuse==5.3.0
 newrelic==14.5.0
 numpy==2.5.5
-openai==2.54.0
+openai==3.76.1
 phonenumbers==9.0.46
 pillow==13.0.0
 psycopg2-binary==2.9.13
