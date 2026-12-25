@@ -30,13 +30,17 @@
   "resolutions": {
     "@svgr/webpack": "npm:@unabandoned/svgr-webpack@^9.0.0",
     "css-what": "^8.1.0",
+    "events": "npm:@unabandoned/events@^3.3.7",
     "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
     "parse5": "^8.1.1",
+    "readable-stream": "npm:@unabandoned/readable-stream@^4.8.6",
     "serialize-javascript": "^7.1.6",
+    "serve-static": "npm:@unabandoned/serve-static@^4.0.0",
     "tinypool": "^2.2.0",
     "url-loader": "npm:@unabandoned/url-loader@^5.0.0",
     "uuid": "^14.0.0",
-    "websocket-driver": "^0.8.3"
+    "websocket-driver": "^0.8.3",
+    "xml-js": "npm:@unabandoned/xml-js@^2.0.1"
   },
   "browserslist": {
     "production": [
