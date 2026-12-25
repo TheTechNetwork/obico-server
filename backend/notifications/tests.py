@@ -1,5 +1,6 @@
 import json
 import socket
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 import requests
@@ -154,6 +155,40 @@ class DiscordWebhookUrlTestCase(TestCase):
 
     def test_validate_config_still_allows_clearing_the_url(self):
         self.assertEqual(self.plugin.validate_config({'webhook_url': ''}), {'webhook_url': ''})
+
+    @patch('notifications.plugins.discord.syndicate.build_full_url_for_syndicate', return_value='https://app.example.com/printers/')
+    @patch('notifications.plugins.discord.requests.post')
+    def test_call_webhook_sends_the_embed(self, post, _):
+        post.return_value.ok = True
+        self.plugin.call_webhook('base', title='Ender 3', text='Hi', color=0x33a532,
+                                 webhook_url='https://discord.com/api/webhooks/1/abc', image_url='https://example.com/a.jpg')
+
+        self.assertEqual(post.call_args.args, ('https://discord.com/api/webhooks/1/abc',))
+        body = json.loads(json.dumps(post.call_args.kwargs['json']))
+        self.assertEqual(body['username'], 'Obico')
+        embed, = body['embeds']
+        self.assertEqual(datetime.fromisoformat(embed.pop('timestamp')).utcoffset(), timedelta(0))
+        self.assertEqual(embed, {
+            'title': 'Ender 3',
+            'description': 'Hi',
+            'color': 0x33a532,
+            'author': {'name': 'Obico Printer Notification', 'url': 'https://app.example.com/printers/',
+                       'icon_url': 'https://obico.io/img/favicon.png'},
+            'footer': {'text': 'The Obico app'},
+            'image': {'url': 'https://example.com/a.jpg'},
+        })
+
+    @patch('notifications.plugins.discord.syndicate.build_full_url_for_syndicate', return_value='https://app.example.com/printers/')
+    @patch('notifications.plugins.discord.requests.post')
+    def test_call_webhook_logs_a_refused_message(self, post, _):
+        post.return_value.ok = False
+        post.return_value.status_code = 404
+        post.return_value.text = 'Unknown Webhook'
+        with self.assertLogs('notifications.plugins.discord', 'ERROR') as logs:
+            self.plugin.call_webhook('base', title='T', text='x', color=1,
+                                     webhook_url='https://discord.com/api/webhooks/1/abc')
+        self.assertIn('404: Unknown Webhook', logs.output[0])
+        self.assertNotIn('image', post.call_args.kwargs['json']['embeds'][0])
 
 
 @override_settings(EMAIL_HOST='smtp.example.com')

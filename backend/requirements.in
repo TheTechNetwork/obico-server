@@ -12,7 +12,6 @@ channels-redis==4.3.0
 channels[daphne]==4.3.2
 colorlog==6.12.0
 crispy-bootstrap4==2026.2
-discord-webhook==1.4.1
 dj-database-url==3.2.0
 django-allauth[socialaccount]==65.23.3
 django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f

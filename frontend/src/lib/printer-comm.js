@@ -1,7 +1,6 @@
 'use strict'
 import assign from 'lodash/assign'
 import swal from '@src/lib/swal'
-import ifvisible from 'ifvisible'
 import { ungzip } from 'pako'
 import { toArrayBuffer, sanitizeEventText } from '@src/lib/utils'
 import { clearPrinterTransientState } from '@src/lib/printer-transient-state'
@@ -59,12 +58,12 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
   self.webrtcConnections = new Map(); // key: webcamName. Null if it's data channel-only WebRTC
   self.passthruQueue = new Map()
 
-  ifvisible.on('blur', function () {
-    self.closeWebSocket()
-  })
-
-  ifvisible.on('focus', function () {
-    self.connect()
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      self.closeWebSocket()
+    } else {
+      self.connect()
+    }
   })
 
   self.onPassThruReceived = function (msg) {

@@ -124,7 +124,6 @@
 
 <script>
 import get from 'lodash/get'
-import ifvisible from 'ifvisible'
 import { getLocalPref, setLocalPref } from '@src/lib/pref'
 import Janus from '@src/lib/janus'
 import { toArrayBuffer } from '@src/lib/utils'
@@ -308,14 +307,11 @@ export default {
       this.videoLimit = ViewingThrottle(this.printer.id, this.countDownCallback)
     }
     this.initWebRTC()
-    ifvisible.on('blur', () => {
-      if (this.webrtc) {
-        this.webrtc.stopStream()
-      }
-    })
-    ifvisible.on('focus', () => {
-      if (this.webrtc && this.autoplay) {
-        this.webrtc.startStream()
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        this.webrtc?.stopStream()
+      } else if (this.autoplay) {
+        this.webrtc?.startStream()
       }
     })
   },
