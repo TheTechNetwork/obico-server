@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Stands in front of the system's ffmpeg. The Obico plugin streams H.264 only when ffmpeg can
+# use a Raspberry Pi's hardware encoder, so encode in software when it asks for that one.
+here="$(cd "$(dirname "$0")" && pwd)"
+real="$(PATH="${PATH//"${here}:"/}" command -v ffmpeg)"
+case " $* " in
+  *" h264_v4l2m2m "*)
+    # A keyframe every second, so that a viewer who joins late soon sees a picture.
+    args=("${@/#h264_v4l2m2m/libx264}")
+    exec "${real}" "${args[@]:0:$#-1}" -preset ultrafast -tune zerolatency -force_key_frames 'expr:gte(t,n_forced)' "${args[-1]}"
+    ;;
+esac
+exec "${real}" "$@"

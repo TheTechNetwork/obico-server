@@ -32,7 +32,7 @@ pushing to it would start upstream's own image workflows.
 
 Renovate (shared `unabandoned/renovate-config` preset) keeps `main` current; non-major
 updates automerge once CI is green. For the frontend, CI also signs in and opens the main pages
-in a browser, uploads G-code, sends a JusPrin message and prints on a simulated OctoPrint printer (`frontend/tests/`); majors that need Vue 3 are held in `renovate.json`.
+in a browser, uploads G-code, sends a JusPrin message and prints on a simulated OctoPrint printer and watches its live video (`frontend/tests/`); majors that need Vue 3 are held in `renovate.json`.
 
 - `backend/requirements.txt` is what the images and CI install. It is a uv lock generated from
   `backend/requirements.in`; the command is at the top of the lock. Don't generate it from the
