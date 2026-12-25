@@ -111,7 +111,7 @@
             <div class="alert alert-warning alert-dismissible fade show mb-3" role="alert">
               <div class="warning">
                 <div>
-                  {{ archivedPrinterNum }} {{ pluralize('printer', archivedPrinterNum) }} {{ $t("have been archived.") }}
+                  {{ archivedPrinterNum }} {{ archivedPrinterNum === 1 ? 'printer' : 'printers' }} {{ $t("have been archived.") }}
                 </div>
                 <div>
                   <a href="/ent/printers/archived/" class="warning-action"
@@ -131,7 +131,6 @@
 
 <script>
 import axios from 'axios'
-import pluralize from 'pluralize'
 import sortBy from 'lodash/sortBy'
 import { getLocalPref, setLocalPref } from '@src/lib/pref'
 import { normalizedPrinter } from '@src/lib/normalizers'
@@ -275,7 +274,6 @@ export default {
   },
 
   methods: {
-    pluralize,
     fetchPrinters() {
       this.loading = true
       return axios

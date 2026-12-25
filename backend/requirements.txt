@@ -109,8 +109,6 @@ cryptography==51.0.1
     #   service-identity
 daphne==4.2.3
     # via channels
-discord-webhook==1.4.1
-    # via -r requirements.in
 dj-database-url==3.2.0
     # via -r requirements.in
 django==6.1.4
@@ -442,7 +440,6 @@ requests==2.34.2
     #   -r requirements.in
     #   apprise
     #   cachecontrol
-    #   discord-webhook
     #   django-allauth
     #   django-oauth-toolkit
     #   google-api-core

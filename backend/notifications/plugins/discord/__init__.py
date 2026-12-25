@@ -1,11 +1,12 @@
 from typing import Dict, Optional
-import json
 import logging
 import re
+
+import requests
 from django.conf import settings
+from django.utils import timezone
 from rest_framework.serializers import ValidationError
 
-from discord_webhook import DiscordWebhook, DiscordEmbed  # type: ignore
 from lib import syndicate
 from notifications.plugin import (
     BaseNotificationPlugin,
@@ -45,25 +46,26 @@ class DiscordNotificationPlugin(BaseNotificationPlugin):
 
     @classmethod
     def call_webhook(self, syndicate_name, title: str, text: str, color: int, webhook_url: str, image_url: Optional[str] = None):
-        webhook = DiscordWebhook(url=webhook_url, username="Obico")
-        embed = DiscordEmbed(title=title, description=text, color=color)
+        embed = {
+            'title': title,
+            'description': text,
+            'color': color,
+            'author': {
+                'name': 'Obico Printer Notification',
+                'url': syndicate.build_full_url_for_syndicate('/printers/', syndicate_name),
+                'icon_url': 'https://obico.io/img/favicon.png',
+            },
+            'footer': {'text': 'The Obico app'},
+            'timestamp': timezone.now().isoformat(),
+        }
         if image_url:
-            embed.set_image(url=image_url)
+            embed['image'] = {'url': image_url}
 
-        embed.set_author(
-            name="Obico Printer Notification",
-            url=syndicate.build_full_url_for_syndicate('/printers/', syndicate_name),
-            icon_url="https://obico.io/img/favicon.png"
-        )
-        embed.set_timestamp()
-        embed.set_footer(text="The Obico app")
-        webhook.add_embed(embed)
-        try:
-            webhook.execute()
-        except json.JSONDecodeError:
-            # Discord webhook library tries to decode response as JSON even if it is not.
-            # See https://sentry.obico.io/organizations/sentry/issues/10902/?project=2&query=is%3Aunresolved+JSONDecodeError&referrer=issue-stream&statsPeriod=14d
-            pass
+        # Without wait=true, Discord doesn't report a message it failed to save.
+        response = requests.post(webhook_url, params={'wait': 'true'},
+                                 json={'username': 'Obico', 'embeds': [embed]}, timeout=30)
+        if not response.ok:
+            LOGGER.error(f'Discord webhook answered {response.status_code}: {response.text}')
 
     def send_failure_alert(self, context: FailureAlertContext) -> None:
         if 'webhook_url' not in context.config:
