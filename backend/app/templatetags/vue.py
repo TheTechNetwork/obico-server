@@ -1,47 +1,26 @@
 from django import template
 from django.conf import settings
 from django.templatetags.static import static
-from django.utils.safestring import mark_safe
-
-from webpack_loader.templatetags.webpack_loader import render_bundle
+from django.utils.html import format_html, format_html_join
 
 register = template.Library()
 
-TEMPLATES = {
-    'js': '<script type="text/javascript" src="{0}" {1}></script>',
-    'css': '<link type="text/css" href="{0}" rel="stylesheet" {1}/>'
+# What each bundle is built from. Keep in step with frontend/vite.config.mjs.
+SOURCES = {
+    'root': 'src/main.js',
+    'styles': 'src/styles/index.js',
 }
 
 
-@register.simple_tag(takes_context=True)
-def bundle(context, bundle_name, extension=None, config='DEFAULT', attrs=''):
+@register.simple_tag
+def bundle(name):
+    """Load a frontend bundle, from the build or straight from the Vite dev server."""
     if settings.WEBPACK_LOADER_ENABLED:
-        return render_bundle(
-            context, bundle_name, extension=extension, config=config, attrs=attrs)
-    else:
-        tags = []
-        extensions = (extension, ) if extension is not None else ('js', 'css')
+        paths = ('@vite/client', SOURCES[name])
+        return format_html_join(
+            '\n', '<script type="module" src="{}/{}"></script>',
+            ((settings.VITE_DEV_SERVER_URL, path) for path in paths))
 
-        prefix = settings.WEBPACK_LOADER[config]['BUNDLE_DIR_NAME']
-        prefix = prefix.rstrip("/")
-
-        for ext in extensions:
-            url = static(f'{prefix}/{ext}/{bundle_name}.{ext}')
-
-            t = TEMPLATES.get(ext)
-
-            if t is not None:
-                tags.append(t.format(url, attrs))
-
-        return mark_safe("\n".join(tags))
-
-
-@register.simple_tag(takes_context=True)
-def bundlechunk(context, bundle_name, extension=None, config='DEFAULT', attrs=''):
-    """ Chunks are generated only for production and must be loaded only
-        when loader is disabled
-    """
-    if not settings.WEBPACK_LOADER_ENABLED:
-        return bundle(context, bundle_name, extension=extension, config=config,
-                      attrs=attrs)
-    return ""
+    return format_html(
+        '<script type="module" src="{}"></script>\n<link rel="stylesheet" href="{}">',
+        static(f'frontend/js/{name}.js'), static(f'frontend/css/{name}.css'))

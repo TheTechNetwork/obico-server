@@ -96,17 +96,13 @@
                         <img
                           v-if="targetOctoPrint"
                           class="screenshot"
-                          :src="
-                            require('@static/img/octoprint-plugin-guide/plugin_verification_code.png')
-                          "
+                          src="@static/img/octoprint-plugin-guide/plugin_verification_code.png"
                           @click="zoomIn($event)"
                         />
                         <img
                           v-if="targetKlipper"
                           class="screenshot"
-                          :src="
-                            require('@static/img/octoprint-plugin-guide/moonraker_verification_code.png')
-                          "
+                          src="@static/img/octoprint-plugin-guide/moonraker_verification_code.png"
                           @click="zoomIn($event)"
                         />
                         <div class="helper mx-auto py-2">
@@ -223,7 +219,6 @@ import { onPrinterLinked } from '@config/event-handler'
 import Loading from 'vue-loading-overlay'
 import 'vue-loading-overlay/dist/vue-loading.css'
 import sortBy from 'lodash/sortBy'
-import theme from '@src/styles/main.sass'
 import PageLayout from '@src/components/PageLayout.vue'
 import MutedAlert from '@src/components/MutedAlert.vue'
 import DiscoveredPrinter from '@src/components/printers/wizard/DiscoveredPrinter.vue'
@@ -240,7 +235,6 @@ export default {
   },
   data() {
     return {
-      theme: theme,
       verificationCode: null,
       verifiedPrinter: null,
       copied: false,

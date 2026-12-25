@@ -483,10 +483,8 @@ jobs:
         if: runner.environment == 'github-hosted'
         run: .github/scripts/use_registry_mirror.sh
 
-      # The checked-in frontend/builds is a release artifact: master's copy
-      # predates the page-context switch in the templates, so instead of
-      # committing a multi-megabyte rebuilt bundle here, build the frontend
-      # from this branch's own sources and stage that into the image.
+      # The checked-in frontend/builds can lag behind the sources, so build the
+      # frontend from this branch and stage that into the image.
       - name: Set up Node for the frontend build
         if: matrix.name == 'web'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -497,15 +495,8 @@ jobs:
         if: matrix.name == 'web'
         run: |
           cd frontend
-          # The committed package-lock.json predates npm 10: a strict npm ci
-          # asks for optional binaries the old lockfile never recorded. Install
-          # from it without saving, then apply the checked-in patch-package
-          # fixups that postinstall would normally run.
-          npm install --no-save
-          npx patch-package
-          # webpack 4 hashes with md4, which OpenSSL 3 dropped; the legacy
-          # provider keeps it available.
-          NODE_OPTIONS=--openssl-legacy-provider npx vue-cli-service build
+          npm ci
+          npm run build
 
       # Same step as the release build, and the same reason: the web image
       # expects the Vue bundle at /frontend, which compose supplies as a bind
@@ -595,33 +586,36 @@ jobs:
             exit 1
           fi
 
-          # The checked-in bundle under frontend/builds is served verbatim,
-          # and a stale one is invisible to the checks above: the login page
-          # never imports the page-context module, while every authenticated
-          # page does. A bundle built before the templates moved to
-          # #page-context-json throws at webpack boot (querySelector(...).text
-          # on null) and renders every authenticated page blank. Pin the
-          # served bundle against the ids layout.html actually emits.
+          # A bundle that doesn't match the templates is invisible to the
+          # checks above: the login page never imports the page-context module,
+          # while every authenticated page does, and renders blank if it looks
+          # for an id layout.html doesn't emit. root.js only imports the app
+          # chunk, so follow that import and look for the id there.
           # Mounts vary by config: production serves signed /static/frontend/
           # paths and the smoke runs are site-config-light, so probe the
           # mounts, then fall back to reading the bundle out of the container.
           probe_bundle() {
-            for path in "$@"; do
-              code="$(curl --silent --output root.js --write-out '%{http_code}' \
-                --header 'Host: localhost:3334' "http://127.0.0.1:3334${path}")"
-              if [ "${code}" = 200 ] && [ -s root.js ]; then
+            for mount in /static /app/static; do
+              code="$(curl --silent --output "$1" --write-out '%{http_code}' \
+                --header 'Host: localhost:3334' "http://127.0.0.1:3334${mount}/frontend/js/$1")"
+              if [ "${code}" = 200 ] && [ -s "$1" ]; then
                 return 0
               fi
             done
-            docker cp smoke-web:/app/static_build/frontend/js/root.js root.js \
-              || docker cp smoke-web:/app/frontend/builds/frontend/js/root.js root.js
-            [ -s root.js ]
+            docker cp "smoke-web:/app/static_build/frontend/js/$1" "$1" \
+              || docker cp "smoke-web:/app/frontend/builds/frontend/js/$1" "$1"
+            [ -s "$1" ]
           }
-          if ! probe_bundle /static/frontend/js/root.js /app/static/frontend/js/root.js; then
-            echo "::error::the built image serves no frontend/js/root.js on any mount; the checked-in bundle is missing from staticfiles"
+          if ! probe_bundle root.js; then
+            echo "::error::the built image serves no frontend/js/root.js on any mount; the bundle is missing from staticfiles"
             exit 1
           fi
-          if ! grep --quiet 'page-context-json' root.js; then
+          app="$(grep --only-matching --extended-regexp 'app-[A-Za-z0-9_-]+\.js' root.js | head -n 1 || true)"
+          if [ -z "${app}" ] || ! probe_bundle "${app}"; then
+            echo "::error::root.js does not import an app chunk the image serves; every page will render blank"
+            exit 1
+          fi
+          if ! grep --quiet 'page-context-json' "${app}"; then
             echo "::error::the served bundle does not read '#page-context-json'; it is a stale build that will render authenticated pages blank"
             exit 1
           fi

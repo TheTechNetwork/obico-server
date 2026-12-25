@@ -132,8 +132,6 @@ docker-compose.override.yml
 
 *.code-workspace
 
-# generated webpack bundle stats for development
-frontend/webpack-stats.json
 
 .idea/
 .anima/

@@ -3,6 +3,8 @@ import notificationPlugins from '@src/notifications/plugins'
 import { inMobileWebView } from '@src/lib/page-context'
 import i18n from '@src/i18n/i18n.js'
 
+const pluginComponents = import.meta.glob('@src/notifications/plugins/*.vue')
+
 const onlyNotifications =
   new URLSearchParams(window.location.search).get('onlyNotifications') === 'true'
 
@@ -66,7 +68,9 @@ const notificationSections = Object.keys(notificationPlugins).reduce((obj, name)
       isNotificationChannel: true,
       route: routes[name],
       importComponent: () =>
-        import('@src/notifications/plugins/' + notificationPlugins[name].componentName),
+        pluginComponents[
+          `/src/notifications/plugins/${notificationPlugins[name].componentName}.vue`
+        ](),
     },
   })
 }, {})

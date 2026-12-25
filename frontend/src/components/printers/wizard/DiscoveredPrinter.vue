@@ -1,12 +1,12 @@
 <template>
   <div class="discovered-printers mt-4">
     <div class="flex-grow-0 pt-1 mr-2">
-      <img v-if="discoveredPrinter.agent.toLowerCase().includes('octoprint')" class="logo-img" :src="require('@static/img/octoprint_logo.png')" />
-      <img v-else-if="discoveredPrinter.agent.toLowerCase().includes('klipper')" class="logo-img" :src="require('@static/img/klipper_logo.jpg')" />
+      <img v-if="discoveredPrinter.agent.toLowerCase().includes('octoprint')" class="logo-img" src="@static/img/octoprint_logo.png" />
+      <img v-else-if="discoveredPrinter.agent.toLowerCase().includes('klipper')" class="logo-img" src="@static/img/klipper_logo.jpg" />
       <img
         v-else
         class="logo-img"
-        :src="require('@static/img/raspberry_pi.png')"
+        src="@static/img/raspberry_pi.png"
       />
     </div>
     <div class="row flex-grow-1 ml-1 link-action">

@@ -274,10 +274,10 @@
                   <li>{{ $t("Data usage is reset on the 1st day of each month.") }}</li>
                 </ul>
                 <p>{{ $t("Supported 3rd-party mobile apps") }}:</p>
-                <img class="logo-icon" :src="require('@static/img/octoapp.webp')" />
-                <img class="logo-icon" :src="require('@static/img/printoid.webp')" />
-                <img class="logo-icon" :src="require('@static/img/octopod.webp')" />
-                <img class="logo-icon" :src="require('@static/img/polymer.webp')" />
+                <img class="logo-icon" src="@static/img/octoapp.webp" />
+                <img class="logo-icon" src="@static/img/printoid.webp" />
+                <img class="logo-icon" src="@static/img/octopod.webp" />
+                <img class="logo-icon" src="@static/img/polymer.webp" />
               </div>
             </template>
 
@@ -285,10 +285,10 @@
             <template v-if="id === '3rd-party-app-integration-pro-on-pricing-page'">
               <div>
                 <p>{{ $t("Supported 3rd-party mobile apps") }}:</p>
-                <img class="logo-icon" :src="require('@static/img/octoapp.webp')" />
-                <img class="logo-icon" :src="require('@static/img/printoid.webp')" />
-                <img class="logo-icon" :src="require('@static/img/octopod.webp')" />
-                <img class="logo-icon" :src="require('@static/img/polymer.webp')" />
+                <img class="logo-icon" src="@static/img/octoapp.webp" />
+                <img class="logo-icon" src="@static/img/printoid.webp" />
+                <img class="logo-icon" src="@static/img/octopod.webp" />
+                <img class="logo-icon" src="@static/img/polymer.webp" />
               </div>
             </template>
 

@@ -2,7 +2,6 @@
 {% load i18n %}
 {% load user_dict from user_dict %}
 {% load bundle from vue %}
-{% load bundlechunk from vue %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -37,7 +36,6 @@
   <link rel="stylesheet" type="text/css" href="{% static 'vendor/css/sweetalert2.min.css' %}" />
 
   {% bundle 'styles' %}
-  {% bundlechunk 'chunk-vendors' 'css' %}
 
   {% block page_css %}{% endblock page_css %}
 
@@ -93,9 +91,6 @@
   <script src="{% static 'vendor/js/download.min.js' %}"></script>
   <script src="{% static 'vendor/js/filesize.min.js' %}"></script>
   {% endblock %}
-
-  <!-- Bundles -->
-  {% bundlechunk 'chunk-vendors' 'js' %}
 
   {% block page_js %}{% endblock page_js %}
   {% block body_bottom_ext %}{% endblock body_bottom_ext %}

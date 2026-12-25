@@ -40,6 +40,15 @@ updates automerge once CI is green. The frontend (Vue 2) is left out.
   pushbullet.py, requests-toolbelt, six). After merging an upstream release, copy any package
   upstream added to its Pipfile into `requirements.in`, regenerate the lock, and check that the
   merge didn't bring back an import of a dropped one.
+- `frontend/` builds with Vite instead of upstream's Vue CLI 4, which is abandoned.
+  `backend/app/templatetags/vue.py` loads the result, or the Vite dev server when
+  `WEBPACK_LOADER_ENABLED` is true, so `django-webpack-loader` is gone too. Vite stays on 7 and
+  sass on 1 until Vue 3: `@vitejs/plugin-vue2` supports nothing newer. In code merged from
+  upstream, turn `:src="require('@static/x')"` into `src="@static/x"`, and `require` with a
+  computed path into `import.meta.glob`.
+- The templates and the bundle checked in under `frontend/builds` have to match. After a change
+  to how the frontend is built or loaded, run `npm ci && npm run build` in `frontend/` and
+  commit the result.
 - `ml_api/requirements.fork.lock` (our image) is hash-locked; upstream's own ML image files
   are not built here and Renovate leaves them alone.
 - `website/package.json` uses Yarn `resolutions` to swap Docusaurus's abandoned `file-loader`,

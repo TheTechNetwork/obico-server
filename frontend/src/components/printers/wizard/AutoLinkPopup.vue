@@ -1,12 +1,12 @@
 <template>
   <div class="px-2">
     <div class="title-pic">
-      <img class="pic-item" :src="require('@static/img/webpage-multiple.svg')" />
+      <img class="pic-item" src="@static/img/webpage-multiple.svg" />
       <div class="pic-item">
         <i class="fas fa-ellipsis-h fa-2x"></i>
         <i class="fas fa-ellipsis-h fa-2x"></i>
       </div>
-      <img class="pic-item" :src="require('@static/img/printer.png')" />
+      <img class="pic-item" src="@static/img/printer.png" />
     </div>
     <div class="my-4">
       <p>{{$t("The {brandName} app needs to make sure you have access to selected printer.",{brandName:$syndicateText.brandName})}}</p>
