@@ -36,10 +36,11 @@ in a browser, uploads G-code, sends a JusPrin message and prints on a simulated 
 
 - `backend/requirements.txt` is what the images and CI install. It is a uv lock generated from
   `backend/requirements.in`; the command is at the top of the lock. Don't generate it from the
-  Pipfile: that is upstream's, and still lists packages we dropped as abandoned (authy,
-  django-jstemplate, django-settings-export, ipdb, jsonfield, nplusone, oauth2client,
-  pushbullet.py, requests-toolbelt, six). After merging an upstream release, copy any package
-  upstream added to its Pipfile into `requirements.in`, regenerate the lock, and check that the
+  Pipfile: that is upstream's, and still lists packages we dropped as abandoned (authy, backoff,
+  django-cors-headers, django-extensions, django-jstemplate, django-settings-export, ipdb,
+  jsonfield, nplusone, oauth2client, pushbullet.py, requests-toolbelt, six). After merging an
+  upstream release, copy any package upstream added to its Pipfile into `requirements.in`,
+  regenerate the lock, and check that the
   merge didn't bring back an import of a dropped one.
 - The backend runs on the newest Django; upstream stays on 5.2. Django 6.1 needs PostgreSQL 15 or
   newer. After merging an upstream release, run the tests with `-W default` and look for

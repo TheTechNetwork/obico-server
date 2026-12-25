@@ -985,9 +985,16 @@ class NotificationSettingsViewSet(
         obj = self.get_object()
         try:
             handler.send_test_message(obj)
-        except Exception as e:
+        except ValidationError:
             LOGGER.exception("cannot test message")
-            return Response({"status": "error", "detail": str(e)}, status=418)
+            return Response({"status": "error", "detail": "The saved settings of this channel are not valid."}, status=418)
+        except APIPermissionDenied:
+            LOGGER.exception("cannot test message")
+            return Response({"status": "error", "detail": "Your plan does not include this channel."}, status=418)
+        except Exception:
+            # Not the exception's text: it can name the webhook URL, a token or an internal address
+            LOGGER.exception("cannot test message")
+            return Response({"status": "error", "detail": "The message could not be sent. The server's log says why."}, status=418)
         return Response({"status": "sent"})
 
 

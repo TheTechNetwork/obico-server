@@ -5,7 +5,6 @@
 # lock-file maintenance refreshes the transitive pins.
 apprise==2.4.0
 asgiref==3.14.0
-backoff==2.2.1
 cachetools==8.0.5
 celery[redis]==5.7.0
 channels-redis==4.3.0
@@ -15,9 +14,7 @@ crispy-bootstrap4==2026.2
 dj-database-url==3.2.0
 django-allauth[socialaccount]==65.23.3
 django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f
-django-cors-headers==4.9.0
 django-debug-toolbar==9.0.0
-django-extensions==4.1
 django-hijack==3.9.0
 django-ipware==9.0.1
 django-oauth-toolkit==3.4.2

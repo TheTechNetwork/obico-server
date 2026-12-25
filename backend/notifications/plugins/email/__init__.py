@@ -1,8 +1,9 @@
 from typing import Dict, Optional, List
 import smtplib
 import logging
-import backoff  # type: ignore
 import os
+import random
+import time
 import requests
 from django.conf import settings
 from django.template.base import Template
@@ -23,6 +24,8 @@ from notifications.plugin import (
 
 
 LOGGER = logging.getLogger(__name__)
+
+SEND_TRIES = 3
 
 
 class EmailNotificationPlugin(BaseNotificationPlugin):
@@ -195,11 +198,6 @@ class EmailNotificationPlugin(BaseNotificationPlugin):
         for email in emails:
             self._send_email(email=email.email, subject=subject, message=message, attachments=attachments, headers=headers, user=user)
 
-    @backoff.on_exception(
-        backoff.expo,
-        (smtplib.SMTPServerDisconnected, smtplib.SMTPSenderRefused, smtplib.SMTPResponseException, ),
-        max_tries=3
-    )
     def _send_email(self, email: str, subject: str, message: str, headers: Dict, attachments: Optional[List], user: UserContext) -> None:
         if not settings.EMAIL_HOST:
             LOGGER.warn("Email settings are missing. Ignored send requests")
@@ -216,7 +214,15 @@ class EmailNotificationPlugin(BaseNotificationPlugin):
             headers=headers,
         )
         msg.content_subtype = 'html'
-        msg.send()
+        for attempt in range(SEND_TRIES):
+            try:
+                msg.send()
+                return
+            except (smtplib.SMTPServerDisconnected, smtplib.SMTPResponseException):
+                if attempt == SEND_TRIES - 1:
+                    raise
+            # Wait up to 1 second, then up to 2: random, so many emails don't retry together.
+            time.sleep(random.uniform(0, 2 ** attempt))
 
 
 def __load_plugin__():

@@ -12,7 +12,6 @@ import pytz
 from datetime import timedelta
 from PIL import Image, ImageFile
 ImageFile.LOAD_TRUNCATED_IMAGES = True
-import backoff
 from requests.exceptions import HTTPError
 
 from lib.file_storage import list_dir, retrieve_to_file_obj, save_file_obj

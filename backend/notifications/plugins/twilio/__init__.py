@@ -142,8 +142,8 @@ class TwillioNotificationPlugin(BaseNotificationPlugin):
                     phone_number = phonenumbers.parse(phone_number, None)
                     if not phonenumbers.is_valid_number(phone_number):
                         raise ValidationError({'phone_number': 'Invalid phone number'})
-                except phonenumbers.NumberParseException as e:
-                    raise ValidationError({'phone_number': e})
+                except phonenumbers.NumberParseException:
+                    raise ValidationError({'phone_number': 'Invalid phone number'})
             else:
                 raise ValidationError('Both phone_number and phone_country_code need to be present.')
 
