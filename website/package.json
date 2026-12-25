@@ -30,6 +30,7 @@
   "resolutions": {
     "@svgr/webpack": "npm:@unabandoned/svgr-webpack@^9.0.0",
     "css-what": "^8.1.0",
+    "domutils": "file:./shims/domutils",
     "events": "npm:@unabandoned/events@^3.3.7",
     "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
     "null-loader": "npm:@unabandoned/null-loader@^5.0.0",
