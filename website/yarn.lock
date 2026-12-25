@@ -3117,12 +3117,10 @@
     unist-util-visit "^5.0.0"
     vfile "^6.0.0"
 
-"@mdx-js/react@^3.0.0", "@mdx-js/react@^3.1.0":
-  version "3.1.1"
-  resolved "https://registry.yarnpkg.com/@mdx-js/react/-/react-3.1.1.tgz#24bda7fffceb2fe256f954482123cda1be5f5fef"
-  integrity sha512-f++rKLQgUVYDAtECQ6fn/is15GkEH9+nZPM3MS0RcxVqoTfawHvDlSCH7JbMhAM6uJ32v3eXLvLmLvjGu7PTQw==
-  dependencies:
-    "@types/mdx" "^2.0.0"
+"@mdx-js/react@^3.0.0", "@mdx-js/react@npm:@unabandoned/mdx-react@^4.0.0":
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/@unabandoned/mdx-react/-/mdx-react-4.0.0.tgz#c3bbd40d8081af92531beab4af1f11ece984bfb9"
+  integrity sha512-+Jg7wx4V/Gv8zcybl46AXkKXBpYAKDb8c0UX/W/DO3gQwrPbAeARV4n8DqapB4mFa/L3EYA2UgtEHGrsUJDrzg==
 
 "@mermaid-js/core@13.0.0":
   version "13.0.0"
@@ -3817,11 +3815,6 @@
   version "17.0.45"
   resolved "https://registry.yarnpkg.com/@types/node/-/node-17.0.45.tgz#2c0fafd78705e7a18b7906b5201a522719dc5190"
   integrity sha512-w+tIMs3rq2afQdsPJlODhoUEKzFP1ayaoyl1CcnwtIlsVe7K7bA1NGm4s3PraqTLlXnbIN84zuBlxBWo1u9BLw==
-
-"@types/prismjs@^1.26.0":
-  version "1.26.6"
-  resolved "https://registry.yarnpkg.com/@types/prismjs/-/prismjs-1.26.6.tgz#6ea27c126d645319ae4f7055eda63a9e835c0187"
-  integrity sha512-vqlvI7qlMvcCBbVe0AKAb4f97//Hy0EBTaiW8AalRnG/xAN5zOiWWyrNqNXeq8+KAuvRewjCVY1+IPxk4RdNYw==
 
 "@types/qs@*":
   version "6.15.1"
@@ -8608,13 +8601,10 @@ pretty-time@^1.1.0:
   resolved "https://registry.yarnpkg.com/pretty-time/-/pretty-time-1.1.0.tgz#ffb7429afabb8535c346a34e41873adf3d74dd0e"
   integrity sha512-28iF6xPQrP8Oa6uxE6a1biz+lWeTOAPKggvjB8HAs6nVMKZwf5bG++632Dx614hIWgUPkgivRfG+a8uAXGTIbA==
 
-prism-react-renderer@^2.0.0, prism-react-renderer@^2.3.0:
-  version "2.4.1"
-  resolved "https://registry.yarnpkg.com/prism-react-renderer/-/prism-react-renderer-2.4.1.tgz#ac63b7f78e56c8f2b5e76e823a976d5ede77e35f"
-  integrity sha512-ey8Ls/+Di31eqzUxC46h8MksNuGx/n0AAC8uKpwFau4RPDYLuE3EXTp8N8G2vX2N7UC/+IXeNUnlWBGGcAG+Ig==
-  dependencies:
-    "@types/prismjs" "^1.26.0"
-    clsx "^2.0.0"
+prism-react-renderer@^2.3.0, "prism-react-renderer@npm:@unabandoned/prism-react-renderer@^3.0.0":
+  version "3.0.0"
+  resolved "https://registry.yarnpkg.com/@unabandoned/prism-react-renderer/-/prism-react-renderer-3.0.0.tgz#15a83be4167ca83ded1af7eccce90f58181e2dff"
+  integrity sha512-PHQP5cn7Jl/p630tS+SDVBcwahwWMmQ6dX/m4YBr4BYmJF56eDrNXJuhluD2px40zIigHkUUjZpj14rIzrZo+Q==
 
 prismjs@^1.29.0:
   version "1.30.0"
