@@ -552,6 +552,11 @@ jobs:
             --env SOCIAL_LOGIN=true \
             --env REDIS_URL=redis://smoke-redis:6379 \
             --env DATABASE_URL=sqlite:////tmp/obico-smoke.sqlite3 \
+            --env INTERNAL_MEDIA_HOST=http://localhost:3334 \
+            --env LLM_BASE_URL=http://host.docker.internal:4010/v1 \
+            --env LLM_API_KEY=smoke \
+            --env LLM_MODEL_NAME=smoke \
+            --add-host host.docker.internal:host-gateway \
             "${TAG}" sh -c 'python manage.py collectstatic --noinput && python manage.py migrate --noinput && daphne -b 0.0.0.0 -p 3334 config.routing:application'
           ready=0
           for _ in $(seq 1 45); do
@@ -623,7 +628,7 @@ jobs:
       # The checks above never sign in or run the frontend's scripts, and
       # Renovate merges non-major updates on green. Open the main pages in the
       # runner's own Chrome, so an update that breaks them stops here.
-      - name: Open the main pages in a browser
+      - name: Use the main pages in a browser
         if: matrix.name == 'web' && matrix.platform == 'amd64'
         env:
           SMOKE_EMAIL: smoke@example.com
@@ -639,10 +644,13 @@ jobs:
           Printer.objects.create(user=user, name='Smoke printer', auth_token='smoke')
           PY
           # stage_frontend.sh moved frontend/ here, node_modules included.
-          node backend/frontend/tests/pages.mjs http://localhost:3334 || {
-            docker logs --tail 80 smoke-web
-            exit 1
-          }
+          # features.mjs uploads G-code and answers the chat in place of OpenAI.
+          for test in pages features; do
+            node "backend/frontend/tests/${test}.mjs" http://localhost:3334 || {
+              docker logs --tail 80 smoke-web
+              exit 1
+            }
+          done
 
       # --timeout for the same reason the CUDA leg carries it: server.py loads
       # the model at import, so it happens inside worker boot, and gunicorn's
