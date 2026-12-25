@@ -7,6 +7,8 @@ export default {
     `/api/v1/printshotfeedbacks/${shotId}/?print_id=${printId}`,
   print: (printId) => `/api/v1/prints/${printId}/`,
   prints: () => '/api/v1/prints/',
+  firstLayerInspectionImages: () => '/api/v1/first_layer_inspection_images/',
+  firstLayerInspectionImage: (imageId) => `/api/v1/first_layer_inspection_images/${imageId}/`,
   printsBulkDelete: () => '/api/v1/prints/bulk_delete/',
   stats: () => `/api/v1/prints/stats/`,
 

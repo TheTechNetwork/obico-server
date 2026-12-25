@@ -28,8 +28,8 @@
         <b-row class="feedback-card">
           <b-col md="8" lg="6">
             <div class="card">
-              <loading :active="firstLayerInspection === null" :is-full-page="true"></loading>
-              <div v-if="firstLayerInspection !== null">
+              <loading :active="loading" :is-full-page="true"></loading>
+              <div v-if="shots.length">
                 <div>
                   <div>
                     <vue-slick-carousel
@@ -90,8 +90,7 @@ export default {
     return {
       shots: [],
       currentShot: 0,
-      firstLayerInspection: null,
-      inspectionId: null,
+      loading: true,
     }
   },
   computed: {},
@@ -102,18 +101,16 @@ export default {
 
   methods: {
     fetchData() {
-      const urlParts = window.location.pathname.split('/')
-      this.inspectionId = urlParts[urlParts.length - 2]
+      const printId = new URLSearchParams(window.location.search).get('print_id')
 
-      const urlParams = new URLSearchParams(window.location.search)
-      this.inspectionId = urlParams.get('print_id')
-
-      axios.get(urls.firstLayerInspection(this.inspectionId)).then((response) => {
-        if (response.data.length) {
-          this.firstLayerInspection = response.data[0]
-          this.shots = this.firstLayerInspection.images.sort((a, b) => a.id - b.id)
-        }
-      })
+      axios
+        .get(urls.firstLayerInspectionImages(), { params: { print_id: printId } })
+        .then((response) => {
+          this.shots = response.data.sort((a, b) => a.id - b.id)
+        })
+        .finally(() => {
+          this.loading = false
+        })
     },
 
     onImageUpdated(data) {
@@ -146,7 +143,7 @@ export default {
       if (page === this.currentShot) {
         return 'page-visiting'
       }
-      return this.shots[page].answered_at ? 'text-success' : 'page-unvisited'
+      return this.shots[page].labels ? 'text-success' : 'page-unvisited'
     },
   },
 }
