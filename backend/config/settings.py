@@ -77,7 +77,6 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sites',
     'django.contrib.humanize',
-    'channels',
     'whitenoise.runserver_nostatic',
     'hijack',
     'simple_history',
@@ -465,20 +464,6 @@ SETTINGS_EXPORT = [
 # Celery
 CELERY_BROKER_URL = REDIS_URL
 CELERY_RESULT_BACKEND = REDIS_URL
-
-# Channels layers
-CHANNEL_LAYERS = {
-    'default': {
-        'BACKEND': 'channels_redis.core.RedisChannelLayer',
-        'CONFIG': {
-            # channels_redis waits for messages 5 seconds at a time. redis-py gives up on
-            # a read after 5 seconds by default, which would close every quiet websocket.
-            "hosts": [{"address": REDIS_URL, "socket_timeout": 15}],
-            'capacity': 1500,
-            'expiry': 60,
-        },
-    },
-}
 
 # Settings to store and serve uploaded images
 

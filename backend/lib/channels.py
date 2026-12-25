@@ -1,11 +1,9 @@
-from asgiref.sync import async_to_sync
-from channels.layers import get_channel_layer
-import json
 from channels_presence.models import Room
 from django.dispatch import receiver
 from channels_presence.signals import presence_changed
 
 from . import cache
+from .websockets.groups import group_send
 
 def octo_group_name(printer_id):
     return 'p_octo.{}'.format(printer_id)
@@ -25,23 +23,20 @@ def send_msg_to_printer(printer_id, msg_dict):
     msg_dict.update({
         'type': 'printer.message',  # mapped to -> printer_message in consumer
     })
-    layer = get_channel_layer()
-    async_to_sync(layer.group_send)(
+    group_send(
         octo_group_name(printer_id),
         msg_dict,
     )
 
 def send_message_to_web(printer_id, msg_dict):
     msg_dict.update({'type': 'web.message'})    # mapped to -> web_message in consumer
-    layer = get_channel_layer()
-    async_to_sync(layer.group_send)(
+    group_send(
         web_group_name(printer_id),
         msg_dict,
     )
 
 def send_status_to_web(printer_id):
-    layer = get_channel_layer()
-    async_to_sync(layer.group_send)(
+    group_send(
         web_group_name(printer_id),
         {
             'type': 'printer.status',         # mapped to -> printer_status in consumer
@@ -49,8 +44,7 @@ def send_status_to_web(printer_id):
     )
 
 def send_janus_to_web(printer_id, msg):
-    layer = get_channel_layer()
-    async_to_sync(layer.group_send)(
+    group_send(
         janus_web_group_name(printer_id),
         {
             'type': 'janus.message',         # mapped to -> janus_message in consumer
@@ -65,8 +59,7 @@ def send_message_to_octoprinttunnel(group_name, data):
         'type': 'octoprinttunnel.message',
         'data': data
     }
-    layer = get_channel_layer()
-    async_to_sync(layer.group_send)(
+    group_send(
         group_name,
         msg_dict,
     )

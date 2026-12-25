@@ -377,7 +377,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     services:
-      # channels talks to redis for the websocket layer, and some of the api
+      # lib/websockets sends its messages through redis, and some of the api
       # tests send through it. A service container is what the deploy runs
       # too; sqlite stays as the database because the settings default is
       # sqlite and the suite is built to run against it.

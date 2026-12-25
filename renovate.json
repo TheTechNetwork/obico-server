@@ -118,7 +118,7 @@
       "pinDigests": false
     },
     {
-      "description": "Hold priority below 2: twisted[http2] (via daphne/channels) requires priority>=1.1.0,<2.0. Lift when twisted allows 2.",
+      "description": "Hold priority below 2: twisted[http2] requires priority>=1.1.0,<2.0. Lift when twisted allows 2.",
       "matchPackageNames": [
         "priority"
       ],

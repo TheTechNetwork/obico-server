@@ -2,11 +2,11 @@ from rest_framework.authentication import SessionAuthentication, BasicAuthentica
 from django.core.exceptions import ObjectDoesNotExist
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.exceptions import AuthenticationFailed
-from channels.auth import AuthMiddlewareStack
 from oauth2_provider.contrib.rest_framework import OAuth2Authentication
 from oauth2_provider.contrib.rest_framework.permissions import TokenHasReadWriteScope
 
 from app.models import Printer
+from lib.websockets.routing import AuthMiddlewareStack
 
 
 class PrinterAuthentication(TokenAuthentication):

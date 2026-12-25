@@ -28,8 +28,6 @@ apprise==2.4.0
 asgiref==3.14.0
     # via
     #   -r requirements.in
-    #   channels
-    #   channels-redis
     #   daphne
     #   django
     #   django-allauth
@@ -67,12 +65,6 @@ cffi==2.1.1
     # via
     #   autobahn
     #   cryptography
-channels==4.3.2
-    # via
-    #   -r requirements.in
-    #   channels-redis
-channels-redis==4.3.0
-    # via -r requirements.in
 charset-normalizer==3.5.3
     # via requests
 click==8.5.1
@@ -105,13 +97,12 @@ cryptography==51.0.1
     #   pyopenssl
     #   service-identity
 daphne==4.2.3
-    # via channels
+    # via -r requirements.in
 dj-database-url==3.2.0
     # via -r requirements.in
 django==6.1.4
     # via
     #   -r requirements.in
-    #   channels
     #   crispy-bootstrap4
     #   dj-database-url
     #   django-allauth
@@ -128,8 +119,6 @@ django==6.1.4
     #   django-widget-tweaks
     #   djangorestframework
 django-allauth==65.23.3
-    # via -r requirements.in
-django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f
     # via -r requirements.in
 django-crispy-forms==2.7
     # via
@@ -290,9 +279,9 @@ mdurl==0.1.2
     # via markdown-it-py
 msgpack==1.2.4
     # via
+    #   -r requirements.in
     #   autobahn
     #   cachecontrol
-    #   channels-redis
 multidict==7.3.0
     # via
     #   aiohttp
@@ -421,7 +410,6 @@ pyyaml==6.0.5
 redis==8.2.1
     # via
     #   -r requirements.in
-    #   channels-redis
     #   django-redis
     #   kombu
 regex==2026.12.23

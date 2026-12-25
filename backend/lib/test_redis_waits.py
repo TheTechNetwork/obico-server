@@ -8,10 +8,11 @@ import asyncio
 import threading
 import uuid
 
-from channels.layers import channel_layers
 from django.test import SimpleTestCase
 
 from lib import cache
+from lib.websockets.groups import group_add, group_send
+from lib.websockets.inbox import open_inbox
 
 QUIET_SECS = 6
 
@@ -19,11 +20,12 @@ QUIET_SECS = 6
 class RedisWaitsTest(SimpleTestCase):
     def test_a_quiet_websocket_still_gets_its_next_message(self):
         async def receive_after_a_quiet_spell():
-            layer = channel_layers.make_backend('default')
-            channel = await layer.new_channel()
-            receiving = asyncio.create_task(layer.receive(channel))
+            group = f'test.{uuid.uuid4().hex}'
+            inbox = open_inbox()
+            await asyncio.to_thread(group_add, group, inbox.channel_name)
+            receiving = asyncio.create_task(inbox.receive())
             await asyncio.sleep(QUIET_SECS)
-            await layer.send(channel, {'type': 'late'})
+            await asyncio.to_thread(group_send, group, {'type': 'late'})
             return await asyncio.wait_for(receiving, 5)
 
         self.assertEqual(asyncio.run(receive_after_a_quiet_spell()), {'type': 'late'})
