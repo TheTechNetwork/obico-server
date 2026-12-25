@@ -1,0 +1,2 @@
+OctoPrint==2.0.3
+OctoPrint-Obico @ git+https://github.com/TheSpaghettiDetective/OctoPrint-Obico@2.7.5

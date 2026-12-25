@@ -546,10 +546,11 @@ jobs:
           docker network create smoke
           docker run --detach --network smoke --name smoke-redis redis:7.2-alpine
           docker run --detach --network smoke --name smoke-web \
-            --publish 3334:3334 \
+            --publish 3334:3334 --publish 15853:3334 \
             --env DJANGO_DEBUG=false \
             --env DJANGO_SECRET_KEY=ci-smoke-not-a-real-secret-0123456789 \
             --env SOCIAL_LOGIN=true \
+            --env OCTOPRINT_TUNNEL_PORT_RANGE=15853-15854 \
             --env REDIS_URL=redis://smoke-redis:6379 \
             --env DATABASE_URL=sqlite:////tmp/obico-smoke.sqlite3 \
             --env INTERNAL_MEDIA_HOST=http://localhost:3334 \
@@ -651,6 +652,23 @@ jobs:
               exit 1
             }
           done
+
+      # A real OctoPrint with a virtual printer: link it, watch it, print on it.
+      - name: Print on a simulated printer
+        if: matrix.name == 'web' && matrix.platform == 'amd64'
+        env:
+          SMOKE_EMAIL: smoke@example.com
+          SMOKE_PASSWORD: ci-smoke-not-a-real-password
+          OCTOPRINT_KEY: ci-smoke-not-a-real-octoprint-key
+        run: |
+          set -euo pipefail
+          printer="$(mktemp -d)"
+          backend/frontend/tests/octoprint/start.sh "${printer}"
+          node backend/frontend/tests/printer.mjs http://localhost:3334 http://localhost:5000 || {
+            tail -n 80 "${printer}/log"
+            docker logs --tail 80 smoke-web
+            exit 1
+          }
 
       # --timeout for the same reason the CUDA leg carries it: server.py loads
       # the model at import, so it happens inside worker boot, and gunicorn's
