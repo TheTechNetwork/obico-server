@@ -9,7 +9,7 @@ private benchmark. This transport belongs only to JusPrin clients.
 import json
 import time
 
-import httpx
+import httpx2
 from openai import OpenAI
 
 
@@ -52,7 +52,10 @@ def _response_input(messages):
 
 
 def _responses_request(chat_request):
-    supported = {'model', 'messages', 'temperature', 'functions', 'function_call', 'tools', 'tool_choice'}
+    # Instructor adds reasoning_effort for GPT-5 and later. Like temperature, it is
+    # accepted and not passed on: the reasoning setting below is the benchmarked one.
+    supported = {'model', 'messages', 'temperature', 'reasoning_effort',
+                 'functions', 'function_call', 'tools', 'tool_choice'}
     unsupported = set(chat_request) - supported
     if unsupported:
         raise ValueError(f"Unsupported JusPrin Chat fields: {sorted(unsupported)}")
@@ -125,11 +128,11 @@ def _chat_completion(response, legacy_functions):
     }
 
 
-class JusPrinResponsesTransport(httpx.BaseTransport):
+class JusPrinResponsesTransport(httpx2.BaseTransport):
     """Translate the existing JusPrin Chat calls to GPT-6 Luna Responses."""
 
     def __init__(self, delegate=None):
-        self.delegate = delegate or httpx.HTTPTransport()
+        self.delegate = delegate or httpx2.HTTPTransport()
 
     def handle_request(self, request):
         if not request.url.path.endswith('/chat/completions'):
@@ -139,7 +142,7 @@ class JusPrinResponsesTransport(httpx.BaseTransport):
         url = request.url.copy_with(path=request.url.path.removesuffix('/chat/completions') + '/responses')
         headers = request.headers.copy()
         headers.pop('content-length', None)
-        upstream_request = httpx.Request(
+        upstream_request = httpx2.Request(
             'POST', url, headers=headers,
             content=json.dumps(payload, ensure_ascii=False).encode('utf-8'),
             extensions=request.extensions,
@@ -147,16 +150,16 @@ class JusPrinResponsesTransport(httpx.BaseTransport):
         upstream = self.delegate.handle_request(upstream_request)
         body = upstream.read()
         if upstream.status_code >= 400:
-            return httpx.Response(upstream.status_code, content=body,
+            return httpx2.Response(upstream.status_code, content=body,
                                   headers={'content-type': 'application/json'}, request=request)
         response_data = json.loads(body)
         if response_data.get('status') not in (None, 'completed'):
             reason = (response_data.get('incomplete_details') or {}).get('reason') or response_data.get('status')
-            return httpx.Response(502, json={
+            return httpx2.Response(502, json={
                 'error': {'message': f"JusPrin Responses request {response_data['status']}: {reason}"}
             }, request=request)
         converted = _chat_completion(response_data, bool(chat_request.get('functions')))
-        return httpx.Response(200, json=converted, request=request)
+        return httpx2.Response(200, json=converted, request=request)
 
     def close(self):
         self.delegate.close()
@@ -169,6 +172,6 @@ def create_jusprin_client(api_key, base_url, model):
             api_key=api_key,
             base_url=base_url,
             timeout=90,
-            http_client=httpx.Client(transport=JusPrinResponsesTransport()),
+            http_client=httpx2.Client(transport=JusPrinResponsesTransport()),
         )
     return OpenAI(api_key=api_key, base_url=base_url)

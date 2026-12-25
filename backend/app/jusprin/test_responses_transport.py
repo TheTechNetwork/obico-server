@@ -2,13 +2,16 @@
 
 import json
 import unittest
+from unittest.mock import patch
 
-import httpx
+import httpx2
+import instructor
+from pydantic import BaseModel
 
-from app.jusprin.responses_transport import JusPrinResponsesTransport
+from app.jusprin.responses_transport import JusPrinResponsesTransport, create_jusprin_client
 
 
-class StubTransport(httpx.BaseTransport):
+class StubTransport(httpx2.BaseTransport):
     def __init__(self, status=200, output=None):
         self.status = status
         self.output = output if output is not None else [{'type': 'message', 'content': [{'type': 'output_text', 'text': 'Ready'}]}]
@@ -17,8 +20,8 @@ class StubTransport(httpx.BaseTransport):
     def handle_request(self, request):
         self.request = request
         if self.status >= 400:
-            return httpx.Response(self.status, json={'error': {'message': 'Rejected'}}, request=request)
-        return httpx.Response(200, json={
+            return httpx2.Response(self.status, json={'error': {'message': 'Rejected'}}, request=request)
+        return httpx2.Response(200, json={
             'id': 'resp_test', 'model': 'gpt-6-luna', 'created_at': 1,
             'output': self.output,
             'usage': {'input_tokens': 11, 'output_tokens': 7, 'total_tokens': 18},
@@ -29,7 +32,7 @@ class JusPrinResponsesTransportTest(unittest.TestCase):
     def send(self, chat_body, upstream=None):
         upstream = upstream or StubTransport()
         transport = JusPrinResponsesTransport(delegate=upstream)
-        request = httpx.Request('POST', 'https://api.openai.com/v1/chat/completions', json=chat_body)
+        request = httpx2.Request('POST', 'https://api.openai.com/v1/chat/completions', json=chat_body)
         return transport.handle_request(request), upstream
 
     def test_text_and_usage(self):
@@ -80,15 +83,34 @@ class JusPrinResponsesTransportTest(unittest.TestCase):
         self.assertEqual(error.json()['error']['message'], 'Rejected')
 
     def test_incomplete_response_is_not_silently_accepted(self):
-        class IncompleteTransport(httpx.BaseTransport):
+        class IncompleteTransport(httpx2.BaseTransport):
             def handle_request(self, request):
-                return httpx.Response(200, json={
+                return httpx2.Response(200, json={
                     'status': 'incomplete', 'output': [],
                     'incomplete_details': {'reason': 'max_output_tokens'},
                 }, request=request)
 
         response, _ = self.send({'model': 'gpt-6-luna', 'messages': []}, IncompleteTransport())
         self.assertEqual(response.status_code, 502)
+
+    def test_the_openai_client_and_instructor_use_the_transport(self):
+        class Plate(BaseModel):
+            printable: bool
+
+        upstream = StubTransport(output=[{
+            'type': 'function_call', 'call_id': 'call_1', 'name': 'Plate', 'arguments': '{"printable": true}',
+        }])
+        with patch('app.jusprin.responses_transport.httpx2.HTTPTransport', return_value=upstream):
+            client = create_jusprin_client('key', 'https://api.openai.com/v1', 'gpt-6-luna')
+        self.addCleanup(client.close)
+
+        plate = instructor.from_openai(client).chat.completions.create(
+            model='gpt-6-luna', messages=[{'role': 'user', 'content': 'Check'}], response_model=Plate)
+
+        self.assertIs(plate.printable, True)
+        self.assertEqual(upstream.request.url.path, '/v1/responses')
+        self.assertEqual(json.loads(upstream.request.content)['reasoning'], {'effort': 'low'})
+        self.assertEqual(upstream.request.headers['authorization'], 'Bearer key')
 
 
 if __name__ == '__main__':
