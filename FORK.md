@@ -42,3 +42,6 @@ updates automerge once CI is green. The frontend (Vue 2) is left out.
   merge didn't bring back an import of a dropped one.
 - `ml_api/requirements.fork.lock` (our image) is hash-locked; upstream's own ML image files
   are not built here and Renovate leaves them alone.
+- `website/package.json` uses Yarn `resolutions` to swap Docusaurus's abandoned `file-loader`,
+  `url-loader` and `@svgr/webpack` for our `@unabandoned` forks. Drop an entry once Docusaurus
+  stops asking for that package.

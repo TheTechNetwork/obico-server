@@ -20,15 +20,17 @@
     "@docusaurus/theme-mermaid": "3.10.2",
     "@docusaurus/theme-search-algolia": "^3.7.0",
     "@mdx-js/react": "^3.1.0",
-    "@svgr/webpack": "^8.0.0",
     "clsx": "^2.0.0",
-    "file-loader": "^6.2.0",
     "plugin-image-zoom": "flexanalytics/plugin-image-zoom",
     "prism-react-renderer": "^2.0.0",
     "react": "19",
     "react-dom": "19",
-    "react-medium-image-zoom": "^5.0.0",
-    "url-loader": "^4.1.1"
+    "react-medium-image-zoom": "^5.0.0"
+  },
+  "resolutions": {
+    "@svgr/webpack": "npm:@unabandoned/svgr-webpack@^9.0.0",
+    "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
+    "url-loader": "npm:@unabandoned/url-loader@^5.0.0"
   },
   "browserslist": {
     "production": [
@@ -44,6 +46,6 @@
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
   "engines": {
-    "node": ">=20.0"
+    "node": "^22.18.0 || >=24.11.0"
   }
 }
