@@ -662,6 +662,10 @@ jobs:
           OCTOPRINT_KEY: ci-smoke-not-a-real-octoprint-key
         run: |
           set -euo pipefail
+          # The plugin runs its own Janus from this package for live video.
+          sudo apt-get update --quiet=2
+          sudo apt-get install --quiet=2 --yes --no-install-recommends ffmpeg janus
+          sudo systemctl disable --now janus || true
           printer="$(mktemp -d)"
           backend/frontend/tests/octoprint/start.sh "${printer}"
           node backend/frontend/tests/printer.mjs http://localhost:3334 http://localhost:5000 || {

@@ -7,7 +7,6 @@ plugins:
     snapshot: http://localhost:4020/snapshot
     stream: http://localhost:4020/stream
   obico:
-    disable_video_streaming: true
     endpoint_prefix: http://localhost:3334
   virtual_printer:
     enabled: true

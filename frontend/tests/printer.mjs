@@ -16,12 +16,27 @@ let control // the address of the printer's control page
 
 async function startCamera() {
   const scene = await context.newPage()
-  await scene.setContent('<body style="background: teal"><h1>Simulated camera</h1>')
-  const picture = await scene.screenshot({ type: 'jpeg' })
+  const pictures = []
+  for (const color of ['teal', 'navy']) {
+    await scene.setContent(`<body style="background: ${color}; color: white"><h1>Simulated camera</h1>`)
+    pictures.push(await scene.screenshot({ type: 'jpeg' }))
+  }
   await scene.close()
   return createServer((request, response) => {
-    response.setHeader('content-type', 'image/jpeg')
-    response.end(picture)
+    if (request.url !== '/stream') {
+      response.setHeader('content-type', 'image/jpeg')
+      response.end(pictures[0])
+      return
+    }
+    response.setHeader('content-type', 'multipart/x-mixed-replace; boundary=frame')
+    let count = 0
+    const timer = setInterval(() => {
+      const picture = pictures[Math.floor(count++ / 25) % 2] // changes color once a second
+      response.write(`--frame\r\nContent-Type: image/jpeg\r\nContent-Length: ${picture.length}\r\n\r\n`)
+      response.write(picture)
+      response.write('\r\n')
+    }, 40) // 25 a second, the rate ffmpeg assumes
+    response.on('close', () => clearInterval(timer))
   }).listen(4020)
 }
 
@@ -60,6 +75,15 @@ async function showStatusAndCamera() {
       (img) => img.src.includes('/media/') && img.naturalWidth > 0
     )
   )
+}
+
+async function watchLiveVideo() {
+  await page.goto(control)
+  // Two seconds of video that keeps playing, not just a first frame.
+  await page.waitForFunction(() => {
+    const video = [...document.querySelectorAll('.stream-container video')].find((v) => v.checkVisibility())
+    return video?.videoWidth > 0 && video.currentTime > 2 && video.getVideoPlaybackQuality().totalVideoFrames > 10
+  })
 }
 
 async function setTemperature() {
@@ -133,6 +157,7 @@ for (const step of [
   useTerminal,
   print,
   openOctoPrintThroughTheServer,
+  watchLiveVideo,
 ]) {
   try {
     await step()
