@@ -35,6 +35,8 @@ export default {
     },
   },
 
+  emits: ['TempEditClicked'],
+
   computed: {
     heaterIcon() {
       const key = this.tempKey.toLowerCase()

@@ -11,14 +11,14 @@
           </div>
           <div v-else class="secondary-title" :class="statusClass">{{ statusText }}</div>
         </div>
-        <div class="d-flex ml-2">
+        <div class="d-flex ms-2">
           <b-button
             variant="outline-secondary"
             :href="`/printers/${printer.id}/control/`"
-            class="px-4 mr-2"
+            class="px-4 me-2"
             >{{$t("Open")}}&nbsp;{{$t("Details")}}
           </b-button>
-          <b-dropdown right no-caret toggle-class="icon-btn">
+          <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn">
             <template #button-content>
               <i class="fas fa-ellipsis-v"></i>
             </template>
@@ -52,7 +52,7 @@
         <button
           id="not-a-failure"
           type="button"
-          class="btn btn-outline-primary btn-sm float-right"
+          class="btn btn-outline-primary btn-sm float-end"
           @click="onNotAFailureClicked($event, false)"
         >
           {{$t("Not a failure?")}}
@@ -65,7 +65,7 @@
           class="overlay-top text-center"
           style="left: 0; width: 100%; top: 50%; margin-top: -55px"
         >
-          <H1><i class="far fa-eye-slash"></i></H1>
+          <h1><i class="far fa-eye-slash"></i></h1>
           <h5 class="text-warning">{{ $t("Failure Detection is Off") }}</h5>
           <small v-if="printer.not_watching_reason"
             >{{ printer.not_watching_reason }}.
@@ -121,22 +121,22 @@
                     >
                     <i18next :translation="$t('Enable AI failure detection {localizedDom}')">
                       <template #localizedDom>
-                        <div v-if="!watchForFailures" class="text-muted font-weight-light font-size-sm"> {{$t("AI failure detection is disabled. You are on your own")}}.</div>
+                        <div v-if="!watchForFailures" class="text-muted fw-light font-size-sm"> {{$t("AI failure detection is disabled. You are on your own")}}.</div>
                       </template>
                     </i18next>
 
                   </label>
-                  <div class="custom-control custom-switch">
+                  <div class="form-check form-switch">
                     <input
                       :id="'watching_enabled-toggle-' + printer.id"
                       type="checkbox"
                       name="watching_enabled"
-                      class="custom-control-input update-printer"
+                      class="form-check-input update-printer"
                       :checked="watchForFailures"
                       @click="onWatchForFailuresToggled"
                     />
                     <label
-                      class="custom-control-label"
+                      class="form-check-label"
                       :for="'watching_enabled-toggle-' + printer.id"
                       style="font-size: 1rem"
                     ></label>
@@ -148,21 +148,21 @@
                   <label class="toggle-label" :for="'pause-toggle-' + printer.id">
                     <i18next :translation="$t('Pause on detected failures {localizedDom}')">
                       <template #localizedDom>
-                        <div v-if="!pauseOnFailure" class="text-muted font-weight-light font-size-sm"> {{$t("You will still be alerted via notifications")}}</div>
+                        <div v-if="!pauseOnFailure" class="text-muted fw-light font-size-sm"> {{$t("You will still be alerted via notifications")}}</div>
                       </template>
                     </i18next>
                   </label>
-                  <div class="custom-control custom-switch">
+                  <div class="form-check form-switch">
                     <input
                       :id="'pause-toggle-' + printer.id"
                       type="checkbox"
                       name="pause_on_failure"
-                      class="custom-control-input update-printer"
+                      class="form-check-input update-printer"
                       :checked="pauseOnFailure"
                       @click="onPauseOnFailureToggled"
                     />
                     <label
-                      class="custom-control-label"
+                      class="form-check-label"
                       :for="'pause-toggle-' + printer.id"
                       style="font-size: 1rem"
                     >
@@ -277,6 +277,9 @@ export default {
       required: true,
     },
   },
+
+  emits: ['PrinterUpdated'],
+
   data() {
     return {
       section_toggles: {

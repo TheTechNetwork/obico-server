@@ -16,7 +16,7 @@
           id="id_preset"
           v-model="preset"
           class="form-control"
-          @change="onPresetChanged"
+          @update:model-value="onPresetChanged"
         >
           <b-form-select-option
             v-for="pre in allPresets"

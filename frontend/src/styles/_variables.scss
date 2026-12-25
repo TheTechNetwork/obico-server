@@ -37,7 +37,16 @@ $danger:        $red !default;
 $light:         lighten($gray-200, 35%) !default;
 $dark:          $gray-200 !default;
 
-$yiq-contrasted-threshold:  185 !default;
+// Colors, spacing and sizes that Bootstrap 5 changed and Obico keeps as they were
+$min-contrast-ratio:        1.7 !default;
+$link-decoration:           none !default;
+$grid-gutter-width:         30px !default;
+$enable-rfs:                false !default;
+$small-font-size:           80% !default;
+$hr-border-color:           var(--color-divider) !default;
+$hr-opacity:                1 !default;
+$grid-breakpoints:          (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px) !default;
+$container-max-widths:      (sm: 540px, md: 720px, lg: 960px, xl: 1140px) !default;
 
 // Body
 
@@ -57,16 +66,12 @@ $text-muted:                  rgba(255,255,255,.4) !default;
 
 // Tables
 
-$table-accent-bg:             rgba($white,.05) !default;
+$table-color:                 var(--color-text-primary) !default;
+$table-bg:                    transparent !default;
+$table-striped-bg:            var(--color-table-accent) !default;
 $table-hover-bg:              rgba($white,.075) !default;
 
 $table-border-color:          rgba($black,.15) !default;
-
-$table-head-bg:               $light !default;
-
-$table-dark-bg:               $light !default;
-$table-dark-border-color:     $gray-200 !default;
-$table-dark-color:            $body-bg !default;
 
 // Forms
 
@@ -74,8 +79,19 @@ $input-border-color:                transparent !default;
 
 $input-group-addon-color:           $body-color !default;
 
-$custom-file-button-color:          $white !default;
-$custom-file-border-color:          $gray-200 !default;
+$form-text-font-size:               null !default;
+$form-text-color:                   null !default;
+
+$form-check-input-width:            1em !default;
+$form-check-input-bg:               transparent !default;
+$form-check-input-border:           2px solid var(--color-text-primary) !default;
+$form-check-input-border-radius:    0 !default;
+$form-check-input-focus-border:     var(--color-primary) !default;
+$form-check-input-focus-box-shadow: none !default;
+$form-check-input-checked-bg-color: var(--color-primary) !default;
+$form-check-input-checked-border-color: var(--color-primary) !default;
+$form-check-input-active-filter:    none !default;
+$form-switch-width:                 1.75em !default;
 
 // Dropdowns
 

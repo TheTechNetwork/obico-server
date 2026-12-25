@@ -14,9 +14,9 @@
       <div v-if="!isPopup && isCloud" class="actions-with-selected-desktop">
         <b-form-group class="m-0">
           <b-form-checkbox
-            :checked="allSelected"
+            :model-value="allSelected"
             size="md"
-            @click.native.capture.stop.prevent="toggleSelectAll"
+            @update:model-value="toggleSelectAll"
           ></b-form-checkbox>
         </b-form-group>
         <div>
@@ -43,7 +43,7 @@
         </div>
       </div>
 
-      <search-input class="search-input mr-3" @input="updateSearch"></search-input>
+      <search-input class="search-input me-3" @update:model-value="updateSearch"></search-input>
     </template>
     <template #topBarRight>
       <div class="action-panel">
@@ -58,7 +58,7 @@
           <i class="fas fa-folder-plus"></i>
         </a>
         <!-- Select storage -->
-        <b-dropdown right no-caret toggle-class="action-btn icon-btn">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="action-btn icon-btn">
           <template #button-content>
             <i class="fas fa-server"></i>
           </template>
@@ -97,7 +97,7 @@
           </b-dropdown-item>
         </b-dropdown>
         <!-- Sorting -->
-        <b-dropdown right no-caret toggle-class="action-btn icon-btn" title="Sort By">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="action-btn icon-btn" title="Sort By">
           <template #button-content>
             <i class="fas fa-sort-amount-down"></i>
           </template>
@@ -109,7 +109,7 @@
           />
         </b-dropdown>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>
@@ -194,23 +194,20 @@
       <b-container>
         <b-row>
           <b-col>
-            <vue-dropzone
+            <g-code-uploader
               v-if="isCloud"
               id="dropzone"
-              ref="gcodesDropzone"
+              ref="uploader"
               class="upload-box"
               :options="dropzoneOptions"
-              :use-custom-slot="true"
-              @vdropzone-queue-complete="gcodeUploadSuccess"
-              @vdropzone-error="gcodeUploadError"
-              @vdropzone-sending="addParentFolderParam"
+              @queue-complete="gcodeUploadSuccess"
+              @upload-error="gcodeUploadError"
+              @sending="addParentFolderParam"
             >
-              <div class="dz-message needsclick">
-                <i class="fas fa-upload fa-2x"></i> <br />
-                <div>{{ $t("G-Code file (*.gcode, *.gco, or *.g) only.") }}</div>
-                <div>{{ $t('Up to {maxFilesize} MB each file, {maxTotalFilesize} GB total.',{maxFilesize,maxTotalFilesize}) }}</div>
-              </div>
-            </vue-dropzone>
+              <i class="fas fa-upload fa-2x"></i> <br />
+              <div>{{ $t("G-Code file (*.gcode, *.gco, or *.g) only.") }}</div>
+              <div>{{ $t('Up to {maxFilesize} MB each file, {maxTotalFilesize} GB total.',{maxFilesize,maxTotalFilesize}) }}</div>
+            </g-code-uploader>
 
             <div v-if="!isCloud && isAgentMoonraker && searchStateIsActive" class="notice-block">
               <div class="icon">
@@ -280,8 +277,6 @@
 
 <script>
 import PageLayout from '@src/components/PageLayout.vue'
-import vue2Dropzone from 'vue2-dropzone'
-import 'vue2-dropzone/dist/vue2Dropzone.min.css'
 import urls from '@config/server-urls'
 import axios from 'axios'
 import escape from 'lodash/escape'
@@ -304,6 +299,7 @@ import {
   listPrinterLocalGCodesOctoPrint,
   listPrinterLocalGCodesMoonraker,
 } from '@src/lib/printer-local-comm'
+import GCodeUploader from '@src/components/g-codes/GCodeUploader.vue'
 import GCodeFileStructure from '@src/components/g-codes/GCodeFileStructure.vue'
 import SortingDropdown, { restoreSortingValue } from '@src/components/SortingDropdown'
 import CascadedDropdown from '@src/components/CascadedDropdown'
@@ -331,7 +327,7 @@ export default {
   components: {
     PageLayout,
     SearchInput,
-    vueDropzone: vue2Dropzone,
+    GCodeUploader,
     GCodeFileStructure,
     RenameModal,
     MoveModal,
@@ -372,6 +368,8 @@ export default {
       },
     },
   },
+
+  emits: ['openFile'],
 
   data() {
     return {
@@ -804,13 +802,10 @@ export default {
         formData.append('parent_folder', this.parentFolder)
       }
     },
-    gcodeUploadSuccess() {
-      const printAfterUpload =
-        this.targetPrinter &&
-        this.$refs.gcodesDropzone.getAcceptedFiles().length === 1 &&
-        this.$refs.gcodesDropzone.getRejectedFiles().length === 0
+    gcodeUploadSuccess({ accepted, rejected }) {
+      const printAfterUpload = this.targetPrinter && accepted === 1 && rejected === 0
 
-      this.$refs.gcodesDropzone.removeAllFiles()
+      this.$refs.uploader.removeAllFiles()
       this.files = []
       this.fetchFilesAndFolders(true, printAfterUpload)
     },
@@ -941,7 +936,7 @@ export default {
           Swal: this.$swal,
           onCommandSent: () => {
             if (this.isPopup) {
-              this.$bvModal.hide('b-modal-gcodes' + this.targetPrinter.id)
+              this.onClose?.()
             }
           },
         })
@@ -1022,7 +1017,7 @@ export default {
   margin-right: 1rem
   .label
     cursor: pointer
-  ::v-deep .custom-checkbox .custom-control-label::before
+  :deep(.form-check-input)
     border-radius: var(--border-radius-xs)
   @media (max-width: 576px)
     display: none

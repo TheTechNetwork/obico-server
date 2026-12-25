@@ -9,14 +9,14 @@
           :errors="errorMessages.notification_enabled"
           :saving="saving.notification_enabled"
         >
-          <div class="custom-control custom-checkbox form-check-inline">
+          <div class="form-check form-check-inline">
             <input
               id="id_notification_enabled"
               v-model="notificationsEnabled"
               type="checkbox"
-              class="custom-control-input"
+              class="form-check-input"
             />
-            <label class="custom-control-label" for="id_notification_enabled">
+            <label class="form-check-label" for="id_notification_enabled">
               {{$t("Enable notifications")}}
             </label>
           </div>
@@ -33,16 +33,9 @@
             <label for="id_notification_enabled">{{ $t("Enable notifications") }}</label>
           </div>
           <div class="setting-item-switch">
-            <onoff-toggle
+            <on-off-toggle
               v-model="notificationsEnabled"
               :theme="theme"
-              :width="theme === 'ios' ? 48 : 30"
-              :height="theme === 'ios' ? 24 : 12"
-              :on-color="theme === 'ios' ? 'var(--color-primary)' : 'var(--color-primary-muted)'"
-              off-color="var(--color-divider)"
-              border-color="var(--color-divider)"
-              :thumb-color="theme === 'ios' ? '#fff' : 'var(--color-primary)'"
-              class="mb-0"
             />
           </div>
         </div>
@@ -52,6 +45,7 @@
 </template>
 
 <script>
+import OnOffToggle from '@src/components/OnOffToggle.vue'
 import SavingAnimation from '@src/components/SavingAnimation.vue'
 import { mobilePlatform } from '@src/lib/page-context'
 
@@ -59,6 +53,7 @@ export default {
   name: 'GeneralNotifications',
 
   components: {
+    OnOffToggle,
     SavingAnimation,
   },
 
@@ -76,6 +71,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['updateSetting'],
 
   data() {
     return {

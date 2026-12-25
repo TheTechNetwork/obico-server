@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import vue from '@vitejs/plugin-vue2'
+import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 
 const local = (path) => fileURLToPath(new URL(path, import.meta.url))
@@ -33,8 +33,14 @@ export default defineConfig(({ command }) => ({
       '@config': local('src/config'),
       '@static': local('static'),
       // Templates written in the Django pages are compiled in the browser.
-      vue: 'vue/dist/vue.esm.js',
+      vue: 'vue/dist/vue.esm-bundler.js',
     },
+  },
+
+  define: {
+    __VUE_OPTIONS_API__: true,
+    __VUE_PROD_DEVTOOLS__: false,
+    __VUE_PROD_HYDRATION_MISMATCH_DETAILS__: false,
   },
 
   build: {
@@ -42,10 +48,6 @@ export default defineConfig(({ command }) => ({
     emptyOutDir: true,
     sourcemap: true,
     chunkSizeWarningLimit: 7000,
-    commonjsOptions: {
-      // Older packages call require('vue') and expect Vue itself, not a wrapper around it.
-      requireReturnsDefault: (id) => (/\/vue\/dist\//.test(id) ? 'preferred' : false),
-    },
     rollupOptions: {
       input: { root: main, styles: local('src/styles/index.js') },
       output: {
@@ -59,9 +61,6 @@ export default defineConfig(({ command }) => ({
       },
     },
   },
-
-  // The dev server doesn't find this one by itself: only .vue files in a package import it.
-  optimizeDeps: { include: ['vue2-canvas-gauges > canvas-gauges'] },
 
   server: {
     host: '0.0.0.0',

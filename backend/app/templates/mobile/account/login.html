@@ -37,39 +37,31 @@
           {% csrf_token %}
           {% with WIDGET_ERROR_CLASS='field_error' WIDGET_REQUIRED_CLASS='field_required' %}
           <div class="input-group mb-3">
-            <div class="input-group-prepend">
-              <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
-                <i class="fas fa-envelope"></i>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
+              <i class="fas fa-envelope"></i>
+            </span>
             {% render_field form.login class="form-control rounded-0" placeholder=email_placeholder %}
-            <div class="input-group-append">
-              <span class="input-group-text form-control" style="border-radius: 0 50% 50% 0;">
-                <a href="#" data-toggle="modal" data-target="#loginHelpMessage">
-                  <i class="fas fa-lg fa-question-circle"></i>
-                </a>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 0 50% 50% 0;">
+              <a href="#" data-bs-toggle="modal" data-bs-target="#loginHelpMessage">
+                <i class="fas fa-lg fa-question-circle"></i>
+              </a>
+            </span>
           </div>
           <div class="input-group mb-3">
-            <div class="input-group-prepend">
-              <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
-                <i class="fas fa-lock"></i>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
+              <i class="fas fa-lock"></i>
+            </span>
             {% render_field form.password class="form-control" style="border-radius: 0;" placeholder=password_placeholder %}
-            <div class="input-group-append">
-              <span class="input-group-text form-control" style="border-radius: 0 50% 50% 0;">
-                <a href="#" onclick="togglePasswordVisibility(event)">
-                  <i class="fas fa-lg fa-eye"></i>
-                </a>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 0 50% 50% 0;">
+              <a href="#" onclick="togglePasswordVisibility(event)">
+                <i class="fas fa-lg fa-eye"></i>
+              </a>
+            </span>
           </div>
           <div class="mt-1 d-flex justify-content-between">
-            <div class="custom-control custom-checkbox form-check-inline">
-              <input type="checkbox" checked name="remember" class="custom-control-input" id="remember-checkbox">
-              <label class="custom-control-label" style="font-size: 16px;" for="remember-checkbox">{% trans "Remember me" %}</label>
+            <div class="form-check form-check-inline">
+              <input type="checkbox" checked name="remember" class="form-check-input" id="remember-checkbox">
+              <label class="form-check-label" style="font-size: 16px;" for="remember-checkbox">{% trans "Remember me" %}</label>
             </div>
             <div>
               <a class="button secondaryAction" href="{% url 'account_reset_password' %}">{% trans "Forgot Password?" %}</a>
@@ -79,11 +71,11 @@
           {% if redirect_field_value %}
           <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
           {% endif %}
-          <button type="submit" class="btn btn-primary btn-block">{% trans "Sign In" %}</button>
+          <button type="submit" class="btn btn-primary w-100">{% trans "Sign In" %}</button>
           {% if PASSKEY_LOGIN_ENABLED and page_context.app_supports_passkeys %}
           {# Submits the passkey form added in page_js below; allauth's script asks for the passkey first. #}
-          <button type="submit" form="mfa_login" id="passkey_login" class="btn btn-outline-primary btn-block mt-2">
-            <i class="fas fa-key mr-2"></i>{% trans "Sign in with a passkey" %}
+          <button type="submit" form="mfa_login" id="passkey_login" class="btn btn-outline-primary w-100 mt-2">
+            <i class="fas fa-key me-2"></i>{% trans "Sign in with a passkey" %}
           </button>
           {% endif %}
 
@@ -93,11 +85,9 @@
               <div class="modal-content">
                 <div class="modal-header">
                   <h5 class="modal-title" id="exampleModalLongTitle">{% trans "Having trouble?" %}</h5>
-                  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                  </button>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body text-left">
+                <div class="modal-body text-start">
                   <ul>
                     <li>{% trans "Your sign-in credential is the same for the mobile app and the web app. If you previously signed up using the web app, you can use the same to sign in here." %}</li>
                     <li>{% trans "Even if you signed up without a password, you can still" %} <a class="button secondaryAction" href="{% url 'account_reset_password' %}">{% trans "reset password" %}</a> {% trans "using the same email address." %}</li>
@@ -106,7 +96,7 @@
                   </ul>
                 </div>
                 <div class="modal-footer">
-                  <button type="button" class="btn btn-primary" data-dismiss="modal">{% trans "Close" %}</button>
+                  <button type="button" class="btn btn-primary" data-bs-dismiss="modal">{% trans "Close" %}</button>
                 </div>
               </div>
             </div>
@@ -126,16 +116,16 @@
 
             {% for provider in socialaccount_providers %}
               {% if provider.id == "google" %}
-              <a href="{% provider_login_url "google" method="oauth2" %}" class="btn btn-block google-btn text-white"
+              <a href="{% provider_login_url "google" method="oauth2" %}" class="btn w-100 google-btn text-white"
                 role="button" aria-label="{% trans 'Login with Google' %}">
-                <i class="fab fa-google mr-2"></i>{% trans "Continue with Google" %}
+                <i class="fab fa-google me-2"></i>{% trans "Continue with Google" %}
               </a>
               {% endif %}
             {% endfor %}
             {% if page_context.app_platform == 'ios' and page_context.syndicate.name == "base" %}
-            <a href="{% provider_login_url "apple" method="oauth2" %}" class="btn btn-block apple-btn text-white"
+            <a href="{% provider_login_url "apple" method="oauth2" %}" class="btn w-100 apple-btn text-white"
               role="button" aria-label="{% trans 'Login with Apple' %}">
-              <i class="fab fa-apple mr-2"></i>{% trans "Continue with Apple" %}
+              <i class="fab fa-apple me-2"></i>{% trans "Continue with Apple" %}
             </a>
             {% endif %}
           </div>

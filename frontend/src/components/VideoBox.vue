@@ -1,12 +1,18 @@
 <template>
   <div class="card-img-top">
-    <video-player
-      ref="videoPlayer"
-      class="vjs-default-skin vjs-big-play-centered"
-      :options="playerOptions"
-      :playsinline="true"
+    <video
+      class="video-player"
+      :class="{ fluid }"
+      :src="videoUrl"
+      :poster="posterUrl"
+      :autoplay="autoplay"
+      :controlslist="defaultFullScreenToggle ? 'nodownload' : 'nodownload nofullscreen'"
+      controls
+      muted
+      playsinline
+      preload="none"
       @timeupdate="onTimeUpdate"
-    />
+    ></video>
     <div class="buttons-container">
       <a
         v-if="downloadBtn"
@@ -40,14 +46,8 @@
 </template>
 
 <script>
-import 'video.js/dist/video-js.css'
-import { videoPlayer } from 'vue-video-player'
-
 export default {
   name: 'VideoBox',
-  components: {
-    videoPlayer,
-  },
   props: {
     videoUrl: {
       type: String,
@@ -82,31 +82,12 @@ export default {
       default: false,
     },
   },
-  computed: {
-    playerOptions() {
-      return {
-        // videojs options
-        muted: true,
-        preload: 'none',
-        language: 'en',
-        playbackRates: [0.5, 1, 1.5, 2],
-        fluid: this.fluid,
-        fill: !this.fluid,
-        autoplay: this.autoplay,
-        sources: [
-          {
-            type: 'video/mp4',
-            src: this.videoUrl,
-          },
-        ],
-        controlBar: { fullscreenToggle: this.defaultFullScreenToggle },
-        poster: this.posterUrl,
-      }
-    },
-  },
+
+  emits: ['download', 'fullscreen', 'exitFullscreen', 'timeupdate'],
+
   methods: {
-    onTimeUpdate(event) {
-      this.$emit('timeupdate', event.currentTime() / event.duration())
+    onTimeUpdate({ target }) {
+      this.$emit('timeupdate', target.currentTime / target.duration)
     },
   },
 }
@@ -116,6 +97,14 @@ export default {
 .card-img-top
   position: relative
   background-color: black
+
+  .video-player
+    display: block
+    width: 100%
+    object-fit: contain
+
+    &.fluid
+      aspect-ratio: 16 / 9
 
   .buttons-container
     position: absolute

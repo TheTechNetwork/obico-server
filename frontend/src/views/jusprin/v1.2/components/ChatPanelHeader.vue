@@ -1,14 +1,14 @@
 <template>
   <div class="chat-header">
     <div class="header-left">
-      <div class="custom-control custom-checkbox">
+      <div class="form-check">
         <input
           id="dont-show-checkbox"
           v-model="chatPanelPopUpOnErrors"
-          class="custom-control-input"
+          class="form-check-input"
           type="checkbox"
         />
-        <label class="custom-control-label" for="dont-show-checkbox"> {{ $t("Pop up on errors") }} </label>
+        <label class="form-check-label" for="dont-show-checkbox"> {{ $t("Pop up on errors") }} </label>
       </div>
     </div>
 
@@ -81,6 +81,9 @@ export default {
       default: null,
     },
   },
+
+  emits: ['show-upgrade-modal', 'show-discord-support-message', 'show-contact-support-form'],
+
   data() {
     return {
       curChatPanelViewMode: 'large',
@@ -259,10 +262,10 @@ export default {
   color: rgba(255, 255, 255, 0.5)
   margin: 0 8px
 
-.custom-control-input
+.form-check-input
   cursor: pointer
 
-.custom-control-label
+.form-check-label
   cursor: pointer
   font-size: 14px
 
@@ -303,12 +306,12 @@ export default {
     background-color: var(--color-danger)
   margin-bottom: 0
 
-.custom-control-label::before
+.form-check-input
   border-color: white !important
   border-width: 1px
   border-style: solid
 
-.custom-control-input:checked ~ .custom-control-label::before
+.form-check-input:checked
   border-color: white !important
   border-width: 1px
   border-style: solid

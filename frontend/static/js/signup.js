@@ -1,30 +1,24 @@
-$(document).ready(function () {
-    $('input#tos-checkbox').on('change', function () {
-        if (this.checked) {
-            $('a.btn').removeClass('disabled');
-            $('button.btn').removeClass('disabled');
-            $('button.btn').removeAttr('disabled');
-        } else {
-            $('a.btn').addClass('disabled');
-            $('button.btn').addClass('disabled');
-            $('button.btn').attr("disabled", true);
-        }
-    });
-    $('.popover').popover({
-        container: 'body'
-    });
-
-    jQuery.fn.preventDoubleSubmission = function() {
-        $(this).on('submit', function(event) {
-            var $form = $(this);
-            var $submitButton = $form.find('button[type="submit"]');
-            $submitButton.prop('disabled', true).addClass('disabled');
-
-            setTimeout(function() {
-                $submitButton.prop('disabled', false).removeClass('disabled');
-            }, 3000);
+document.addEventListener('DOMContentLoaded', function () {
+    var tosCheckbox = document.querySelector('input#tos-checkbox');
+    if (tosCheckbox) {
+        tosCheckbox.addEventListener('change', function () {
+            document.querySelectorAll('a.btn, button.btn').forEach(function (button) {
+                button.classList.toggle('disabled', !tosCheckbox.checked);
+                if (button.tagName === 'BUTTON') button.disabled = !tosCheckbox.checked;
+            });
         });
-    };
+    }
 
-   $('#signup_form').preventDoubleSubmission();
+    // Prevent double submission
+    var form = document.getElementById('signup_form');
+    form.addEventListener('submit', function () {
+        var submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        submitButton.classList.add('disabled');
+
+        setTimeout(function () {
+            submitButton.disabled = false;
+            submitButton.classList.remove('disabled');
+        }, 3000);
+    });
 });

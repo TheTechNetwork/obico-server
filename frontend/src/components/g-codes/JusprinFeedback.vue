@@ -4,7 +4,7 @@
       <div>
         <font-awesome-icon :icon="['fas', 'wand-magic-sparkles']" />
       </div>
-      <div class="ml-2">
+      <div class="ms-2">
         {{ $t('Sliced with Obico AI Assistant.') }}
         <a href="#" @click="showChatHistory"> {{ $t('View the chat history.') }} </a>
       </div>
@@ -28,7 +28,7 @@
     </div>
     <transition name="fade">
       <div v-if="showTextFeedback" class="text-feedback mt-3">
-        <div class="form-group">
+        <div class="mb-3">
             <textarea
               v-model="textFeedback"
               class="form-control"
@@ -37,7 +37,7 @@
               :placeholder="$t('Tell us more')"
             ></textarea>
         </div>
-        <div class="text-right">
+        <div class="text-end">
           <button @click="submitFeedbackText" class="btn btn-primary">
             {{ $t('Send') }}
           </button>
@@ -168,20 +168,17 @@ export default {
 .text-feedback
   margin: 0 auto
 
-  .form-group
-    text-align: left
-
   textarea
     resize: vertical
 
-  .text-right
+  .text-end
     text-align: right
 
 
 .fade-enter-active, .fade-leave-active
   transition: opacity 0.5s
 
-.fade-enter, .fade-leave-to
+.fade-enter-from, .fade-leave-to
   opacity: 0
 </style>
 

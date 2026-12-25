@@ -54,22 +54,22 @@
             <b-nav-item href="https://obico.io/discord">{{ $t("Community") }}</b-nav-item>
           </b-navbar-nav>
 
-          <b-navbar-nav class="ml-auto">
+          <b-navbar-nav class="ms-auto">
             <b-nav-item v-if="!user" href="/accounts/login/">{{ $t("SIGN IN") }}</b-nav-item>
             <b-nav-item v-if="!user && allowSignUp" href="/accounts/signup/">{{ $t("SIGN UP") }}</b-nav-item>
             <b-nav-item-dropdown
               v-if="user"
               ref="accountDropdown"
-              right
+              placement="bottom-end"
               toggle-class="user-menu"
               :text="user.first_name || user.email"
             >
               <b-dropdown-item href="/user_preferences/">
-                <i class="fas fa-cog mr-2"></i>{{$t("Preferences")}}
+                <i class="fas fa-cog me-2"></i>{{$t("Preferences")}}
               </b-dropdown-item>
               <b-dropdown-divider></b-dropdown-divider>
               <b-dropdown-item href="/accounts/logout/">
-                <i class="fas fa-sign-out-alt mr-2"></i>{{$t("Log out")}}
+                <i class="fas fa-sign-out-alt me-2"></i>{{$t("Log out")}}
               </b-dropdown-item>
             </b-nav-item-dropdown>
           </b-navbar-nav>
@@ -140,7 +140,7 @@ export default {
 </script>
 
 <style lang="sass" scoped>
-::v-deep .navbar
+:deep(.navbar)
   padding: 0.5rem 1rem
 
   a.navbar-brand

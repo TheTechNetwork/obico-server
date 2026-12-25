@@ -9,14 +9,14 @@
     @clearErrorMessages="(settingKey) => $emit('clearErrorMessages', settingKey)"
   >
     <template #configuration>
-      <div class="form-group row">
+      <div class="mb-3 row">
         <label for="id_email" class="col-12 col-form-label">{{ $t("Phone Number") }}</label>
         <div class="col-12 col-form-label">
           <saving-animation
             :errors="errorMessages[settingKey('config')]"
             :saving="saving[settingKey('config')]"
           >
-            <div class="form-group form-row">
+            <div class="mb-3 g-2">
               <div class="col-sm-6 col-md-4 mb-2 mb-sm-0">
                 <input
                   id="id_phone_code"
@@ -80,6 +80,14 @@ export default {
       type: Object,
     },
   },
+
+  emits: [
+    'updateNotificationChannel',
+    'deleteNotificationChannel',
+    'clearErrorMessages',
+    'addErrorMessage',
+    'createNotificationChannel',
+  ],
 
   data() {
     return {

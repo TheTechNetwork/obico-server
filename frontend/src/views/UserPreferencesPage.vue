@@ -21,7 +21,7 @@
                       <span>
                         <i
                           v-if="value.faIcon"
-                          :class="[value.faIcon, 'mr-2']"
+                          :class="[value.faIcon, 'me-2']"
                           style="font-size: 1.125rem"
                         ></i>
                         <span>{{ value.title }}</span>
@@ -32,7 +32,7 @@
 
                   <a v-if="!onlyNotifications" href="#" @click.prevent="logout">
                     <span>
-                      <i :class="['fas fa-sign-out-alt', 'mr-2']" style="font-size: 1.125rem"></i>
+                      <i :class="['fas fa-sign-out-alt', 'me-2']" style="font-size: 1.125rem"></i>
                       {{$t('Logout')}}
                     </span>
                   </a>
@@ -74,16 +74,15 @@
                 content-class="desktop-settings-content"
                 @activate-tab="updateRoute"
               >
-                <template v-for="(value, name) in sections">
+                <template v-for="(value, name) in sections" :key="name">
                   <b-tab
                     v-if="!value.isHidden"
-                    :key="name"
                     :title-item-class="value.isSubcategory ? 'subcategory' : ''"
                     :active="$route.path === value.route"
                     :disabled="value.isNotificationChannel && !user.notification_enabled"
                   >
                     <template #title>
-                      <i v-if="value.faIcon" :class="[value.faIcon, 'mr-2']"></i>
+                      <i v-if="value.faIcon" :class="[value.faIcon, 'me-2']"></i>
                       {{ value.title }}
                     </template>
                     <component
@@ -106,7 +105,7 @@
                 <template #tabs-end>
                   <li class="nav-item">
                     <a class="nav-link" href="#" @click.prevent="logout">
-                      <i :class="['fas fa-sign-out-alt', 'mr-2']"></i>
+                      <i :class="['fas fa-sign-out-alt', 'me-2']"></i>
                       {{$t('Logout')}}
                     </a>
                   </li>
@@ -124,6 +123,7 @@
 </template>
 
 <script>
+import { defineAsyncComponent } from 'vue'
 import axios from 'axios'
 import urls from '@config/server-urls'
 import PageLayout from '@src/components/PageLayout.vue'
@@ -138,7 +138,9 @@ export default {
   components: {
     PageLayout,
     ...Object.keys(sections).reduce((obj, name) => {
-      return Object.assign(obj, { [name]: sections[name].importComponent })
+      return Object.assign(obj, {
+        [name]: defineAsyncComponent(sections[name].importComponent),
+      })
     }, {}),
   },
 
@@ -177,7 +179,7 @@ export default {
 
   computed: {
     visibleSections() {
-      return Object.values(sections).filter((item) => !item.isHidden)
+      return Object.values(this.sections).filter((item) => !item.isHidden)
     },
     currentRouteComponent() {
       for (const [component, route] of Object.entries(routes)) {
@@ -224,7 +226,7 @@ export default {
   },
 
   methods: {
-    updateRoute(newTabIndex) {
+    updateRoute({ newTabIndex }) {
       const section = Object.values(this.visibleSections)[newTabIndex]
       this.$router.replace({ path: section.route })
     },
@@ -263,7 +265,7 @@ export default {
               return envItem.is_required && !envItem.is_set
             })
             if (needHidden) {
-              this.$set(this.sections, key, { ...this.sections[key], isHidden: true });
+              this.sections[key] = { ...this.sections[key], isHidden: true };
             }
           }
         }
@@ -316,7 +318,7 @@ export default {
               }
             }
             const key = getNotificationSettingKey(section, 'config')
-            this.$set(this.errorMessages, key, errors)
+            this.errorMessages[key] = errors
           } else {
             this.errorDialog(err, `${this.$i18next.t('Can not update your preferences')}`)
           }
@@ -373,7 +375,7 @@ export default {
             }
             for (const prop of propNames) {
               const key = getNotificationSettingKey(section, prop)
-              this.$set(this.errorMessages, key, errors)
+              this.errorMessages[key] = errors
             }
           } else {
             this.errorDialog(err, `${this.$i18next.t('Can not update your preferences')}`)
@@ -465,7 +467,7 @@ export default {
       if (status) {
         delete this.errorMessages[propName]
       }
-      this.$set(this.saving, propName, status)
+      this.saving[propName] = status
     },
     updateSetting(settingsItem, value) {
       if (value !== undefined) {
@@ -497,7 +499,9 @@ export default {
   margin: 0
   background-color: var(--color-surface-secondary)
   border-radius: var(--border-radius-lg)
-  ::v-deep .desktop-settings-content
+  :deep(.desktop-settings-content)
+    flex: 1
+    min-width: 0
     padding: 2rem
     padding-right: 3rem
 .mobile-settings-wrapper
@@ -524,25 +528,27 @@ export default {
         padding-left: 1.625em
       i
         font-size: .8rem
-::v-deep section:not(:first-child) .section-title
+:deep(section:not(:first-child) .section-title)
   margin-top: 2rem
-::v-deep .settings-nav
-  width: 25%
+:deep(.settings-nav)
+  flex: 0 0 25%
   background-color: var(--color-surface-primary)
   min-height: 80vh
   padding: 1.5rem 1rem
   border-radius: var(--border-radius-lg) 0 0 var(--border-radius-lg)
+  .nav-link
+    width: 100%
+    text-align: left
+    border: initial
   .subcategory
-    a
+    .nav-link
       padding-left: 3.125em
       font-size: 0.9em
   .active
     border-radius: 6px
-  a
-    border: initial
-::v-deep .nav-tabs
+:deep(.nav-tabs)
   border-bottom: none
 
-::v-deep .inactive
+:deep(.inactive)
   opacity: .3
 </style>

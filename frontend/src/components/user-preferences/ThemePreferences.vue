@@ -1,7 +1,7 @@
 <template>
   <section class="personalization">
     <h2 class="section-title">{{ $t("Appearance") }}</h2>
-    <div class="form-group row mt-3">
+    <div class="mb-3 row mt-3">
       <label class="col-md-2 col-sm-3 col-form-label">{{ $t("Theme") }}</label>
       <div class="col-sm-9 col-md-10">
         <div class="theme-controls">
@@ -23,14 +23,14 @@
         </div>
       </div>
       <div v-if="showSystemTheme" class="col-md-10 offset-md-2 col-sm-9 offset-sm-3 col-form-label">
-        <div class="custom-control custom-checkbox form-check-inline system-theme-control">
+        <div class="form-check form-check-inline system-theme-control">
           <input
             id="id_theme_system"
             v-model="systemTheme"
             type="checkbox"
-            class="custom-control-input"
+            class="form-check-input"
           />
-          <label class="custom-control-label" for="id_theme_system">
+          <label class="form-check-label" for="id_theme_system">
             {{$t("Sync theme with system settings")}}
           </label>
         </div>

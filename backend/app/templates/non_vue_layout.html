@@ -15,7 +15,7 @@
             {% endif %}
           </svg>
         </a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
           aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -43,7 +43,7 @@
               <a class="nav-link" href="https://obico.io/discord">{% trans "Community" %}</a>
             </li>
           </ul>
-          <ul class="navbar-nav ml-auto">
+          <ul class="navbar-nav ms-auto">
             {% if not user.is_authenticated %}
               <li class="nav-item">
                 <a class="nav-link" href="/accounts/login/">{% trans "SIGN IN" %}</a>
@@ -55,10 +55,10 @@
               {% endif %}
             {% else %}
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle user-menu" data-toggle="dropdown" href="#" id="{{user.id}}"
+              <a class="nav-link dropdown-toggle user-menu" data-bs-toggle="dropdown" href="#" id="{{user.id}}"
                 aria-expanded="false">{{user.first_name|default:user.email}}
                 <span class="caret"></span></a>
-              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="themes">
+              <div class="dropdown-menu dropdown-menu-end" aria-labelledby="themes">
                 <a class="dropdown-item" href="/user_preferences/"><i class="fas fa-sliders-h"></i>{% trans "Preferences" %}</a>
                 {% block nav_item_account %}{% endblock nav_item_account %}
                 <div class="dropdown-divider"></div>

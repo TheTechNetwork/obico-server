@@ -14,7 +14,7 @@
             <b-row>
                 <b-col class="pb-0" style="position: relative">
                   <b-container fluid class="p-0">
-                    <b-row no-gutters>
+                    <b-row class="g-0">
                       <b-col v-if="webcams.length === 0 && printer?.pic?.img_url" :key="printer?.pic?.img_url" :cols="12">
                         <div class="d-flex justify-content-center webcamBackground">
                           <streaming-box
@@ -54,11 +54,10 @@
             <p class="text-center">
               {{ $syndicateText.brandName }} {{$t("lets you monitor and control your printer from anywhere, on your phone.")}}
             </p>
-            <a class="btn btn-block btn-primary" href="/accounts/signup/"
+            <a class="btn w-100 btn-primary" href="/accounts/signup/"
               >{{ $t("Sign up for a free {brandName} account",{brandName:$syndicateText.brandName}) }}</a
             >
           </div>
-        </div>
       </div>
     </div>
   </div>

@@ -97,11 +97,11 @@
       }"
     >
       <!-- Top-bar -->
-      <b-navbar class="top-nav">
+      <b-navbar class="top-nav" :container="false">
         <div class="d-flex align-items-center">
           <b-button
             variant="_"
-            class="shadow-none p-0 mr-3 position-relative toggle-sidebar"
+            class="shadow-none p-0 me-3 position-relative toggle-sidebar"
             @click="collapsed = !collapsed"
           >
             <i class="fas fa-bars position-relative">
@@ -274,12 +274,12 @@ export default {
         &.dropdown-toggle
           cursor: pointer
           padding-bottom: 20px
-        i, ::v-deep .svg-inline--fa
+        i, :deep(.svg-inline--fa)
           margin-right: 0
           display: block
           font-size: 1.4em
           margin-bottom: 5px
-        ::v-deep .svg-inline--fa
+        :deep(.svg-inline--fa)
           margin: 0 auto 5px
         .badge
           border-radius: 2em
@@ -309,7 +309,7 @@ export default {
       transform: translateX(50%)
   ul.components
     padding: 20px 0
-  ::v-deep .logo-small
+  :deep(.logo-small)
     width: 30px
     height: 30px
     color: var(--color-text-primary)
@@ -344,7 +344,7 @@ export default {
   box-shadow: var(--shadow-top-nav)
   justify-content: space-between
 
-  ::v-deep .action-panel
+  :deep(.action-panel)
     .action-btn
       box-sizing: border-box
       width: 36px
@@ -378,7 +378,7 @@ export default {
   background: rgb(0,0,0,.5)
   display: none
 
-::v-deep .search-input input
+:deep(.search-input input)
   background-color: var(--color-surface-secondary)
   border-color: var(--color-surface-secondary)
 
@@ -421,7 +421,7 @@ export default {
     padding-top: calc(50px + 15px)
     justify-content: start
 
-::v-deep .dropdown-menu
+:deep(.dropdown-menu)
   .dropdown-item
     padding: 0.25rem 0.75rem
     .clickable-area

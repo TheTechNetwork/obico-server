@@ -1,4 +1,3 @@
-import VueRouter from 'vue-router'
 import prefRoutes from '@config/user-preferences/pref-routes'
 
 import NewOctoPrintTunnelPage from '@src/views/NewOctoPrintTunnelPage.vue'

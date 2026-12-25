@@ -1,6 +1,7 @@
 <template>
   <b-modal
     id="b-modal-rename"
+    ref="modal"
     :title="$t('Enter new name')"
     :ok-title="$t('Rename')"
     :cancel-title="$t('Cancel')"
@@ -47,6 +48,8 @@ export default {
       default: null,
     },
   },
+
+  emits: ['renamed'],
 
   data() {
     return {
@@ -98,14 +101,14 @@ export default {
           return
         }
         this.newItemName = this.nameWithoutExt
-        this.$bvModal.show('b-modal-rename')
+        this.$refs.modal.show()
       })
     },
     focusInput() {
       this.$refs.input.select()
     },
     close() {
-      this.$bvModal.hide('b-modal-rename')
+      this.$refs.modal.hide()
       this.resetModal()
     },
     resetModal() {

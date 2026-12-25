@@ -6,7 +6,7 @@
       <slot name="header"></slot>
 
       <slot name="configuration">
-        <div v-if="configVariableName" class="form-group row my-4">
+        <div v-if="configVariableName" class="row my-4">
           <label :for="`id_${settingKey(configVariableName)}`" class="col-12 col-form-label">
             {{ configVariableTitle }}
           </label>
@@ -46,15 +46,15 @@
               <div v-if="theme === 'web'" class="row">
                 <div class="col-12 col-form-label">
                   <saving-animation :errors="[]" :saving="false">
-                    <div class="custom-control custom-checkbox form-check-inline">
+                    <div class="form-check form-check-inline">
                       <input
                         :id="`id_${settingKey(setting.id)}`"
                         v-model="printerStatusChangeNotifications"
                         type="checkbox"
-                        class="custom-control-input"
+                        class="form-check-input"
                         :disabled="!notificationsEnabled"
                       />
-                      <label class="custom-control-label" :for="`id_${settingKey(setting.id)}`">
+                      <label class="form-check-label" :for="`id_${settingKey(setting.id)}`">
                         {{ setting.title }}
                         <span v-if="setting.description" class="text-muted setting-description"
                           ><br />{{ setting.description }}</span
@@ -76,19 +76,10 @@
                       </label>
                     </div>
                     <div class="setting-item-switch">
-                      <onoff-toggle
+                      <on-off-toggle
                         v-model="printerStatusChangeNotifications"
                         :theme="theme"
-                        :width="theme === 'ios' ? 48 : 30"
-                        :height="theme === 'ios' ? 24 : 12"
-                        :on-color="
-                          theme === 'ios' ? 'var(--color-primary)' : 'var(--color-primary-muted)'
-                        "
-                        off-color="var(--color-divider)"
-                        border-color="var(--color-divider)"
-                        :thumb-color="theme === 'ios' ? '#fff' : 'var(--color-primary)'"
                         :disabled="!notificationsEnabled"
-                        class="mb-0"
                       />
                     </div>
                   </div>
@@ -138,6 +129,7 @@
 </template>
 
 <script>
+import OnOffToggle from '@src/components/OnOffToggle.vue'
 import SavingAnimation from '@src/components/SavingAnimation.vue'
 import NotificationSettingSwitch from '@src/components/user-preferences/notifications/NotificationSettingSwitch.vue'
 import { getNotificationSettingKey } from '@src/lib/utils'
@@ -148,6 +140,7 @@ export default {
   name: 'NotificationChannelTemplate',
 
   components: {
+    OnOffToggle,
     SavingAnimation,
     NotificationSettingSwitch,
   },
@@ -186,6 +179,13 @@ export default {
       default: '',
     },
   },
+
+  emits: [
+    'updateNotificationChannel',
+    'clearErrorMessages',
+    'deleteNotificationChannel',
+    'createNotificationChannel',
+  ],
 
   data() {
     return {

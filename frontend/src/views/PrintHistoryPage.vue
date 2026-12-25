@@ -33,7 +33,7 @@
     <template #topBarRight>
       <div class="action-panel">
         <!-- Sorting -->
-        <b-dropdown right no-caret toggle-class="action-btn icon-btn" :title="$t('Sort By')">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="action-btn icon-btn" :title="$t('Sort By')">
           <template #button-content>
             <i class="fas fa-sort-amount-down"></i>
           </template>
@@ -46,7 +46,7 @@
         </b-dropdown>
         <!-- Filtering -->
         <b-dropdown
-          right
+          placement="bottom-end"
           no-caret
           toggle-class="action-btn icon-btn"
           menu-class="scrollable"
@@ -65,7 +65,7 @@
           />
         </b-dropdown>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>
@@ -180,9 +180,9 @@
               class="print-item"
               @selectedChanged="onSelectedChanged"
             ></print-history-item>
-            <mugen-scroll :handler="fetchMoreData" :should-handle="!loading">
+            <infinite-scroll :handler="fetchMoreData" :should-handle="!loading">
               <loading-placeholder v-if="!noMoreData" />
-            </mugen-scroll>
+            </infinite-scroll>
           </b-col>
           <b-col v-else class="text-center my-5">{{ $t("No prints found") }}</b-col>
         </b-row>
@@ -197,7 +197,7 @@
 <script>
 import moment from 'moment'
 import axios from 'axios'
-import MugenScroll from 'vue-mugen-scroll'
+import InfiniteScroll from '@src/components/InfiniteScroll.vue'
 import urls from '@config/server-urls'
 import { normalizedPrint } from '@src/lib/normalizers'
 import { getLocalPref, setLocalPref } from '@src/lib/pref'
@@ -275,7 +275,7 @@ export default {
   name: 'PrintHistoryPage',
 
   components: {
-    MugenScroll,
+    InfiniteScroll,
     PageLayout,
     CascadedDropdown,
     DatePickerModal,
@@ -606,6 +606,6 @@ export default {
   align-items: center
   .label
     cursor: pointer
-  ::v-deep .custom-checkbox .custom-control-label::before
+  :deep(.form-check-input)
     border-radius: var(--border-radius-xs)
 </style>

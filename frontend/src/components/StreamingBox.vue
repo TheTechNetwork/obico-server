@@ -5,16 +5,8 @@
       ref="slowLinkWrapper"
       class="slow-link-wrapper"
       @click="slowLinkClicked"
-      @mouseenter="
-        fixSlowLinkTextWidth()
-        slowLinkShowing = true
-        slowLinkHiding = false
-      "
-      @mouseleave="
-        fixSlowLinkTextWidth()
-        slowLinkShowing = false
-        slowLinkHiding = true
-      "
+      @mouseenter="showSlowLinkText(true)"
+      @mouseleave="showSlowLinkText(false)"
     >
       <div class="icon bg-warning">
         <i class="fas fa-exclamation"></i>
@@ -43,7 +35,7 @@
       :disabled="isBasicStreamingFrozen"
       @click="onPlayBtnClicked"
     >
-      <i v-if="isBasicStreamingReadyToPlay" class="fas fa-play ml-1"></i>
+      <i v-if="isBasicStreamingReadyToPlay" class="fas fa-play ms-1"></i>
       <span v-if="isBasicStreamingFrozen" class="medium"
         >{{ remainingSecondsUntilNextCycle }}s</span
       >
@@ -203,6 +195,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['onRotateRightClicked'],
 
   data() {
     return {
@@ -423,6 +417,11 @@ export default {
       this.webrtc.startStream()
     },
 
+    showSlowLinkText(show) {
+      this.fixSlowLinkTextWidth()
+      this.slowLinkShowing = show
+      this.slowLinkHiding = !show
+    },
     fixSlowLinkTextWidth() {
       const width = window.getComputedStyle(this.$refs.slowLinkText).width
       this.$refs.slowLinkText.style.width = width

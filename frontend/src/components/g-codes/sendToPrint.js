@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import swal from '@src/lib/swal'
 import axios from 'axios'
 import get from 'lodash/get'
 import escape from 'lodash/escape'
@@ -15,7 +15,7 @@ import i18n from "@src/i18n/i18n.js"
 
 export const confirmPrint = (gcode, printer) => {
   return new Promise((resolve, reject) => {
-    Vue.swal
+    swal
       .fire({
         html: `<h5 style="text-align: center; line-height: 1.5;">${i18n.t("Print")} "${escape(gcode.filename)}" on <b>${escape(printer.name)}</b>?</h5>`,
         imageUrl: gcode.getBigThumbnailUrl && gcode.getBigThumbnailUrl(),
@@ -131,7 +131,7 @@ export const showRedirectModal = (Swal, onClose, printerId) => {
     showConfirmButton: true,
     showCancelButton: true,
     confirmButtonText: 'Redirect now',
-    onOpen: () => {
+    didOpen: () => {
       timerInterval = setInterval(() => {
         const htmlContainer = Swal.getHtmlContainer()
         const timerElement = htmlContainer?.querySelector('strong')
@@ -139,7 +139,7 @@ export const showRedirectModal = (Swal, onClose, printerId) => {
         timerElement.textContent = (Swal.getTimerLeft() / 1000).toFixed(0)
       }, 1000)
     },
-    onClose: () => {
+    willClose: () => {
       clearInterval(timerInterval)
       timerInterval = null
     },

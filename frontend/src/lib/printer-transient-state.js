@@ -1,4 +1,4 @@
-import Vue from 'vue'
+import swal from '@src/lib/swal'
 import { isLocalStorageSupported } from '@static/js/utils'
 import i18n from '@src/i18n/i18n.js'
 
@@ -78,7 +78,7 @@ export const showTimeoutError = (printer, localTransientState, newPrinterState) 
     `Transient state timeout: "${localTransientState}" -> "${newPrinterState}" (printer ID: ${printer.id})`
   )
 
-  Vue.swal
+  swal
     .fire({
       icon: 'error',
       title: `${i18n.t('Printer not responding')}`,

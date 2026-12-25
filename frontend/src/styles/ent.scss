@@ -19,7 +19,7 @@ table.pricing {
         color: var(--color-on-primary);
     }
 
-    .btn-group-toggle {
+    .btn-group {
         background: var(--color-surface-secondary);
         .btn {
             border: solid thin var(--color-divider);
@@ -141,13 +141,13 @@ table.pricing {
         }
     }
 
-    label.custom-control-label {
+    label.form-check-label {
         line-height: 25px;
     }
     th {
         font-size: 1.5em;
     }
-    .btn-group-toggle {
+    .btn-group {
         .btn {
             border: solid thin var(--color-divider);
             font-size: 0.9rem;
@@ -159,7 +159,7 @@ table.pricing {
         }
     }
 
-    .custom-radio.recommended {
+    .form-check.recommended {
         .tag {
             display: inline-block;
             margin-left: 0.5em;

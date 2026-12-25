@@ -1,6 +1,6 @@
 <template>
   <div class="discovered-printers mt-4">
-    <div class="flex-grow-0 pt-1 mr-2">
+    <div class="flex-grow-0 pt-1 me-2">
       <img v-if="discoveredPrinter.agent.toLowerCase().includes('octoprint')" class="logo-img" src="@static/img/octoprint_logo.png" />
       <img v-else-if="discoveredPrinter.agent.toLowerCase().includes('klipper')" class="logo-img" src="@static/img/klipper_logo.jpg" />
       <img
@@ -9,7 +9,7 @@
         src="@static/img/raspberry_pi.png"
       />
     </div>
-    <div class="row flex-grow-1 ml-1 link-action">
+    <div class="row flex-grow-1 ms-1 link-action">
       <div class="col-sm-12 col-md-10 pb-2">
         <div v-if="discoveredPrinter.rpi_model">
           {{ discoveredPrinter.rpi_model }}
@@ -38,7 +38,7 @@
       </div>
       <div class="col-sm-12 col-md-2 center px-3">
         <button
-          class="btn btn-block btn-primary"
+          class="btn w-100 btn-primary"
           @click="$emit('auto-link-printer', { ...discoveredPrinter })"
         >
           {{$t("Link")}}
@@ -57,6 +57,9 @@ export default {
       required: true,
     },
   },
+
+  emits: ['auto-link-printer'],
+
 }
 </script>
 

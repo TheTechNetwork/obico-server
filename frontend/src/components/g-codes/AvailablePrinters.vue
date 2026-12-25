@@ -32,7 +32,7 @@
         :disabled="!selectedPrinter || isSending || !selectedPrinter.isPrintable()"
         @click="onPrintClicked"
       >
-        <b-spinner v-if="isSending" small class="mr-1" />
+        <b-spinner v-if="isSending" small class="me-1" />
         <div v-if="selectedPrinter" class="truncated">{{$t('Print on')}} {{ selectedPrinter.name }}</div>
         <div v-else class="truncated">{{ $t("Print") }}</div>
       </button>
@@ -72,6 +72,8 @@ export default {
       default: true,
     },
   },
+
+  emits: ['commandSent', 'refresh'],
 
   data() {
     return {
@@ -124,7 +126,7 @@ export default {
           {
             onPrinterUpdateReceived: (data) => {
               const index = this.printers.findIndex((p) => p.id === printer.id)
-              this.$set(this.printers, index, normalizedPrinter(data, this.printers[index]))
+              this.printers[index] = normalizedPrinter(data, this.printers[index])
             },
           }
         )
@@ -158,9 +160,7 @@ export default {
           isCloud: this.isCloud,
           Swal: this.$swal,
           onCommandSent: () => {
-            if (this.isPopup) {
-              this.$bvModal.hide('b-modal-gcodes' + this.selectedPrinter.id)
-            }
+            this.$emit('commandSent')
           },
           onPrinterStatusChanged: () => {
             if (!this.isPopup) {

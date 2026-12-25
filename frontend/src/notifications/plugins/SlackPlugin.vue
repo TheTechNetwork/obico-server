@@ -49,7 +49,7 @@
         <br /><br />
         <h2>{{ $t("Test Notifications") }}</h2>
         <br />
-        <div class="btn btn-sm btn-primary float-left" @click="onSlackTest($event)">
+        <div class="btn btn-sm btn-primary float-start" @click="onSlackTest($event)">
           {{$t("Test Slack Notification")}}
         </div>
         <br />
@@ -115,6 +115,13 @@ export default {
       required: true,
     },
   },
+
+  emits: [
+    'createNotificationChannel',
+    'updateNotificationChannel',
+    'deleteNotificationChannel',
+    'clearErrorMessages',
+  ],
 
   computed: {
     setupCompleted() {

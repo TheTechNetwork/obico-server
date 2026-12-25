@@ -5,10 +5,10 @@
       :min="min"
       :max="max"
       :step="step"
-      :value="value"
+      :value="modelValue"
       class="slider"
       @change="$emit('change', Number($event.target.value))"
-      @input="$emit('input', Number($event.target.value))"
+      @input="$emit('update:modelValue', Number($event.target.value))"
     />
   </div>
 </template>
@@ -18,7 +18,7 @@ export default {
   name: 'SliderInput',
 
   props: {
-    value: {
+    modelValue: {
       type: Number,
       default: 0,
     },
@@ -36,8 +36,8 @@ export default {
     },
   },
 
-  computed: {},
-  methods: {},
+  emits: ['change', 'update:modelValue'],
+
 }
 </script>
 

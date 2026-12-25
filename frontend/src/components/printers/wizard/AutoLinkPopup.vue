@@ -18,7 +18,7 @@
       <div class="row my-2">
         <div class="col-sm-6">
           <button
-            class="btn btn-block btn-primary mt-2"
+            class="btn w-100 btn-primary mt-2"
             :disabled="linking"
             @click="autoLinkPrinter"
           >
@@ -28,7 +28,7 @@
           </button>
         </div>
         <div class="col-sm-6">
-          <button class="btn btn-block btn-secondary mt-2" @click="cancel">{{ $t("Cancel") }}</button>
+          <button class="btn w-100 btn-secondary mt-2" @click="cancel">{{ $t("Cancel") }}</button>
         </div>
       </div>
     </div>
@@ -64,7 +64,7 @@ export default {
     window.addEventListener('message', this.gotWindowMessage)
   },
 
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('message', this.gotWindowMessage)
   },
 

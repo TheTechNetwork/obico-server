@@ -8,7 +8,7 @@
             <div v-else class="surface with-loading-animation full-on-mobile">
               <section class="settings">
                 <h2 class="section-title">{{ $t("Settings") }}</h2>
-                <div class="form-group mb-4 mt-4">
+                <div class="mb-4 mt-4">
                   <div class="form-label text-muted mb-2">{{ $t("Give your shiny new printer a name") }}</div>
                   <saving-animation :errors="errorMessages.name" :saving="saving.name">
                     <input
@@ -25,23 +25,23 @@
                 </div>
                 <!-- Potential failure section -->
                 <div class="failure-notification">
-                  <div class="form-group mt-4 mb-4">
+                  <div class="mt-4 mb-4">
                     <div class="form-label text-muted">{{ $t("When a potential failure is detected") }}:</div>
                     <saving-animation
                       :errors="errorMessages.action_on_failure_NONE"
                       :saving="saving.action_on_failure_NONE"
                     >
-                      <div class="custom-control custom-radio mt-1 radio">
+                      <div class="form-check mt-1 radio">
                         <input
                           id="id_action_on_failure_0"
                           v-model="printer.action_on_failure"
                           type="radio"
                           name="action_on_failure"
-                          class="custom-control-input field_required"
+                          class="form-check-input field_required"
                           value="NONE"
                           @change="updateSetting('action_on_failure')"
                         />
-                        <label class="custom-control-label" for="id_action_on_failure_0"
+                        <label class="form-check-label" for="id_action_on_failure_0"
                           >{{ $t("Just notify me") }}</label
                         >
                       </div>
@@ -52,18 +52,18 @@
                     >
                       <div
                         id="action_on_failure_PAUSE"
-                        class="custom-control custom-radio mt-1 radio"
+                        class="form-check mt-1 radio"
                       >
                         <input
                           id="id_action_on_failure_1"
                           v-model="printer.action_on_failure"
                           type="radio"
                           name="action_on_failure"
-                          class="custom-control-input field_required"
+                          class="form-check-input field_required"
                           value="PAUSE"
                           @change="updateSetting('action_on_failure')"
                         />
-                        <label class="custom-control-label" for="id_action_on_failure_1"
+                        <label class="form-check-label" for="id_action_on_failure_1"
                           >{{ $t("Pause the printer and notify me") }}</label
                         >
                       </div>
@@ -80,22 +80,22 @@
                   </p>
 
                   <!-- Advanced settngs: when printer is paused -->
-                  <div class="form-group mt-4">
+                  <div class="mb-3 mt-4">
                     <div class="form-label text-muted">{{ $t("When print is paused,") }}</div>
                     <saving-animation
                       :errors="errorMessages.tools_off_on_pause"
                       :saving="saving.tools_off_on_pause"
                     >
-                      <div class="custom-control custom-checkbox mt-2 checkbox">
+                      <div class="form-check mt-2 checkbox">
                         <input
                           id="id_tools_off_on_pause"
                           v-model="printer.tools_off_on_pause"
                           type="checkbox"
                           name="tools_off_on_pause"
-                          class="custom-control-input"
+                          class="form-check-input"
                           @change="updateSetting('tools_off_on_pause')"
                         />
-                        <label class="custom-control-label" for="id_tools_off_on_pause">
+                        <label class="form-check-label" for="id_tools_off_on_pause">
                           {{$t("Turn off hotend heater(s)")}}
                         </label>
                       </div>
@@ -104,16 +104,16 @@
                       :errors="errorMessages.bed_off_on_pause"
                       :saving="saving.bed_off_on_pause"
                     >
-                      <div class="custom-control custom-checkbox mt-2 checkbox">
+                      <div class="form-check mt-2 checkbox">
                         <input
                           id="id_bed_off_on_pause"
                           v-model="printer.bed_off_on_pause"
                           type="checkbox"
                           name="bed_off_on_pause"
-                          class="custom-control-input"
+                          class="form-check-input"
                           @change="updateSetting('bed_off_on_pause')"
                         />
-                        <label class="custom-control-label" for="id_bed_off_on_pause">
+                        <label class="form-check-label" for="id_bed_off_on_pause">
                           {{$t("Turn off bed heater")}}
                         </label>
                       </div>
@@ -124,15 +124,15 @@
                       :saving="saving.retract_on_pause"
                       class="mobile-full-width"
                     >
-                      <div class="form-inline my-1 checkbox-with-input">
-                        <div class="custom-control custom-checkbox">
+                      <div class="d-flex flex-wrap align-items-center my-1 checkbox-with-input">
+                        <div class="form-check">
                           <input
                             id="retract-checkbox"
                             v-model="retractFilamentByEnabled"
                             type="checkbox"
-                            class="custom-control-input"
+                            class="form-check-input"
                           />
-                          <label class="custom-control-label" for="retract-checkbox"
+                          <label class="form-check-label" for="retract-checkbox"
                             >{{ $t("Retract filament by") }}</label
                           >
                         </div>
@@ -150,15 +150,15 @@
                       :saving="saving.lift_z_on_pause"
                       class="mobile-full-width"
                     >
-                      <div class="form-inline my-1 checkbox-with-input">
-                        <div class="custom-control custom-checkbox">
+                      <div class="d-flex flex-wrap align-items-center my-1 checkbox-with-input">
+                        <div class="form-check">
                           <input
                             id="lift-z-checkbox"
                             v-model="liftExtruderByEnabled"
                             type="checkbox"
-                            class="custom-control-input"
+                            class="form-check-input"
                           />
-                          <label class="custom-control-label" for="lift-z-checkbox"
+                          <label class="form-check-label" for="lift-z-checkbox"
                             >{{ $t("Lift extruder along Z axis by") }}</label
                           >
                         </div>
@@ -173,20 +173,21 @@
                   </div>
 
                   <!-- Advanced settngs: sensitivity slider -->
-                  <div class="form-group sensitivity my-4">
+                  <div class="sensitivity my-4">
                     <div class="form-label text-muted">{{ $t("AI failure detection sensitivity") }}</div>
                     <saving-animation
                       :errors="errorMessages.detective_sensitivity"
                       :saving="saving.detective_sensitivity"
                     >
                       <div class="my-2 sensitivity-slider">
-                        <vue-slider
-                          v-model="detectiveSensitivity"
-                          :lazy="true"
-                          :min="0.8"
-                          :max="1.2"
-                          :interval="0.05"
-                          :tooltip-formatter="sensitivityTooltipFormatter"
+                        <input
+                          v-model.number.lazy="detectiveSensitivity"
+                          type="range"
+                          class="form-range"
+                          min="0.8"
+                          max="1.2"
+                          step="0.05"
+                          :aria-label="$t('AI failure detection sensitivity')"
                         />
                       </div>
                     </saving-animation>
@@ -222,30 +223,30 @@
                   </i18next>
 
                 </p>
-                <div class="form-group mt-4">
+                <div class="mb-3 mt-4">
                   <saving-animation
                     :errors="errorMessages.min_timelapse_secs_on_finish"
                     :saving="saving.min_timelapse_secs_on_finish"
                     class="mobile-full-width"
                   >
-                    <div class="form-inline my-1 checkbox-with-input">
-                      <div class="custom-control custom-checkbox">
+                    <div class="d-flex flex-wrap align-items-center my-1 checkbox-with-input">
+                      <div class="form-check">
                         <input
                           id="timelapseOnFinishEnabled"
                           v-model="timelapseOnFinishEnabled"
                           type="checkbox"
-                          class="custom-control-input"
+                          class="form-check-input"
                         />
-                        <label class="custom-control-label" for="timelapseOnFinishEnabled"
+                        <label class="form-check-label" for="timelapseOnFinishEnabled"
                           >{{ $t("Record time-lapse when a print finishes successfully.") }}</label
                         >
                       </div>
                     </div>
                     <div
                       v-if="timelapseOnFinishEnabled"
-                      class="form-inline my-1 checkbox-with-input"
+                      class="d-flex flex-wrap align-items-center my-1 checkbox-with-input"
                     >
-                      <div class="custom-control custom-checkbox">
+                      <div class="form-check">
                         {{$t("Skip if the print is finished in less than")}}
                       </div>
                       <number-input
@@ -261,24 +262,24 @@
                     :saving="saving.min_timelapse_secs_on_cancel"
                     class="mobile-full-width"
                   >
-                    <div class="form-inline mt-3 mb-1 checkbox-with-input">
-                      <div class="custom-control custom-checkbox">
+                    <div class="d-flex flex-wrap align-items-center mt-3 mb-1 checkbox-with-input">
+                      <div class="form-check">
                         <input
                           id="timelapseOnCancelEnabled"
                           v-model="timelapseOnCancelEnabled"
                           type="checkbox"
-                          class="custom-control-input"
+                          class="form-check-input"
                         />
-                        <label class="custom-control-label" for="timelapseOnCancelEnabled"
+                        <label class="form-check-label" for="timelapseOnCancelEnabled"
                           >{{ $t("Record time-lapse when a print is cancelled.") }}</label
                         >
                       </div>
                     </div>
                     <div
                       v-if="timelapseOnCancelEnabled"
-                      class="form-inline my-1 checkbox-with-input"
+                      class="d-flex flex-wrap align-items-center my-1 checkbox-with-input"
                     >
-                      <div class="custom-control custom-checkbox">
+                      <div class="form-check">
                         {{$t("Skip if the print is cancelled in less than")}}
                       </div>
                       <number-input
@@ -349,7 +350,6 @@
 import axios from 'axios'
 import split from 'lodash/split'
 import escape from 'lodash/escape'
-import VueSlider from 'vue-slider-component'
 
 import { normalizedPrinter } from '@src/lib/normalizers'
 import urls from '@config/server-urls'
@@ -363,7 +363,6 @@ export default {
     SavingAnimation,
     NumberInput,
     PageLayout,
-    VueSlider,
   },
 
   data() {
@@ -690,7 +689,7 @@ export default {
       if (status) {
         delete this.errorMessages[propName]
       }
-      this.$set(this.saving, propName, status)
+      this.saving[propName] = status
     },
 
     changeRetractOnPause(value) {
@@ -707,12 +706,10 @@ export default {
 </script>
 
 <style lang="sass" scoped>
-@import 'vue-slider-component/lib/theme/default.scss'
-
 .card
   overflow: visible !important
 
-.custom-control-label
+.form-check-label
   font-size: 16px
 
 @media (max-width: 768px)
@@ -733,7 +730,8 @@ section.danger
     color: var(--color-danger)
     border-color: var(--color-danger)
 
-.form-inline
+.checkbox-with-input
   .wrappable-field
+    width: auto
     margin-left: 1.5rem
 </style>

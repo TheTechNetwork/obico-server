@@ -99,19 +99,6 @@
             </div>
           </div>
         </template>
-
-        <div class="body-section" v-else>
-          <h4 class="modal-section-title">{{ $t("Your Active Subscription") }}</h4>
-          <div class="subscription-info">
-            <div class="subscription-details">
-              <div class="subscription-plan">
-                <i class="mdi mdi-crown"></i>
-                {{ $t("You have an active {plan} subscription", { plan: userInfo.subscription_plan || 'Pro' }) }}
-              </div>
-              <div class="text-muted small">{{ $t("Your subscription gives you access to enhanced features and higher AI credit limits.") }}</div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -138,6 +125,9 @@ export default {
       default: null
     }
   },
+
+  emits: ['close'],
+
   data() {
     return {
       loading: false,

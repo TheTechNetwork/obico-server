@@ -1,6 +1,6 @@
 <template>
   <div class="wrapper">
-    <draggable
+    <vue-draggable
       v-model="currentItems"
       ghost-class="ghost"
       handle=".handle"
@@ -15,36 +15,36 @@
           <span>{{ getTitle(item.id) }}</span>
         </div>
         <div class="switch">
-          <div class="custom-control custom-switch">
+          <div class="form-check form-switch">
             <input
               :id="'widget-toggle-' + item.id"
               type="checkbox"
               name="pause_on_failure"
-              class="custom-control-input update-printer"
+              class="form-check-input update-printer"
               :checked="item.enabled"
               @click="toggleItemEnabled(item)"
             />
             <label
-              class="custom-control-label"
+              class="form-check-label"
               :for="'widget-toggle-' + item.id"
               style="font-size: 1rem"
             ></label>
           </div>
         </div>
       </div>
-    </draggable>
+    </vue-draggable>
     <input id="sorting-config" ref="sortingConfig" type="hidden" />
   </div>
 </template>
 
 <script>
-import draggable from 'vuedraggable'
+import { VueDraggable } from 'vue-draggable-plus'
 
 export default {
   name: 'ReorderModal',
 
   components: {
-    draggable,
+    VueDraggable,
   },
 
   props: {

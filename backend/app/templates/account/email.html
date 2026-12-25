@@ -17,14 +17,14 @@
           {% csrf_token %}
           <fieldset>
             {% for emailaddress in user.emailaddress_set.all %}
-            <div class="ctrlHolder custom-control custom-radio form-check-inline">
-              <input id="email_radio_{{forloop.counter}}" class="custom-control-input email-radio" type="radio" name="email"
+            <div class="ctrlHolder form-check form-check-inline">
+              <input id="email_radio_{{forloop.counter}}" class="form-check-input email-radio" type="radio" name="email"
                 {% if emailaddress.primary or user.emailaddress_set.count == 1 %}checked="checked" {%endif %}
                 value="{{emailaddress.email}}"
                 data-primary="{{emailaddress.primary|lower}}"
                 onchange="updateButtons()" />
               <label for="email_radio_{{forloop.counter}}"
-                class="custom-control-label {% if emailaddress.primary %}primary_email{%endif%}">
+                class="form-check-label {% if emailaddress.primary %}primary_email{%endif%}">
                 {{ emailaddress.email }}
                 {% if emailaddress.primary %}<span class="primary"> ({% trans "Primary" %})</span>{% endif %}
                 {% if emailaddress.verified %}
@@ -37,11 +37,11 @@
             {% endfor %}
 
             <div>
-              <button id="make_primary_button" class="secondaryAction btn btn-primary mr-2 mt-2" type="submit"
+              <button id="make_primary_button" class="secondaryAction btn btn-primary me-2 mt-2" type="submit"
                 name="action_primary">{% trans 'Make Primary' %}</button>
-              <button id="resend_button" class="secondaryAction btn btn-primary mr-2 mt-2" type="submit"
+              <button id="resend_button" class="secondaryAction btn btn-primary me-2 mt-2" type="submit"
                 name="action_send">{% trans 'Re-send Verification' %}</button>
-              <button id="remove_button" class="primaryAction btn btn-danger mr-2 mt-2" type="submit"
+              <button id="remove_button" class="primaryAction btn btn-danger me-2 mt-2" type="submit"
                 name="action_remove">{% trans 'Remove' %}</button>
             </div>
           </fieldset>
@@ -63,7 +63,7 @@
           {% for error in form.email.errors %}
           <div class="text-danger">{{ error|escape }}</div>
           {% endfor %}
-          <button class="btn btn-primary mr-2 mt-2" name="action_add" type="submit">{% trans "Add E-mail" %}</button>
+          <button class="btn btn-primary me-2 mt-2" name="action_add" type="submit">{% trans "Add E-mail" %}</button>
         </form>
       </div>
     </div>

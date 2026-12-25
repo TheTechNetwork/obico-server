@@ -17,7 +17,7 @@
           <svg class="custom-svg-icon">
             <use href="#svg-tunnel" />
           </svg>
-          <span class="sr-only">{{ $t("OctoPrint Tunnel") }}</span>
+          <span class="visually-hidden">{{ $t("OctoPrint Tunnel") }}</span>
         </a>
         <!-- Configure -->
         <a
@@ -26,10 +26,10 @@
           :title="$t('Configure')"
         >
           <i class="fas fa-wrench"></i>
-          <span class="sr-only">{{ $t("Configure") }}</span>
+          <span class="visually-hidden">{{ $t("Configure") }}</span>
         </a>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>

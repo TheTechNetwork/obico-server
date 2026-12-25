@@ -13,6 +13,9 @@ export default {
       required: true,
     },
   },
+
+  emits: ['click'],
+
   methods: {
     handleClick(event) {
       this.$emit('click', event)

@@ -7,8 +7,8 @@
       type="text"
       class="dark"
       :placeholder="$t('Search')"
-      :value="value"
-      @input="$emit('input', $event.target.value)"
+      :value="modelValue"
+      @input="$emit('update:modelValue', $event.target.value)"
       @focus="$emit('focus')"
       @blur="$emit('blur')"
     />
@@ -20,11 +20,14 @@ export default {
   name: 'SearchInput',
 
   props: {
-    value: {
+    modelValue: {
       type: String,
       default: '',
     },
   },
+
+  emits: ['update:modelValue', 'focus', 'blur'],
+
 }
 </script>
 

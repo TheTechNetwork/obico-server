@@ -105,7 +105,7 @@
     }
 
     .control-options {
-      .btn-group-toggle {
+      .btn-group {
         width: 100%;
         .btn {
           border: solid thin;
@@ -245,7 +245,7 @@
     }
   }
 
-  &.vue-dropzone > .dz-preview .dz-details {
+  &.dropzone > .dz-preview .dz-details {
     border-radius: 20px;
     background-color: var(--color-primary);
     color: var(--color-on-primary);

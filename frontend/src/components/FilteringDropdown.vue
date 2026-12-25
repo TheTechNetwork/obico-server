@@ -5,10 +5,10 @@
       <b-dropdown-text class="small text-secondary">{{
         option.title.toUpperCase()
       }}</b-dropdown-text>
-      <b-dropdown-item
+      <dropdown-option
         v-for="val in option.values"
         :key="`f_${key}_${val.key}`"
-        @click.native.capture.stop.prevent="
+        @click="
           updateFiltering({ filterOptionKey: key, filterValueKey: val.key })
         "
       >
@@ -37,7 +37,7 @@
             </div>
           </div>
         </div>
-      </b-dropdown-item>
+      </dropdown-option>
     </div>
   </div>
 </template>
@@ -66,6 +66,8 @@ export default {
       default: null,
     },
   },
+
+  emits: ['onFilterUpdated'],
 
   methods: {
     updateFiltering({ filterOptionKey, filterValueKey }) {

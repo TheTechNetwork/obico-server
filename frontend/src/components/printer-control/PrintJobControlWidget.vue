@@ -121,7 +121,7 @@
           </p>
         </template>
 
-        <b-modal v-if="printer" :id="modalId" size="lg" @hidden="resetGcodesModal">
+        <b-modal v-if="printer" ref="modal" :id="modalId" size="lg" @hidden="resetGcodesModal">
           <g-code-file-page
             v-if="selectedGcodeId"
             :is-popup="true"
@@ -130,7 +130,7 @@
               fileId: selectedGcodeId,
               printerId: printerFiles ? printer.id : null,
             }"
-            :on-close="() => $bvModal.hide(modalId)"
+            :on-close="closeFiles"
             @goBack="
               () => {
                 selectedGcodeId = null
@@ -146,7 +146,7 @@
               printerId: printerFiles ? printer.id : null,
               parentFolder: null,
             }"
-            :on-close="() => $bvModal.hide(modalId)"
+            :on-close="closeFiles"
             :saved-path="savedPath"
             :scroll-container-id="modalId"
             @openFile="
@@ -197,6 +197,8 @@ export default {
     },
   },
 
+  emits: ['notAFailureClicked', 'sendPrinterAction'],
+
   data() {
     return {
       connectBtnClicked: false,
@@ -229,7 +231,10 @@ export default {
         this.savedPath = [null]
       }
       this.printerFiles = printerFiles
-      this.$bvModal.show(this.modalId)
+      this.$refs.modal.show()
+    },
+    closeFiles() {
+      this.$refs.modal.hide()
     },
     scrollToTop() {
       document.querySelector('#' + this.modalId).scrollTo(0, 0)
