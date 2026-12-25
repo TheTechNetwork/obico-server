@@ -63,7 +63,8 @@ in a browser, uploads G-code, sends a JusPrin message and prints on a simulated 
   are not built here and Renovate leaves them alone.
 - `website/package.json` uses Yarn `resolutions` to swap abandoned packages that Docusaurus pulls in
   for our `@unabandoned` forks: `file-loader`, `url-loader`, `null-loader`, `@svgr/webpack`, `serve-static`,
-  `readable-stream`, `events` and `xml-js`. Drop an entry once nothing asks for that package.
+  `readable-stream`, `events`, `xml-js`, `prism-react-renderer` and `@mdx-js/react`. Drop an entry
+  once nothing asks for that package.
   `send` and `color-convert` also have forks, but Express 4 needs `send.mime` and `ansi-styles` 4
   needs a CommonJS `color-convert`, which the forks dropped.
   The other entries (`css-what`, `parse5`, `serialize-javascript`, `tinypool`, `uuid`,
