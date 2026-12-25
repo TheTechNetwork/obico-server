@@ -31,7 +31,8 @@ pushing to it would start upstream's own image workflows.
 ## Dependencies
 
 Renovate (shared `unabandoned/renovate-config` preset) keeps `main` current; non-major
-updates automerge once CI is green. The frontend (Vue 2) is left out.
+updates automerge once CI is green. For the frontend, CI also signs in and opens the main pages
+in a browser (`frontend/tests/pages.mjs`); majors that need Vue 3 are held in `renovate.json`.
 
 - `backend/requirements.txt` is what the images and CI install. It is a uv lock generated from
   `backend/requirements.in`; the command is at the top of the lock. Don't generate it from the

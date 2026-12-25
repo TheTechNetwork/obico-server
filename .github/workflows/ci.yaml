@@ -620,6 +620,30 @@ jobs:
             exit 1
           fi
 
+      # The checks above never sign in or run the frontend's scripts, and
+      # Renovate merges non-major updates on green. Open the main pages in the
+      # runner's own Chrome, so an update that breaks them stops here.
+      - name: Open the main pages in a browser
+        if: matrix.name == 'web' && matrix.platform == 'amd64'
+        env:
+          SMOKE_EMAIL: smoke@example.com
+          SMOKE_PASSWORD: ci-smoke-not-a-real-password
+        run: |
+          set -euo pipefail
+          docker exec --interactive --env SMOKE_EMAIL --env SMOKE_PASSWORD smoke-web python manage.py shell <<'PY'
+          import os
+          from allauth.account.models import EmailAddress
+          from app.models import Printer, User
+          user = User.objects.create_user(email=os.environ['SMOKE_EMAIL'], password=os.environ['SMOKE_PASSWORD'])
+          EmailAddress.objects.create(user=user, email=user.email, verified=True, primary=True)
+          Printer.objects.create(user=user, name='Smoke printer', auth_token='smoke')
+          PY
+          # stage_frontend.sh moved frontend/ here, node_modules included.
+          node backend/frontend/tests/pages.mjs http://localhost:3334 || {
+            docker logs --tail 80 smoke-web
+            exit 1
+          }
+
       # --timeout for the same reason the CUDA leg carries it: server.py loads
       # the model at import, so it happens inside worker boot, and gunicorn's
       # arbiter kills a worker that has not reported in for 30 seconds. The
