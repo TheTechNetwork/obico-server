@@ -32,7 +32,7 @@
     "patch-package": "^6.5.0",
     "semver": "^7.3.5",
     "sweetalert2": "9.17.2",
-    "three": "^0.167.0",
+    "three": "^0.188.0",
     "vue": "^2.6.11",
     "vue-click-outside": "^1.1.0",
     "vue-loading-overlay": "^3.3.2",
