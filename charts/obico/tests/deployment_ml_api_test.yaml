@@ -48,6 +48,24 @@ tests:
           path: spec.template.spec.containers[0].resources.limits["nvidia.com/mig-1g.5gb"]
           value: 2
 
+  - it: should let ml-api download pictures from the web service only
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ML_API_ALLOWED_HOSTS
+            value: RELEASE-NAME-obico-web:3334
+
+  - it: should add mlApi.allowedHosts to the web service
+    set:
+      mlApi.allowedHosts: [storage.googleapis.com]
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: ML_API_ALLOWED_HOSTS
+            value: RELEASE-NAME-obico-web:3334,storage.googleapis.com
+
   - it: should expose port 3333
     asserts:
       - contains:

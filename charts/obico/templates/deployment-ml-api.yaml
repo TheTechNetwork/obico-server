@@ -45,6 +45,8 @@ spec:
           env:
             - name: FLASK_APP
               value: server.py
+            - name: ML_API_ALLOWED_HOSTS
+              value: {{ prepend .Values.mlApi.allowedHosts (printf "%s-web:%v" (include "obico.fullname" .) .Values.service.web.port) | join "," | quote }}
           ports:
             - name: http
               containerPort: 3333

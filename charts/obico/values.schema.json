@@ -206,6 +206,13 @@
           "type": "string",
           "description": "External ML inference API URL, used when enabled is false"
         },
+        "allowedHosts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "More hosts the ml-api may download pictures from, besides the web service"
+        },
         "gpu": {
           "type": "boolean",
           "description": "Run the CUDA (GPU) ml-api image and request the accelerator; defaults to the slim CPU image"
