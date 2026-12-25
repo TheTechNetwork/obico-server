@@ -1,0 +1,22 @@
+# A printer for printer.mjs: OctoPrint with its virtual printer, linked to the server under
+# test. The webcam is played by printer.mjs. These plugins only talk to octoprint.org.
+plugins:
+  _disabled: [announcements, softwareupdate, tracking, errortracking, discovery]
+  classicwebcam:
+    _config_version: 1
+    snapshot: http://localhost:4020/snapshot
+    stream: http://localhost:4020/stream
+  obico:
+    disable_video_streaming: true
+    endpoint_prefix: http://localhost:3334
+  virtual_printer:
+    enabled: true
+serial:
+  autoconnect: true
+  port: VIRTUAL
+server:
+  firstRun: false
+  onlineCheck:
+    enabled: false
+  pluginBlacklist:
+    enabled: false
