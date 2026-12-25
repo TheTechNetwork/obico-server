@@ -1,5 +1,5 @@
 import { toMomentOrNull } from '@src/lib/normalizers'
-import filesize from 'filesize'
+import { filesize } from 'filesize'
 import _ from 'lodash'
 
 export function listPrinterLocalGCodesOctoPrint(printerComm, path, searchKeyword) {
@@ -61,7 +61,7 @@ export function listPrinterLocalGCodesOctoPrint(printerComm, path, searchKeyword
               id: item.path,
               filename: item.name,
               num_bytes: item.size,
-              filesize: filesize(item.size),
+              filesize: filesize(item.size, { standard: 'jedec' }),
               created_at: toMomentOrNull(new Date(item.date * 1000)),
               getBigThumbnailUrl: () => null,
               getSmallThumbnailUrl: () => null,
@@ -121,7 +121,7 @@ export function listPrinterLocalGCodesMoonraker(printerComm, path, searchKeyword
             return {
               ...f,
               num_bytes: f.size,
-              filesize: filesize(f.size),
+              filesize: filesize(f.size, { standard: 'jedec' }),
               created_at: toMomentOrNull(new Date(f.modified * 1000)),
               path: `${pathPrefix}${f.filename}`,
               getBigThumbnailUrl: () => null,

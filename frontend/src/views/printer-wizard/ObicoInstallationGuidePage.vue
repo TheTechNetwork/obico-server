@@ -119,7 +119,7 @@ export default {
       if(this.$route.query.printerItem){
         return JSON.parse(this.$route.query.printerItem)
       }
-      return
+      return undefined
     },
     targetOctoPrint() {
       return this.$route.params.targetPlatform === 'octoprint'

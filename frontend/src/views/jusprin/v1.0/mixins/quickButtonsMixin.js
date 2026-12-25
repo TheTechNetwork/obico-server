@@ -1,5 +1,4 @@
 import { callAgentAction, getAgentActionResponse } from '../lib/agentAction'
-import i18next from '@src/i18n/i18n.js'
 
 export default {
   data() {

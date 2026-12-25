@@ -10,13 +10,13 @@ const main = local('src/main.js')
 // import of it. Django adds its own hash to root.js, so a lazy chunk importing from root.js
 // would fetch it under a second address and start the whole app twice.
 let upFront
-const appChunk = (id, { getModuleInfo }) => {
+const appChunk = (id, rolldown) => {
   if (!upFront) {
     upFront = new Set([main])
-    for (const seen of upFront) getModuleInfo(seen).importedIds.forEach((dep) => upFront.add(dep))
+    for (const seen of upFront) rolldown.getModuleInfo(seen).importedIds.forEach((dep) => upFront.add(dep))
     upFront.delete(main)
   }
-  return upFront.has(id) ? 'app' : undefined
+  return upFront.has(id) ? 'app' : null
 }
 
 export default defineConfig(({ command }) => ({
@@ -48,10 +48,10 @@ export default defineConfig(({ command }) => ({
     emptyOutDir: true,
     sourcemap: true,
     chunkSizeWarningLimit: 7000,
-    rollupOptions: {
+    rolldownOptions: {
       input: { root: main, styles: local('src/styles/index.js') },
       output: {
-        manualChunks: appChunk,
+        codeSplitting: { groups: [{ name: appChunk }] },
         // The templates ask for these names. Everything else is reached through them.
         entryFileNames: 'js/[name].js',
         chunkFileNames: 'js/[name]-[hash].js',

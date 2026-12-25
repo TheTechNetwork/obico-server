@@ -1,6 +1,6 @@
 import moment from 'moment'
 import get from 'lodash/get'
-import filesize from 'filesize'
+import { filesize } from 'filesize'
 import semverGte from 'semver/functions/gte'
 import { humanizedDuration } from '@src/lib/formatters'
 import { gcodeMetadata } from '@src/components/g-codes/gcode-metadata'
@@ -62,7 +62,7 @@ export const normalizedGcode = (gcode) => {
   gcode.created_at = toMomentOrNull(gcode.created_at)
   gcode.updated_at = toMomentOrNull(gcode.updated_at)
   gcode.deleted = toMomentOrNull(gcode.deleted)
-  gcode.filesize = filesize(gcode.num_bytes)
+  gcode.filesize = filesize(gcode.num_bytes, { standard: 'jedec' })
 
   if (gcode.print_set) {
     gcode.print_set.map((p) => normalizedPrint(p))

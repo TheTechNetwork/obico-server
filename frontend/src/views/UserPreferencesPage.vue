@@ -536,6 +536,8 @@ export default {
   min-height: 80vh
   padding: 1.5rem 1rem
   border-radius: var(--border-radius-lg) 0 0 var(--border-radius-lg)
+  .nav
+    margin-right: 0 !important
   .nav-link
     width: 100%
     text-align: left

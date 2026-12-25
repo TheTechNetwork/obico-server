@@ -206,7 +206,7 @@ import WidgetTemplate from '@src/components/printer-control/WidgetTemplate'
 import GCodeDetails from '@src/components/GCodeDetails.vue'
 import { humanizedDuration, timeFromNow, humanizedFilamentUsage } from '@src/lib/formatters'
 import { sendToPrint, confirmPrint } from '@src/components/g-codes/sendToPrint'
-import { getLocalPref, setLocalPref } from '@src/lib/pref'
+import { setLocalPref } from '@src/lib/pref'
 import CollapsableDetails from '@src/components/CollapsableDetails.vue'
 
 const DATE_TIME_FORMAT = 'MMM D, h:mm a'
@@ -278,10 +278,8 @@ export default {
       return progressInLayers || '--/--'
     },
     timeTotal() {
-      let secs = null
       if (this.secondsPrinted && this.secondsLeft) {
-        secs = this.secondsPrinted + this.secondsLeft
-        return humanizedDuration(secs)
+        return humanizedDuration(this.secondsPrinted + this.secondsLeft)
       }
       return null
     },

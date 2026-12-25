@@ -79,8 +79,9 @@ $input-border-color:                transparent !default;
 
 $input-group-addon-color:           $body-color !default;
 
-$form-text-font-size:               null !default;
-$form-text-color:                   null !default;
+// null would bring Bootstrap's own default back
+$form-text-font-size:               inherit !default;
+$form-text-color:                   inherit !default;
 
 $form-check-input-width:            1em !default;
 $form-check-input-bg:               transparent !default;
