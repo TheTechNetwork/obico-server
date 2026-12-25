@@ -67,3 +67,5 @@ in a browser, uploads G-code, sends a JusPrin message and prints on a simulated 
   The other entries (`css-what`, `parse5`, `serialize-javascript`, `tinypool`, `uuid`,
   `websocket-driver`) lift build tools past security advisories their parents' version ranges
   still hold them under. Drop each one once its parents ask for a fixed version.
+  `domutils` points at `website/shims/domutils`: the fixed version 4, plus the type checks it dropped,
+  which the HTML parsers under Docusaurus still import. Drop it, and the folder, once they all ask for `domutils` 4.
