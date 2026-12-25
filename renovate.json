@@ -12,7 +12,6 @@
     "prHourlyLimit": 0
   },
   "ignorePaths": [
-    "frontend/**",
     "**/node_modules/**"
   ],
   "pip-compile": {
@@ -235,6 +234,38 @@
         "httpx"
       ],
       "allowedVersions": "<0.29"
+    },
+    {
+      "description": "The frontend is on Vue 2. The next majors of these need Vue 3 (vue-sweetalert2 wraps sweetalert2; Vite 8 and sass 2 are outside what @vitejs/plugin-vue2 supports). Remove this rule in the pull request that moves to Vue 3.",
+      "matchFileNames": [
+        "frontend/package.json"
+      ],
+      "matchPackageNames": [
+        "@fortawesome/vue-fontawesome",
+        "i18next-vue",
+        "sass",
+        "sweetalert2",
+        "vite",
+        "vue",
+        "vue-loading-overlay",
+        "vue-plugin-load-script",
+        "vue-router",
+        "vue-sweetalert2",
+        "vue-video-player",
+        "vuex"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "three breaks things in 0.x minors, which count as non-major, and CI does not open the 3D views. Keep it out of the group and merge it by hand.",
+      "matchPackageNames": [
+        "three"
+      ],
+      "groupName": null,
+      "automerge": false
     },
     {
       "description": "rknn-toolkit-lite2 and the librknnrt runtime in ml_api/Dockerfile.base_rk3588 are one pair, and Renovate only sees the toolkit. It gets its own PR, and CI's pair check fails it until the runtime URL, size and sha256 are bumped to the same release on the same branch.",
