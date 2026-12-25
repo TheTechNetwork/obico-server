@@ -16,7 +16,7 @@
           @click.prevent="onSharePrinter()"
         >
           <i class="fas fa-share-alt fa-lg"></i>
-          <span class="sr-only">{{ $t("Share") }}</span>
+          <span class="visually-hidden">{{ $t("Share") }}</span>
         </a>
         <!-- Tunnel -->
         <a
@@ -27,7 +27,7 @@
           <svg class="custom-svg-icon">
             <use href="#svg-tunnel" />
           </svg>
-          <span class="sr-only">{{ $t("OctoPrint Tunnel") }}</span>
+          <span class="visually-hidden">{{ $t("OctoPrint Tunnel") }}</span>
         </a>
         <!-- Configure -->
         <a
@@ -36,10 +36,10 @@
           title="Configure"
         >
           <i class="fas fa-wrench"></i>
-          <span class="sr-only">{{ $t("Configure") }}</span>
+          <span class="visually-hidden">{{ $t("Configure") }}</span>
         </a>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>
@@ -74,11 +74,10 @@
       <loading-placeholder v-if="!printer" />
       <div v-else class="page-container" fluid>
         <div class="widgets-container">
-          <template v-for="widget in widgets">
+          <template v-for="widget in widgets" :key="widget.id">
             <component
               :is="widget.component"
               v-if="isWidgetVisible(widget)"
-              :key="widget.id"
               :printer="printer"
               :printer-comm="printerComm"
               :print="lastPrint"
@@ -111,7 +110,7 @@
           <div class="header-container">
             <div class="title">{{ $t('Webcam') }}</div>
             <div class="d-flex align-items-center">
-              <b-dropdown v-if="webcams.length > 1" class="webcam-dropdown" block size="sm" variant="link" toggle-class="text-decoration-none" no-caret>
+              <b-dropdown v-if="webcams.length > 1" class="webcam-dropdown" placement="bottom-end" size="sm" variant="link" toggle-class="text-decoration-none" no-caret>
                 <template #button-content>
                   <i class="fa fa-camera" aria-hidden="true"></i>
                   {{ !!selectedWebcam ? (selectedWebcam.name || 'Primary') : 'All' }}
@@ -121,7 +120,7 @@
                 <b-dropdown-item v-for="(webcam, index) in webcams" :key="index" href="#" @click="chooseWebcam(index, webcam.stream_id)">{{ webcam.name || 'Primary' }}</b-dropdown-item>
                 <b-dropdown-item @click="chooseWebcam('all')">{{ $t('All') }}</b-dropdown-item>
               </b-dropdown>
-              <div v-else class="mr-3">
+              <div v-else class="me-3">
                 <i class="fa fa-camera" aria-hidden="true"></i>
                 {{ webcams.length ? webcams[0].name || 'Primary' : '' }}
               </div>
@@ -131,7 +130,7 @@
             <b-row>
                 <b-col class="pb-0" style="position: relative">
                   <b-container fluid class="p-0">
-                    <b-row no-gutters style="flex-direction: column; align-items: center;">
+                    <b-row class="g-0" style="flex-direction: column; align-items: center;">
                       <b-col v-if="webcams.length === 0 && printer?.pic?.img_url" :key="printer?.pic?.img_url" :cols="12">
                         <div class="d-flex justify-content-center webcamBackground">
                           <streaming-box

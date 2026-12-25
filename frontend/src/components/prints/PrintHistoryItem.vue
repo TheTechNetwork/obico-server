@@ -62,6 +62,8 @@ export default {
     },
   },
 
+  emits: ['selectedChanged'],
+
   data: function () {
     return {
       PrintStatus,
@@ -107,11 +109,11 @@ export default {
   align-items: flex-start
   justify-content: flex-end
   padding-top: 1rem
-  ::v-deep .custom-checkbox .custom-control-label::before
+  :deep(.form-check-input)
     border-radius: var(--border-radius-xs)
     border-color: var(--color-divider)
   &.isSelected
-    ::v-deep .custom-checkbox .custom-control-label::before
+    :deep(.form-check-input)
       border-color: #00C4B4
 
 .main-content

@@ -1,18 +1,13 @@
 <template>
   <div class="input-group input-group-sm input-wrapper">
-    <div class="input-group-prepend">
-      <button
-        class="btn btn-outline-secondary control-button"
-        type="button"
-        :disabled="disable"
-        @click="
-          inputValue = inputValue > 0 ? Math.round((inputValue - step) * 10) / 10 : 0
-          $emit('input', inputValue)
-        "
-      >
-        ↓
-      </button>
-    </div>
+    <button
+      class="btn btn-outline-secondary control-button"
+      type="button"
+      :disabled="disable"
+      @click="update(inputValue > 0 ? inputValue - step : 0)"
+    >
+      ↓
+    </button>
     <input
       type="text"
       class="form-control text-center field_required"
@@ -21,19 +16,14 @@
       :value="inputValue + ' ' + unit"
       :style="{ opacity: disable ? 0.3 : 1 }"
     />
-    <div class="input-group-append">
-      <button
-        class="btn btn-outline-secondary control-button"
-        type="button"
-        :disabled="disable"
-        @click="
-          inputValue = Math.round((inputValue + step) * 10) / 10
-          $emit('input', inputValue)
-        "
-      >
-        ↑
-      </button>
-    </div>
+    <button
+      class="btn btn-outline-secondary control-button"
+      type="button"
+      :disabled="disable"
+      @click="update(inputValue + step)"
+    >
+      ↑
+    </button>
   </div>
 </template>
 
@@ -42,7 +32,7 @@ export default {
   name: 'NumberInput',
 
   props: {
-    value: {
+    modelValue: {
       type: Number,
       default: 0,
     },
@@ -60,15 +50,24 @@ export default {
     },
   },
 
+  emits: ['update:modelValue'],
+
   data() {
     return {
-      inputValue: this.value,
+      inputValue: this.modelValue,
     }
   },
 
   watch: {
-    value(newValue) {
+    modelValue(newValue) {
       this.inputValue = newValue
+    },
+  },
+
+  methods: {
+    update(value) {
+      this.inputValue = Math.round(value * 10) / 10
+      this.$emit('update:modelValue', this.inputValue)
     },
   },
 }

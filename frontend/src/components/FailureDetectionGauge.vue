@@ -2,22 +2,19 @@
   <div class="obico-gauge-container">
     <span id="title" :style="{ color: titleColor }">{{ titleText }}</span>
     <div class="obico-gauge">
-      <radial-gauge :value="value" :options="computedOptions"></radial-gauge>
+      <canvas ref="gauge"></canvas>
     </div>
     <hr />
   </div>
 </template>
 
 <script>
-import RadialGauge from 'vue2-canvas-gauges/src/RadialGauge'
+import { RadialGauge } from 'canvas-gauges'
 import { Themes } from '@static/js/color-scheme'
 import { currentThemeValue } from '@src/lib/color-scheme-controller'
 
 export default {
   name: 'FailureDetectionGauge',
-  components: {
-    RadialGauge,
-  },
   props: {
     normalizedP: {
       type: Number,
@@ -113,6 +110,27 @@ export default {
           return '#5cb85c'
       }
     },
+  },
+
+  watch: {
+    value(value) {
+      this.gauge.value = value
+    },
+    computedOptions(options) {
+      this.gauge.update(options)
+    },
+  },
+
+  mounted() {
+    this.gauge = new RadialGauge({
+      ...this.computedOptions,
+      renderTo: this.$refs.gauge,
+      value: this.value,
+    }).draw()
+  },
+
+  beforeUnmount() {
+    this.gauge.destroy()
   },
 
   methods: {

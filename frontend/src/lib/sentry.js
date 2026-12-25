@@ -35,11 +35,7 @@ const getComponentName = (vm) => {
     return vm.$options.name
   }
 
-  if (vm.$options._componentTag) {
-    return vm.$options._componentTag
-  }
-
-  // injected by vue-loader
+  // injected by the Vue plugin of Vite
   if (vm.$options.__file) {
     const unifiedFile = vm.$options.__file.replace(/^[a-zA-Z]:/, '').replace(/\\/g, '/')
     const filename = basename(unifiedFile, '.vue')
@@ -68,23 +64,15 @@ const build = (to, from, prefix, depth, maxDepth, maxKeys) => {
   }
 }
 
-const setup = (Vue) => {
-  const defaultErrorHandler = Vue.config.errorHandler
-
-  Vue.config.errorHandler = (error, vm, info) => {
+const setup = (app) => {
+  app.config.errorHandler = (error, vm, info) => {
     if (window.Sentry) {
       const metadata = {}
 
-      let obj = vm
-      if (vm._original) {
-        obj = vm._original
-      }
-
-      if (obj) {
-
+      if (vm) {
         try {
-          metadata.componentName = getComponentName(obj)
-          build(metadata, JSON.parse(JSON.stringify(obj.$options.propsData)), 'props', 0, 2, 10)
+          metadata.componentName = getComponentName(vm)
+          build(metadata, JSON.parse(JSON.stringify(vm.$props)), 'props', 0, 2, 10)
         } catch (_oO) {
           console.log('Unable to extract metadata from Vue component.')
         }
@@ -103,13 +91,6 @@ const setup = (Vue) => {
       })
     }
 
-    if (typeof defaultErrorHandler === 'function') {
-      defaultErrorHandler.call(Vue, error, vm, info)
-    }
-
-    if (Vue.util) {
-      Vue.util.warn(`Error in ${info}: "${error.toString()}"`, vm)
-    }
     console.error(error)
   }
 }

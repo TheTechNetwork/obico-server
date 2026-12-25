@@ -1,16 +1,12 @@
 <template>
   <div
-    v-click-outside="() => (show = false)"
     class="help-wrapper"
     :class="{ highlighted: highlight }"
   >
     <!-- Slot for text -->
     <div
       class="text"
-      @click="
-        positionWidget()
-        show = !show
-      "
+      @click="toggle"
     >
       <slot></slot>
     </div>
@@ -19,10 +15,7 @@
       <!-- Help icon -->
       <div
         class="question-mark"
-        @click="
-          positionWidget()
-          show = !show
-        "
+        @click="toggle"
       >
         <svg>
           <use href="#svg-question-icon" />
@@ -390,14 +383,8 @@
  * </div>
  */
 
-import ClickOutside from 'vue-click-outside'
-
 export default {
   name: 'HelpWidget',
-
-  directives: {
-    ClickOutside,
-  },
 
   props: {
     id: {
@@ -426,7 +413,24 @@ export default {
     }
   },
 
+  mounted() {
+    document.addEventListener('click', this.onDocumentClick, true)
+  },
+
+  beforeUnmount() {
+    document.removeEventListener('click', this.onDocumentClick, true)
+  },
+
   methods: {
+    onDocumentClick(event) {
+      if (!this.$el.contains(event.target)) {
+        this.show = false
+      }
+    },
+    toggle() {
+      this.positionWidget()
+      this.show = !this.show
+    },
     // Find preferred direction for widget to pup-up
     // Based on help icon position inside viewport
     positionWidget() {
@@ -598,7 +602,7 @@ export default {
   transition: all 0.1s ease-in;
 }
 
-.pop-up-enter,
+.pop-up-enter-from,
 .pop-up-leave-to {
   transform: translate(-2rem, -1rem) scale(0.8);
   opacity: 0;

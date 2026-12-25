@@ -30,6 +30,9 @@ export default {
       required: true,
     },
   },
+
+  emits: ['TempEditClicked'],
+
   methods: {
     onEditClicked(key, item) {
       if (this.isPluginVersionSufficient && item.target !== null) {

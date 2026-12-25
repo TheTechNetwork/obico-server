@@ -1,7 +1,7 @@
 <template>
   <div v-if="shouldShowFilterWarning" class="active-filter-notice">
     <div class="filter">
-      <i class="fas fa-filter mr-2"></i>
+      <i class="fas fa-filter me-2"></i>
       {{$t("Filters applied")}}
     </div>
     <div class="action-btn" @click="$emit('onShowAllClicked')">{{ $t("SHOW ALL") }}</div>
@@ -18,6 +18,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['onShowAllClicked'],
 
   computed: {
     activeFilters() {

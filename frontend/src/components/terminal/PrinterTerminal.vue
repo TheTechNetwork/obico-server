@@ -15,7 +15,7 @@
       </b-button>
       <b-dropdown
         :disabled="!feedIsOn"
-        right
+        placement="bottom-end"
         no-caret
         class="actionBtnNoP"
         toggle-class="action-btn icon-btn"
@@ -28,8 +28,8 @@
         <div>
           <div>
             <b-dropdown-text class="small text-secondary">{{ $t("Filter") }}</b-dropdown-text>
-            <b-dropdown-item
-              @click.native.capture.stop.prevent="
+            <dropdown-option
+              @click="
                 updateFilterPrefs('temperature', !hideTempMessages)
               "
             >
@@ -43,9 +43,9 @@
                   <div class="text">{{ $t("Suppress Temperature") }}</div>
                 </div>
               </div>
-            </b-dropdown-item>
-            <b-dropdown-item
-              @click.native.capture.stop.prevent="updateFilterPrefs('sd', !hideSDMessages)"
+            </dropdown-option>
+            <dropdown-option
+              @click="updateFilterPrefs('sd', !hideSDMessages)"
             >
               <div class="dropdown-text-group">
                 <i
@@ -57,9 +57,9 @@
                   <div class="text">{{ $t("Suppress SD Status Messages") }}</div>
                 </div>
               </div>
-            </b-dropdown-item>
-            <b-dropdown-item
-              @click.native.capture.stop.prevent="updateFilterPrefs('gcode', !hideGCodeMessages)"
+            </dropdown-option>
+            <dropdown-option
+              @click="updateFilterPrefs('gcode', !hideGCodeMessages)"
             >
               <div class="dropdown-text-group">
                 <i
@@ -71,9 +71,9 @@
                   <div class="text">{{ $t("Suppress Position Messages") }}</div>
                 </div>
               </div>
-            </b-dropdown-item>
-            <b-dropdown-item
-              @click.native.capture.stop.prevent="updateFilterPrefs('ok', !hideOKMessages)"
+            </dropdown-option>
+            <dropdown-option
+              @click="updateFilterPrefs('ok', !hideOKMessages)"
             >
               <div class="dropdown-text-group">
                 <i
@@ -85,7 +85,7 @@
                   <div class="text">{{ $t("Suppress 'OK' Messages") }}</div>
                 </div>
               </div>
-            </b-dropdown-item>
+            </dropdown-option>
           </div>
         </div>
       </b-dropdown>

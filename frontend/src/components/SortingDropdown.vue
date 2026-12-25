@@ -1,10 +1,10 @@
 <template>
   <div>
     <b-dropdown-text class="small text-secondary">{{ $t("SORT BY") }}</b-dropdown-text>
-    <b-dropdown-item
+    <dropdown-option
       v-for="sorting in sortingOptions.options"
       :key="`s_${sorting.key}`"
-      @click.native.capture.stop.prevent="updateSorting({ sorting })"
+      @click="updateSorting({ sorting })"
     >
       <i
         class="fas fa-check text-primary"
@@ -13,15 +13,15 @@
         }"
       ></i>
       {{ sorting.title }}
-    </b-dropdown-item>
+    </dropdown-option>
 
     <b-dropdown-divider />
 
     <b-dropdown-text class="small text-secondary">{{ $t("DIRECTION") }}</b-dropdown-text>
-    <b-dropdown-item
+    <dropdown-option
       v-for="direction in sortingDirections"
       :key="`d_${direction.key}`"
-      @click.native.capture.stop.prevent="updateSorting({ direction })"
+      @click="updateSorting({ direction })"
     >
       <i
         class="fas fa-check text-primary"
@@ -30,7 +30,7 @@
         }"
       ></i>
       {{ direction.title }}
-    </b-dropdown-item>
+    </dropdown-option>
   </div>
 </template>
 
@@ -60,6 +60,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['onSortingUpdated'],
 
   data: function () {
     return {

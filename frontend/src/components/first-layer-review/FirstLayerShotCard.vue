@@ -5,7 +5,7 @@
       <p>{{ $t('What issues do you see in this snapshot? Select all that apply.') }}</p>
       <div class="mb-4">
         <b-form>
-          <b-form-checkbox v-model="labels.raisedRipples" class="pr-5">
+          <b-form-checkbox v-model="labels.raisedRipples" class="pe-5">
             <i18next :translation="$t(`Raised ripples ({localizedDom})`)">
               <template #localizedDom>
                 <a href="#" @click.prevent="() => openExample('raised', 'Raised ripples')">{{
@@ -14,7 +14,7 @@
               </template>
             </i18next>
           </b-form-checkbox>
-          <b-form-checkbox v-model="labels.bubbling" class="pr-5">
+          <b-form-checkbox v-model="labels.bubbling" class="pe-5">
             <i18next :translation="$t(`Bubbling ({localizedDom})`)">
               <template #localizedDom>
                 <a href="#" @click.prevent="() => openExample('bubbling', 'Bubbling')">{{
@@ -23,7 +23,7 @@
               </template>
             </i18next>
           </b-form-checkbox>
-          <b-form-checkbox v-model="labels.bumpsAndRoughSurface" class="pr-5">
+          <b-form-checkbox v-model="labels.bumpsAndRoughSurface" class="pe-5">
             <i18next :translation="$t(`Bumps or rough surfaces ({localizedDom})`)">
               <template #localizedDom>
                 <a
@@ -34,7 +34,7 @@
               </template>
             </i18next>
           </b-form-checkbox>
-          <b-form-checkbox v-model="labels.detached" class="pr-5">
+          <b-form-checkbox v-model="labels.detached" class="pe-5">
             <i18next :translation="$t(`Detached or warping ({localizedDom})`)">
               <template #localizedDom>
                 <a href="#" @click.prevent="() => openExample('detached', 'Detached or warping')">{{
@@ -43,7 +43,7 @@
               </template>
             </i18next>
           </b-form-checkbox>
-          <b-form-checkbox v-model="labels.gaps" class="pr-5">
+          <b-form-checkbox v-model="labels.gaps" class="pe-5">
             <i18next :translation="$t(`Gaps between lines ({localizedDom})`)">
               <template #localizedDom>
                 <a href="#" @click.prevent="() => openExample('gaps', 'Gaps between lines')">{{
@@ -52,11 +52,11 @@
               </template>
             </i18next>
           </b-form-checkbox>
-          <b-form-checkbox v-model="labels.other" class="pr-5">{{ $t('Other') }}</b-form-checkbox>
-          <b-form-checkbox v-model="labels.noIssues" class="pr-5">{{
+          <b-form-checkbox v-model="labels.other" class="pe-5">{{ $t('Other') }}</b-form-checkbox>
+          <b-form-checkbox v-model="labels.noIssues" class="pe-5">{{
             $t('No issues')
           }}</b-form-checkbox>
-          <b-form-checkbox v-model="labels.notANozzleCam" class="pr-5">
+          <b-form-checkbox v-model="labels.notANozzleCam" class="pe-5">
             <i18next :translation="$t(`Oops, this is {localizedDom}`)">
               <template #localizedDom>
                 <a :href="getDocUrl('/user-guides/nozzle-camera-configuration')" target="_blank"
@@ -111,6 +111,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['prev', 'next', 'imageUpdated'],
 
   computed: {
     labelsSelected() {
@@ -174,7 +176,7 @@ export default {
     parseLabelsString(labels) {
       const labelArray = labels.split('|')
       for (const key in this.labels) {
-        this.$set(this.labels, key, labelArray.includes(key))
+        this.labels[key] = labelArray.includes(key)
       }
     },
     openExample(type, desc) {

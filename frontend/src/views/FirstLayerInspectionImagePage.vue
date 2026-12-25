@@ -28,30 +28,20 @@
         <b-row class="feedback-card">
           <b-col md="8" lg="6">
             <div class="card">
-              <loading :active="loading" :is-full-page="true"></loading>
+              <loading-overlay :active="loading" :is-full-page="true"></loading-overlay>
               <div v-if="shots.length">
                 <div>
                   <div>
-                    <vue-slick-carousel
-                      ref="carousel"
-                      :arrows="false"
-                      :dots="true"
-                      @afterChange="onNextShot"
-                    >
+                    <shot-carousel v-slot="{ shot, index }" ref="carousel" :shots="shots">
                       <first-layer-shot-card
-                        v-for="(shot, i) in shots"
-                        :key="i"
                         :shot="shot"
-                        :shot-index="i"
+                        :shot-index="index"
                         :total-shots="shots.length"
                         @imageUpdated="onImageUpdated"
                         @prev="onPrev"
                         @next="onNext"
                       ></first-layer-shot-card>
-                      <template #customPaging="page">
-                        <div :class="pageClass(page)">&bull;</div>
-                      </template>
-                    </vue-slick-carousel>
+                    </shot-carousel>
                   </div>
                   <br />
                   <div class="card-body p-3"></div>
@@ -69,27 +59,23 @@
 import axios from 'axios'
 import urls from '@config/server-urls'
 import findIndex from 'lodash/findIndex'
-import VueSlickCarousel from 'vue-slick-carousel'
-import 'vue-slick-carousel/dist/vue-slick-carousel.css'
-import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css'
-import Loading from 'vue-loading-overlay'
-import 'vue-loading-overlay/dist/vue-loading.css'
+import ShotCarousel from '@src/components/ShotCarousel.vue'
+import LoadingOverlay from '@src/components/LoadingOverlay.vue'
 import PageLayout from '@src/components/PageLayout'
 import FirstLayerShotCard from '@src/components/first-layer-review/FirstLayerShotCard.vue'
 
 export default {
   name: 'FirstLayerInspectionImagePage',
   components: {
-    Loading,
+    LoadingOverlay,
     FirstLayerShotCard,
-    VueSlickCarousel,
+    ShotCarousel,
     PageLayout,
   },
 
   data: function () {
     return {
       shots: [],
-      currentShot: 0,
       loading: true,
     }
   },
@@ -115,7 +101,7 @@ export default {
 
     onImageUpdated(data) {
       const i = findIndex(this.shots, (shot) => shot.id == data.id)
-      this.$set(this.shots, i, data)
+      this.shots[i] = data
       const { credited_dhs } = data
 
       if (credited_dhs > 0) {
@@ -127,23 +113,12 @@ export default {
       }
     },
 
-    onNextShot(shotIndex) {
-      this.currentShot = shotIndex
-    },
-
     onPrev() {
       this.$refs.carousel.prev()
     },
 
     onNext() {
       this.$refs.carousel.next()
-    },
-
-    pageClass(page) {
-      if (page === this.currentShot) {
-        return 'page-visiting'
-      }
-      return this.shots[page].labels ? 'text-success' : 'page-unvisited'
     },
   },
 }
@@ -163,12 +138,6 @@ export default {
   right: 2%
   top: 40%
   opacity: 0.5
-
-.page-visiting
-  color: var(--color-primary)
-
-.page-unvisited
-  color: var(--color-divider)
 
 .feedback-container
   padding-left: 30px

@@ -23,19 +23,19 @@
       <div v-if="theme === 'web'" class="row">
         <div class="col-12 col-form-label">
           <saving-animation :errors="[]" :saving="false">
-            <div class="custom-control custom-checkbox form-check-inline">
+            <div class="form-check form-check-inline">
               <input
                 id="id_account_notification_by_email"
                 v-model="accountNotificationByEmail"
                 type="checkbox"
-                class="custom-control-input"
+                class="form-check-input"
                 :disabled="
                   $refs.notificationChannelTemplate
                     ? !$refs.notificationChannelTemplate.notificationsEnabled
                     : false
                 "
               />
-              <label class="custom-control-label" for="id_account_notification_by_email">
+              <label class="form-check-label" for="id_account_notification_by_email">
                 <i18next :translation="$t('Account events {localizedDom}')">
                   <template #localizedDom>
                     <span class="text-muted setting-description"><br />{{$t("Plan changed; AI Detection Hours running low; etc.")}}</span>
@@ -60,21 +60,14 @@
               </label>
             </div>
             <div class="setting-item-switch">
-              <onoff-toggle
+              <on-off-toggle
                 v-model="accountNotificationByEmail"
                 :theme="theme"
-                :width="theme === 'ios' ? 48 : 30"
-                :height="theme === 'ios' ? 24 : 12"
-                :on-color="theme === 'ios' ? 'var(--color-primary)' : 'var(--color-primary-muted)'"
-                off-color="var(--color-divider)"
-                border-color="var(--color-divider)"
-                :thumb-color="theme === 'ios' ? '#fff' : 'var(--color-primary)'"
                 :disabled="
                   $refs.notificationChannelTemplate
                     ? !$refs.notificationChannelTemplate.notificationsEnabled
                     : false
                 "
-                class="mb-0"
               />
             </div>
           </div>
@@ -85,6 +78,7 @@
 </template>
 
 <script>
+import OnOffToggle from '@src/components/OnOffToggle.vue'
 import SavingAnimation from '@src/components/SavingAnimation.vue'
 import NotificationChannelTemplate from '@src/components/user-preferences/notifications/NotificationChannelTemplate.vue'
 import { mobilePlatform } from '@src/lib/page-context'
@@ -93,6 +87,7 @@ export default {
   name: 'EmailPlugin',
 
   components: {
+    OnOffToggle,
     SavingAnimation,
     NotificationChannelTemplate,
   },
@@ -115,6 +110,14 @@ export default {
       required: true,
     },
   },
+
+  emits: [
+    'createNotificationChannel',
+    'updateNotificationChannel',
+    'deleteNotificationChannel',
+    'clearErrorMessages',
+    'updateSetting',
+  ],
 
   data() {
     return {

@@ -1,19 +1,19 @@
 <template>
   <div v-if="theme === 'web'" class="row">
-    <div class="col-12 col-form-label" :class="{ 'pl-5': isSubcategory }">
+    <div class="col-12 col-form-label" :class="{ 'ps-5': isSubcategory }">
       <saving-animation
         :errors="errorMessages ? errorMessages[settingKey(settingId)] : []"
         :saving="saving ? saving[settingKey(settingId)] : false"
       >
-        <div class="custom-control custom-checkbox form-check-inline">
+        <div class="form-check form-check-inline">
           <input
             :id="`id_${settingKey(settingId)}`"
             v-model="value"
             type="checkbox"
-            class="custom-control-input"
+            class="form-check-input"
             :disabled="disabled"
           />
-          <label :class="['custom-control-label', labelClass]" :for="`id_${settingKey(settingId)}`">
+          <label :class="['form-check-label', labelClass]" :for="`id_${settingKey(settingId)}`">
             {{ settingTitle }}
             <span v-if="settingDescription" class="text-muted setting-description"
               ><br />{{ settingDescription }}</span
@@ -41,17 +41,10 @@
           </label>
         </div>
         <div class="setting-item-switch">
-          <onoff-toggle
+          <on-off-toggle
             v-model="value"
             :theme="theme"
-            :width="theme === 'ios' ? 48 : 30"
-            :height="theme === 'ios' ? 24 : 12"
-            :on-color="theme === 'ios' ? 'var(--color-primary)' : 'var(--color-primary-muted)'"
-            off-color="var(--color-divider)"
-            border-color="var(--color-divider)"
-            :thumb-color="theme === 'ios' ? '#fff' : 'var(--color-primary)'"
             :disabled="disabled"
-            class="mb-0"
           />
         </div>
       </div>
@@ -60,6 +53,7 @@
 </template>
 
 <script>
+import OnOffToggle from '@src/components/OnOffToggle.vue'
 import SavingAnimation from '@src/components/SavingAnimation.vue'
 import { getNotificationSettingKey } from '@src/lib/utils'
 import { mobilePlatform } from '@src/lib/page-context'
@@ -68,6 +62,7 @@ export default {
   name: 'NotificationSettingSwitch',
 
   components: {
+    OnOffToggle,
     SavingAnimation,
   },
 
@@ -113,6 +108,8 @@ export default {
       default: false,
     },
   },
+
+  emits: ['updateNotificationChannel'],
 
   data() {
     return {

@@ -12,7 +12,7 @@
           ></textarea>
           <div class="d-flex justify-content-between">
             <button class="btn btn-primary" @click="sendSupportRequest" :disabled="isSubmitting">
-              <i class="mdi mdi-message-question-outline mr-1"></i>
+              <i class="mdi mdi-message-question-outline me-1"></i>
               {{ isSubmitting ? $t('Sending...') : $t('Ask for tech support') }}
             </button>
             <button
@@ -48,6 +48,9 @@ export default {
       default: null,
     },
   },
+
+  emits: ['form-dismissed'],
+
   data() {
     return {
       supportMessage: '',

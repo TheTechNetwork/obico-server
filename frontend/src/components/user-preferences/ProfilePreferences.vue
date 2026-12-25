@@ -1,7 +1,7 @@
 <template>
   <section class="profile">
     <h2 class="section-title">{{ onlyName ? $t('Edit Name') : $t('Profile') }}</h2>
-    <div class="form-group row">
+    <div class="mb-3 row">
       <label for="id_first_name" class="col-md-2 col-sm-3 col-form-label">{{ $t("First Name") }}</label>
       <div class="col-md-10 col-sm-9">
         <saving-animation :errors="errorMessages.first_name" :saving="saving.first_name">
@@ -15,7 +15,7 @@
         </saving-animation>
       </div>
     </div>
-    <div class="form-group row">
+    <div class="mb-3 row">
       <label for="id_last_name" class="col-md-2 col-sm-3 col-form-label">{{ $t("Last Name") }}</label>
       <div class="col-md-10 col-sm-9">
         <saving-animation :errors="errorMessages.last_name" :saving="saving.last_name">
@@ -41,7 +41,7 @@
     </div>
     <div class="pt-4" v-if="!onlyName">
       <h2 class="section-title">{{ $t("Password") }}</h2>
-      <div class="form-group row">
+      <div class="mb-3 row">
         <div class="col-md-10 col-sm-9 col-form-label text-muted">
           <a href="/accounts/password/change">{{ $t("Change Password") }}</a>
         </div>
@@ -80,6 +80,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['updateSetting'],
 
   data() {
     return {

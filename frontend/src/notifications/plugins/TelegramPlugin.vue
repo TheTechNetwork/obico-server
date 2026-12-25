@@ -33,7 +33,7 @@
         </div>
       </div>
       <br />
-      <div class="form-group row">
+      <div class="mb-3 row">
         <div
           v-if="
             notificationChannel.channelInfo &&
@@ -42,21 +42,19 @@
           "
         >
           <div class="col-12">
-            <div class="btn btn-sm btn-primary float-left mr-2" @click="onTelegramLogout">
+            <div class="btn btn-sm btn-primary float-start me-2" @click="onTelegramLogout">
               {{$t("Unlink Telegram")}}
             </div>
-            <div class="btn btn-sm btn-primary float-left" @click="onTelegramTest($event)">
+            <div class="btn btn-sm btn-primary float-start" @click="onTelegramTest($event)">
               {{$t("Test Telegram Notification")}}
             </div>
           </div>
         </div>
         <div v-else>
           <div class="col-12">
-            <vue-telegram-login
-              mode="callback"
-              :telegram-login="notificationChannel.pluginInfo.env_vars.TELEGRAM_BOT_NAME.value"
-              request-access="write"
-              @callback="onTelegramAuth"
+            <telegram-login
+              :bot-name="notificationChannel.pluginInfo.env_vars.TELEGRAM_BOT_NAME.value"
+              @login="onTelegramAuth"
             />
           </div>
         </div>
@@ -69,7 +67,7 @@
 import NotificationChannelTemplate from '@src/components/user-preferences/notifications/NotificationChannelTemplate.vue'
 import axios from 'axios'
 import urls from '@config/server-urls'
-import { vueTelegramLogin } from 'vue-telegram-login'
+import TelegramLogin from '@src/components/user-preferences/notifications/TelegramLogin.vue'
 import { mobilePlatform } from '@src/lib/page-context'
 
 export default {
@@ -77,7 +75,7 @@ export default {
 
   components: {
     NotificationChannelTemplate,
-    vueTelegramLogin,
+    TelegramLogin,
   },
 
   props: {
@@ -98,6 +96,13 @@ export default {
       required: true,
     },
   },
+
+  emits: [
+    'createNotificationChannel',
+    'updateNotificationChannel',
+    'deleteNotificationChannel',
+    'clearErrorMessages',
+  ],
 
   computed: {
     setupCompleted() {

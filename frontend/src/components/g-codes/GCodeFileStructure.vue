@@ -39,18 +39,18 @@
         />
       </div>
 
-      <mugen-scroll
+      <infinite-scroll
         v-if="isCloud"
-        :v-show="!isFolderEmpty"
+        v-show="!isFolderEmpty"
         :handler="() => $emit('fetchMore')"
         :should-handle="!loading"
         class="text-center"
-        :scroll-container="scrollContainerId"
+        :scroll-container-id="scrollContainerId"
       >
         <div v-if="!noMoreFolders || !noMoreFiles || searchInProgress" class="py-5">
           <b-spinner :label="$t('Loading...')" />
         </div>
-      </mugen-scroll>
+      </infinite-scroll>
 
       <div v-if="!isCloud && (localFilesLoading || searchInProgress)" class="text-center py-5">
         <b-spinner :label="$t('Loading...')" />
@@ -69,14 +69,14 @@
 </template>
 
 <script>
-import MugenScroll from 'vue-mugen-scroll'
+import InfiniteScroll from '@src/components/InfiniteScroll.vue'
 import FileStructureItem from '@src/components/g-codes/FileStructureItem.vue'
 
 export default {
   name: 'GCodeFileStructure',
 
   components: {
-    MugenScroll,
+    InfiniteScroll,
     FileStructureItem,
   },
 
@@ -145,6 +145,18 @@ export default {
       }),
     },
   },
+
+  emits: [
+    'openFolder',
+    'openFile',
+    'renameItem',
+    'moveItem',
+    'deleteItem',
+    'print',
+    'fetchMore',
+    'selectFolders',
+    'selectFiles',
+  ],
 
   data: function () {
     return {

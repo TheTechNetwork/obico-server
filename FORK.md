@@ -32,7 +32,7 @@ pushing to it would start upstream's own image workflows.
 
 Renovate (shared `unabandoned/renovate-config` preset) keeps `main` current; non-major
 updates automerge once CI is green. For the frontend, CI also signs in and opens the main pages
-in a browser, uploads G-code, sends a JusPrin message and prints on a simulated OctoPrint printer and watches its live video (`frontend/tests/`); majors that need Vue 3 are held in `renovate.json`.
+in a browser, uploads G-code, sends a JusPrin message and prints on a simulated OctoPrint printer and watches its live video (`frontend/tests/`).
 
 - `backend/requirements.txt` is what the images and CI install. It is a uv lock generated from
   `backend/requirements.in`; the command is at the top of the lock. Don't generate it from the
@@ -43,10 +43,13 @@ in a browser, uploads G-code, sends a JusPrin message and prints on a simulated 
   merge didn't bring back an import of a dropped one.
 - `frontend/` builds with Vite instead of upstream's Vue CLI 4, which is abandoned.
   `backend/app/templatetags/vue.py` loads the result, or the Vite dev server when
-  `WEBPACK_LOADER_ENABLED` is true, so `django-webpack-loader` is gone too. Vite stays on 7 and
-  sass on 1 until Vue 3: `@vitejs/plugin-vue2` supports nothing newer. In code merged from
+  `WEBPACK_LOADER_ENABLED` is true, so `django-webpack-loader` is gone too. In code merged from
   upstream, turn `:src="require('@static/x')"` into `src="@static/x"`, and `require` with a
   computed path into `import.meta.glob`.
+- `frontend/` is on Vue 3, `bootstrap-vue-next` and Bootstrap 5; upstream is on Vue 2,
+  `bootstrap-vue` and Bootstrap 4. Frontend changes merged from upstream have to be ported by
+  hand, in the Vue files and in the Bootstrap classes of `backend/app/templates` (`ml-2` is
+  `ms-2`, `data-toggle` is `data-bs-toggle`). The Django pages have no jQuery any more.
 - The templates and the bundle checked in under `frontend/builds` have to match. After a change
   to how the frontend is built or loaded, run `npm ci && npm run build` in `frontend/` and
   commit the result.

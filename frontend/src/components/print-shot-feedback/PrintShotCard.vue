@@ -6,7 +6,7 @@
         <b-form-radio-group
           v-model="answer"
           :options="options"
-          @change="updateShot"
+          @update:model-value="updateShot"
         ></b-form-radio-group>
       </b-form-group>
       <small class="text-muted">
@@ -34,15 +34,9 @@
 import axios from 'axios'
 
 import urls from '@config/server-urls'
-import { BFormGroup, BFormRadioGroup } from 'bootstrap-vue'
 
 export default {
   name: 'PrintShotCard',
-
-  components: {
-    BFormGroup,
-    BFormRadioGroup,
-  },
 
   props: {
     shot: {
@@ -50,6 +44,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['prev', 'next', 'shotChanged'],
 
   data() {
     return {

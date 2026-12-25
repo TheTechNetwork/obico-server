@@ -23,23 +23,23 @@
     </div>
     <div v-else>
       <div class="py-3">
-        <div class="custom-control custom-switch">
+        <div class="form-check form-switch">
           <input
             :id="'sharing_enabled-toggle-' + printer.id"
             type="checkbox"
-            class="custom-control-input update-printer"
+            class="form-check-input update-printer"
             :checked="sharedResource"
             @click="onSharingToggled"
           />
           <label
-            class="custom-control-label"
+            class="form-check-label"
             :for="'sharing_enabled-toggle-' + printer.id"
             style="font-size: 1rem"
             >{{ $t("Share live feed for printer ") }}"<b>{{ printer.name }}</b
             >"</label
           >
         </div>
-        <div class="form-group">
+        <div class="mb-3">
           <div v-show="sharedLink">
             <div class="input-group mt-4 mb-2">
               <input
@@ -51,24 +51,22 @@
                 readonly
                 :value="sharedLink"
               />
-              <div class="input-group-append">
-                <div
-                  id="copy-link"
-                  class="copy-button"
-                  data-clipboard-target="#secret-token-input"
-                  aria-label="Copy secure link to clipboard"
-                  @click="copyToClipboard"
-                >
-                  <i class="fas fa-clipboard"></i>
-                </div>
-                <b-tooltip
-                  :show.sync="copyStatus"
-                  target="copy-link"
-                  triggers="click"
-                  placement="bottom"
-                  >{{ copyMessage }}</b-tooltip
-                >
+              <div
+                id="copy-link"
+                class="copy-button"
+                data-clipboard-target="#secret-token-input"
+                aria-label="Copy secure link to clipboard"
+                @click="copyToClipboard"
+              >
+                <i class="fas fa-clipboard"></i>
               </div>
+              <b-tooltip
+                v-model="copyStatus"
+                target="copy-link"
+                manual
+                placement="bottom"
+                >{{ copyMessage }}</b-tooltip
+              >
             </div>
             <div class="my-1">
               {{$t("Click the clipboard icon above to copy the secure shareable link to your clipboard.")}}
@@ -177,6 +175,7 @@ export default {
     // Copy share link to clipboard
     copyToClipboard() {
       this.copyStatus = true
+      setTimeout(() => (this.copyStatus = false), 2000)
 
       this.$refs.sharedLink.focus()
       this.$refs.sharedLink.select()

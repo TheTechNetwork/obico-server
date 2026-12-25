@@ -118,12 +118,12 @@
                     :disabled="!printer.isPrintable() || printer.inTransientState()"
                     @click="onRepeatPrintClicked"
                   >
-                    <b-spinner v-if="isSending" class="mr-2" small />
+                    <b-spinner v-if="isSending" class="me-2" small />
                     <span>{{ $t("Reprint") }}</span>
                   </button>
                 </div>
               </div>
-              <div v-else="print.printer" class="card-container printer">
+              <div v-else class="card-container printer">
                 <p>Unknown Printer</p>
               </div>
 
@@ -137,7 +137,7 @@
                   <b-col cols="12" sm="6" md="6" lg="12" xl="6"   class="first-layer-info-column">
                     <div>
                       <b-row class="mb-4">
-                        <span class="ml-3">{{ $t("First Layer Report") }}</span>
+                        <span class="ms-3">{{ $t("First Layer Report") }}</span>
                       </b-row>
                       <div class="first-layer-info-line">
                         <div class="label">
@@ -278,7 +278,7 @@
                                     >
                                       <i
                                         v-if="!print.need_print_shot_feedback"
-                                        class="fas fa-check mr-2"
+                                        class="fas fa-check me-2"
                                       ></i>
                                       {{$t("FOCUSED FEEDBACK")}}
                                     </b-button>
@@ -747,7 +747,7 @@ export default {
 <style lang="sass" scoped>
 .fade-enter-active, .fade-leave-active
   transition: opacity 0.5s
-.fade-enter, .fade-leave-to
+.fade-enter-from, .fade-leave-to
   opacity: 0
 .first-layer-info-column
   display: flex
@@ -937,26 +937,25 @@ export default {
     font-size: 1.5rem
     font-weight: normal
     margin-bottom: 1rem
-  ::v-deep
-    .card
-      border-radius: var(--border-radius-lg)
-      border: none
-      background-color: var(--color-surface-secondary)
-    .nav-pills .nav-link
-      border-radius: var(--border-radius-sm)
-    .nav-pills .nav-link.active
-      background-color: var(--color-surface-primary)
-    .card-header
-      border-bottom: 1px solid var(--color-divider-muted)
+  :deep(.card)
+    border-radius: var(--border-radius-lg)
+    border: none
+    background-color: var(--color-surface-secondary)
+  :deep(.nav-pills .nav-link)
+    border-radius: var(--border-radius-sm)
+  :deep(.nav-pills .nav-link.active)
+    background-color: var(--color-surface-primary)
+  :deep(.card-header)
+    border-bottom: 1px solid var(--color-divider-muted)
 
 .video-wrapper
   border-radius: var(--border-radius-md)
   overflow: hidden
 
-  ::v-deep .video-js
+  :deep(.video-player)
     height: 500px !important
 
-  ::v-deep video:focus-visible
+  :deep(video:focus-visible)
     outline: none !important
     box-shadow: none !important
     border: none !important
@@ -980,7 +979,7 @@ export default {
 .first-layer-video-wrapper.is-fullscreen
   flex: 1
   order: 1
-  ::v-deep .video-js
+  :deep(.video-player)
     height: 100vh !important
 
 .is-fullscreen
@@ -997,7 +996,7 @@ export default {
   .video-wrapper
     flex: 1
     order: 1
-    ::v-deep .video-js
+    :deep(.video-player)
       height: calc(100vh - 2rem) !important
 
   .detective-footer
@@ -1014,7 +1013,7 @@ export default {
     .video-wrapper
       order: 0
       flex: 0 0 400px
-      ::v-deep .video-js
+      :deep(.video-player)
         height: 400px !important
 
     .detective-footer
@@ -1028,6 +1027,6 @@ export default {
     .video-wrapper
       flex: 1 !important
       border-radius: 0
-      ::v-deep .video-js
+      :deep(.video-player)
         height: 100vh !important
 </style>

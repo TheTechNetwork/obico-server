@@ -1,6 +1,7 @@
 <template>
   <b-modal
     id="b-modal-pick-dates"
+    ref="modal"
     :title="$t('Select Dates')"
     :ok-title="$t('Apply')"
     :cancel-title="$t('Cancel')"
@@ -51,6 +52,8 @@
 export default {
   name: 'DatePickerModal',
 
+  emits: ['picked'],
+
   data() {
     return {
       dateFrom: '',
@@ -66,13 +69,13 @@ export default {
       this.dateTo = initDateTo || ''
 
       this.isOpen = true
-      this.$bvModal.show('b-modal-pick-dates')
+      this.$refs.modal.show()
     },
     focusInput() {
-      this.$refs.dateFrom.select()
+      this.$refs.dateFrom.focus()
     },
     close() {
-      this.$bvModal.hide('b-modal-pick-dates')
+      this.$refs.modal.hide()
       this.resetModal()
     },
     resetModal() {

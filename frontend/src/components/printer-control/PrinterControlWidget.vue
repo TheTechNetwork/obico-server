@@ -250,13 +250,7 @@
               <b-button
                 class="off"
                 variant="background"
-                small
-                @click="
-                  {
-                    customFanSpeed = 0
-                    setFanSpeed(0)
-                  }
-                "
+                @click="setFanSpeedPreset(0)"
                 >{{ $t("0% (Off)") }}</b-button
               >
               <div class="custom">
@@ -284,13 +278,7 @@
               <b-button
                 class="btn"
                 variant="background"
-                small
-                @click="
-                  {
-                    customFanSpeed = 100
-                    setFanSpeed(100)
-                  }
-                "
+                @click="setFanSpeedPreset(100)"
                 >100%</b-button
               >
             </div>
@@ -521,18 +509,23 @@ export default {
     }
 
     // Listen for ESC key to close active menu
-    const onEscape = (e) => {
-      if (e.keyCode === 27) {
-        this.activeMenu = null
-      }
-    }
-    document.addEventListener('keydown', onEscape)
-    this.$once('hook:destroyed', () => {
-      document.removeEventListener('keydown', onEscape)
-    })
+    document.addEventListener('keydown', this.onKeydown)
+  },
+
+  beforeUnmount() {
+    document.removeEventListener('keydown', this.onKeydown)
   },
 
   methods: {
+    onKeydown(e) {
+      if (e.key === 'Escape') {
+        this.activeMenu = null
+      }
+    },
+    setFanSpeedPreset(value) {
+      this.customFanSpeed = value
+      this.setFanSpeed(value)
+    },
     // XYZ Control
     xyzControl(axis, direction) {
       let args = []
@@ -950,7 +943,7 @@ export default {
       overflow: hidden
       flex: 1
 
-    ::v-deep .input-group-text
+    :deep(.input-group-text)
       background-color: var(--color-divider)
       color: var(--color-text-primary)
 

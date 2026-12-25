@@ -1,13 +1,13 @@
 <template>
   <div class="printer-event-card my-3" :class="tintBorderClass">
     <div class="printer-event-text" :class="{ link: infoUrl }" @click="onTextClick">
-      <div class="title font-weight-bold my-2" :class="tintClass">
+      <div class="title fw-bold my-2" :class="tintClass">
         {{ eventTitle }}
         <i v-if="infoUrl" class="fas fa-external-link-alt"></i>
       </div>
       <!-- eslint-disable-next-line vue/no-v-html -->
       <div class="description" v-html="eventText"></div>
-      <div class="my-2 text-muted font-weight-light small">
+      <div class="my-2 text-muted fw-light small">
         {{ printerEvent.created_at.format('LLLL') }}
       </div>
     </div>
@@ -107,7 +107,7 @@ export default {
       cursor: pointer
       opacity: .9
 
-  .description ::v-deep div
+  .description :deep(div)
     text-overflow: ellipsis
     overflow: hidden
     white-space: nowrap

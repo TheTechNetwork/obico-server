@@ -17,7 +17,8 @@ async function gcodeLibrary() {
 
   await page.goto(`${base}/g_code_folders/cloud/`)
   await page.locator('input.dz-hidden-input').setInputFiles(file('smoke-cube.gcode', gcode))
-  await page.getByText('smoke-cube.gcode').first().click()
+  // The upload box shows the name too, until the upload is done
+  await page.locator('.item', { hasText: 'smoke-cube.gcode' }).first().click()
   await page.waitForURL(/\/g_code_files\/cloud\/\d+/)
   await page.getByText('smoke-cube.gcode').first().waitFor()
 

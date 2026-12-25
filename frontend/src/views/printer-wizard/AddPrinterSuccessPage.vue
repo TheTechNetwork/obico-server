@@ -32,7 +32,7 @@
                     </div>
                   </saving-animation>
                   <div>
-                    <div class="text-muted mx-auto text-center font-weight-light">
+                    <div class="text-muted mx-auto text-center fw-light">
                       {{$t("Give your printer a shiny name.")}}
                     </div>
                   </div>
@@ -44,35 +44,35 @@
                   <div v-if="redirectToTunnelCreation" class="mt-4">
                     <a
                       :href="redirectToTunnelCreation"
-                      class="btn btn-primary btn-block mx-auto btn-lg"
+                      class="btn btn-primary w-100 mx-auto btn-lg"
                       >{{ $t("Authorize App Access") }}</a
                     >
                   </div>
                   <div v-else>
                     <div class="mt-4">
-                      <a href="/printers/" class="btn btn-primary btn-block mx-auto btn-lg"
+                      <a href="/printers/" class="btn btn-primary w-100 mx-auto btn-lg"
                         >{{ $t("Go Check Out Printer Feed!") }}</a
                       >
                     </div>
                     <div class="mt-5">
                       <a
                         href="/user_preferences/notification_twilio/"
-                        class="btn btn-outline-secondary btn-block mx-auto"
+                        class="btn btn-outline-secondary w-100 mx-auto"
                         >{{ $t("Add Phone Number") }}</a
                       >
                     </div>
                     <div>
-                      <div class="text-muted mx-auto text-center font-weight-light">
+                      <div class="text-muted mx-auto text-center fw-light">
                         {{$t("Receive text (SMS) in case of print failures.")}}
                       </div>
                     </div>
                     <div class="mt-4">
-                      <a :href="editPrinterUrl" class="btn btn-outline-secondary btn-block mx-auto"
+                      <a :href="editPrinterUrl" class="btn btn-outline-secondary w-100 mx-auto"
                         >{{ $t("Change Printer Settings") }}</a
                       >
                     </div>
                     <div>
-                      <div class="text-muted mx-auto text-center font-weight-light">
+                      <div class="text-muted mx-auto text-center fw-light">
                         {{$t("You can always change it later.")}}
                       </div>
                     </div>
@@ -140,7 +140,7 @@ export default {
       if (status) {
         delete this.errorMessages[propName]
       }
-      this.$set(this.saving, propName, status)
+      this.saving[propName] = status
     },
     updatePrinterName() {
       if ('name' in this.verifiedPrinter && this.verifiedPrinter.name) {

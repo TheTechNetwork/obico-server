@@ -162,47 +162,17 @@
 </template>
 
 <script>
-import VueSlickCarousel from 'vue-slick-carousel'
-import 'vue-slick-carousel/dist/vue-slick-carousel.css'
-import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css'
-import 'vue-loading-overlay/dist/vue-loading.css'
-import PageLayout from '@src/components/PageLayout'
+import HelpWidget from '@src/components/HelpWidget.vue'
 import VideoBox from '@src/components/VideoBox'
 import { downloadFile } from '@src/lib/utils'
 
 export default {
   name: 'FirstLayerReportModal',
   components: {
-    VueSlickCarousel,
-    PageLayout,
-    VideoBox
+    HelpWidget,
+    VideoBox,
   },
 
-  data: function () {
-    return {
-      showCarouselAnimation: true,
-      first_layer_info: {},
-      carouselItems: [],
-      settings: {
-        dots: true,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        adaptiveHeight: true,
-        initialSlide: 0,
-      },
-      activeTab: 0,
-      carouselKey: 0,
-      activeThumbnail: null,
-      thumbnailStyle: {
-        width: '150px',
-        height: '150px',
-        position: 'absolute',
-        zIndex: '1070',
-      },
-    }
-  },
   props: {
     firstLayerInspection: {
       type: Object,
@@ -250,16 +220,6 @@ export default {
     },
     fileUploadedTime() {
       return this.file.created_at.fromNow()
-    },
-  },
-  watch: {
-    firstLayerInfo: {
-      handler: function (value) {
-        if (value) {
-          this.prepareFirstLayerInfo()
-        }
-      },
-      immediate: true,
     },
   },
   methods: {
@@ -482,7 +442,7 @@ $border-color: #dee2e6
   display: flex
   flex: 1
   order: 1
-  ::v-deep .video-js
+  :deep(.video-player)
     height: 100vh !important
 </style>
 
@@ -510,9 +470,6 @@ div#carousal-modal {
 }
 .modal-dialog.modal-lg {
   transition: none !important
-}
-div#carousal-modal___BV_modal_outer_ {
-  z-index: 1100 !important;
 }
 
 button.btn.feedback-button.btn-secondary {

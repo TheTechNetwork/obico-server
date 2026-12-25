@@ -8,7 +8,7 @@
       {{$t("Estimated time to finish")}}:
       <span class="feedback-estimate">{{ estimatedFeedbackTime }}</span>
     </p>
-    <p class="font-weight-light">
+    <p class="fw-light">
       <i18next :translation="$t('Help Obi get better at detecting failures by giving her in-depth feedback on the snapshots of the print. You will earn {localizedDom} after you finish this Focused Feedback. {localizedDom2}')">
         <template #localizedDom>
           <strong class="text-light">{{$t("2 non-expirable AI Detection Hours")}}</strong>
@@ -21,22 +21,22 @@
     <br />
     <button
       :disabled="!consentChecked"
-      class="btn btn-primary btn-block"
+      class="btn btn-primary w-100"
       type="button"
       @click="$emit('continue-btn-pressed')"
     >
       {{$t("Start Focused Feedback")}}
     </button>
     <br />
-    <div class="custom-control custom-checkbox form-check-inline">
+    <div class="form-check form-check-inline">
       <input
         id="consented-checkbox"
         v-model="consentChecked"
         type="checkbox"
         name="consented"
-        class="custom-control-input"
+        class="form-check-input"
       />
-      <label class="custom-control-label" style="font-size: 16px" for="consented-checkbox">
+      <label class="form-check-label" style="font-size: 16px" for="consented-checkbox">
         {{ $t("I grant the {brandName} app team members the permission to review the time-lapse video of the print shown on this page.", {brandName:$syndicateText.brandName}) }}
 
         <a
@@ -60,7 +60,7 @@
       v-if="print.video_url"
       :video-url="print.video_url"
       :poster-url="print.poster_url"
-      :full-screen-btn="false"
+      :fullscreen-btn="false"
     />
     <div v-else>
       <detective-working />
@@ -85,6 +85,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['continue-btn-pressed'],
 
   data() {
     return {

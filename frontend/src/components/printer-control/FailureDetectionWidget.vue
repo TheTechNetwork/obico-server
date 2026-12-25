@@ -13,8 +13,8 @@
             <svg class="custom-svg-icon">
               <use href="#svg-hour-glass"></use>
             </svg>
-            <span id="user-credits" class="badge badge-light">{{ dhBadgeNum }}</span>
-            <span class="sr-only">{{ $t("AI Detection Hours") }}</span>
+            <span id="user-credits" class="badge text-bg-light">{{ dhBadgeNum }}</span>
+            <span class="visually-hidden">{{ $t("AI Detection Hours") }}</span>
           </a>
         </div>
         <div class="header">
@@ -46,17 +46,17 @@
               </div>
             </label>
             <div class="switch">
-              <div class="custom-control custom-switch">
+              <div class="form-check form-switch">
                 <input
                   :id="'watching_enabled-toggle-' + printer.id"
                   type="checkbox"
                   name="watching_enabled"
-                  class="custom-control-input update-printer"
+                  class="form-check-input update-printer"
                   :checked="enableFailureDetection"
                   @click="onFailureDetectionToggled"
                 />
                 <label
-                  class="custom-control-label"
+                  class="form-check-label"
                   :for="'watching_enabled-toggle-' + printer.id"
                   style="font-size: 1rem"
                 ></label>
@@ -71,17 +71,17 @@
               </div>
             </label>
             <div class="switch">
-              <div class="custom-control custom-switch">
+              <div class="form-check form-switch">
                 <input
                   :id="'pause_on_failure-toggle-' + printer.id"
                   type="checkbox"
                   name="pause_on_failure"
-                  class="custom-control-input update-printer"
+                  class="form-check-input update-printer"
                   :checked="pauseOnFailure"
                   @click="onPauseOnFailureToggled"
                 />
                 <label
-                  class="custom-control-label"
+                  class="form-check-label"
                   :for="'pause_on_failure-toggle-' + printer.id"
                   style="font-size: 1rem"
                 ></label>
@@ -124,6 +124,8 @@ export default {
       required: true,
     },
   },
+
+  emits: ['updateSettings', 'notAFailureClicked'],
 
   data() {
     return {

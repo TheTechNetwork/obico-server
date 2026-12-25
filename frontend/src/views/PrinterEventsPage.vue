@@ -2,7 +2,7 @@
   <page-layout>
     <template #topBarRight>
       <div>
-        <b-dropdown right no-caret toggle-class="icon-btn">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn">
           <template #button-content>
             <i class="fas fa-filter"></i>
           </template>
@@ -46,14 +46,14 @@
                 :key="item.id"
                 :printer-event="item"
               />
-              <mugen-scroll
+              <infinite-scroll
                 :handler="fetchMoreData"
                 :should-handle="!loading"
                 class="text-center p-4"
               >
                 <div v-if="noMoreData" class="text-center p-2">{{ $t("No more notifications.") }}</div>
                 <b-spinner v-if="!noMoreData" label="Loading..."></b-spinner>
-              </mugen-scroll>
+              </infinite-scroll>
             </div>
           </div>
         </b-row>
@@ -66,7 +66,7 @@
 import filter from 'lodash/filter'
 import map from 'lodash/map'
 import axios from 'axios'
-import MugenScroll from 'vue-mugen-scroll'
+import InfiniteScroll from '@src/components/InfiniteScroll.vue'
 
 import urls from '@config/server-urls'
 import PageLayout from '@src/components/PageLayout.vue'
@@ -94,7 +94,7 @@ export default {
   name: 'PrinterEventsPage',
 
   components: {
-    MugenScroll,
+    InfiniteScroll,
     PageLayout,
     PrinterEventCard,
   },
@@ -201,7 +201,7 @@ export default {
     toggleEventFiltering(filter, key) {
       const i = findIndex(this[filter], (f) => f.key == key)
       const original = this[filter][i]
-      this.$set(this[filter], i, { ...original, selected: !original.selected })
+      this[filter][i] = { ...original, selected: !original.selected }
       setLocalPref(localPrefKey('eventClassFiltering', filter.key), !original.selected)
       this.refetchData()
     },

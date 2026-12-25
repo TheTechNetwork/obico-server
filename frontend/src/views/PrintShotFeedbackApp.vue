@@ -9,7 +9,7 @@
                 F
                 <i class="fas fa-search focused-feedback-icon"></i>{{$t("CUSED FEEDBACK")}}
               </h5>
-              <loading :active="print === null" :is-full-page="true"></loading>
+              <loading-overlay :active="print === null" :is-full-page="true"></loading-overlay>
               <div v-if="print !== null">
                 <focused-feedback-consent
                   v-if="!print.access_consented_at"
@@ -18,24 +18,14 @@
                 />
                 <div v-else>
                   <div>
-                    <vue-slick-carousel
-                      ref="carousel"
-                      :arrows="false"
-                      :dots="true"
-                      @afterChange="onNextShot"
-                    >
+                    <shot-carousel v-slot="{ shot }" ref="carousel" :shots="shots">
                       <print-shot-card
-                        v-for="(shot, i) in shots"
-                        :key="i"
                         :shot="shot"
                         @shotChanged="onShotChanged"
                         @prev="onPrev"
                         @next="onNext"
                       ></print-shot-card>
-                      <template #customPaging="page">
-                        <div :class="pageClass(page)">&bull;</div>
-                      </template>
-                    </vue-slick-carousel>
+                    </shot-carousel>
                   </div>
                   <br />
                   <div class="card-body p-3">
@@ -58,13 +48,8 @@ import axios from 'axios'
 import moment from 'moment'
 import sortBy from 'lodash/sortBy'
 import findIndex from 'lodash/findIndex'
-import VueSlickCarousel from 'vue-slick-carousel'
-import 'vue-slick-carousel/dist/vue-slick-carousel.css'
-// optional style for arrows & dots
-import 'vue-slick-carousel/dist/vue-slick-carousel-theme.css'
-// TODO: this should be configured as global. But for some reason it doesn't work.
-import Loading from 'vue-loading-overlay'
-import 'vue-loading-overlay/dist/vue-loading.css'
+import ShotCarousel from '@src/components/ShotCarousel.vue'
+import LoadingOverlay from '@src/components/LoadingOverlay.vue'
 import PrintShotCard from '@src/components/print-shot-feedback/PrintShotCard'
 import urls from '@config/server-urls'
 import { normalizedPrint } from '@src/lib/normalizers'
@@ -75,9 +60,9 @@ export default {
   name: 'PrintShotFeedbackApp',
   components: {
     FocusedFeedbackConsent,
-    Loading,
+    LoadingOverlay,
     PrintShotCard,
-    VueSlickCarousel,
+    ShotCarousel,
     PageLayout,
   },
   props: {
@@ -89,7 +74,6 @@ export default {
   data: function () {
     return {
       shots: [],
-      currentShot: 0,
       print: null,
     }
   },
@@ -120,12 +104,8 @@ export default {
 
     onShotChanged(data) {
       const i = findIndex(this.shots, (shot) => shot.id == data.id)
-      this.$set(this.shots, i, data)
+      this.shots[i] = data
       this.$refs.carousel.next()
-    },
-
-    onNextShot(shotIndex) {
-      this.currentShot = shotIndex
     },
 
     onPrev() {
@@ -134,13 +114,6 @@ export default {
 
     onNext() {
       this.$refs.carousel.next()
-    },
-
-    pageClass(page) {
-      if (page === this.currentShot) {
-        return 'page-visiting'
-      }
-      return this.shots[page].answered_at ? 'text-success' : 'page-unvisited'
     },
   },
 }
@@ -160,12 +133,6 @@ export default {
   right: 2%
   top: 40%
   opacity: 0.5
-
-.page-visiting
-  color: var(--color-primary)
-
-.page-unvisited
-  color: var(--color-divider)
 
 .feedback-container
   padding-left: 30px

@@ -16,21 +16,21 @@
 
               <b-row class="center py-5">
                 <div class="col-sm-12 col-lg-8">
-                  <loading :active="chosenDeviceId != null" :can-cancel="false"> </loading>
+                  <loading-overlay :active="chosenDeviceId != null"> </loading-overlay>
                   <div v-if="discoveryEnabled" class="discover">
                     <div class="discover-body">
                       <div v-if="!canStartLinking" style="text-align: center">
                         <div class="spinner-border big" role="status">
-                          <span class="sr-only"></span>
+                          <span class="visually-hidden"></span>
                         </div>
                         <div class="lead">{{ $t("Scanning...") }}</div>
                       </div>
                       <div v-else>
                         <div class="lead my-3">
                           <div class="spinner-border" role="status">
-                            <span class="sr-only"></span>
+                            <span class="visually-hidden"></span>
                           </div>
-                          <span class="sr-only"></span>
+                          <span class="visually-hidden"></span>
                           {{ $t("Scanning..., {name} printer(s) found on your local network:",{name:discoveredPrinters.length}) }}
                         </div>
                         <discovered-printer
@@ -107,7 +107,7 @@
                         />
                         <div class="helper mx-auto py-2">
                           <a
-                            class="link font-weight-bold"
+                            class="link fw-bold"
                             @click="showVerificationCodeHelpModal"
                             >{{ $t("Can't find the page to enter the 6-digit code?") }}</a
                           >
@@ -127,8 +127,8 @@
                             :disabled="oneTimePasscodeStatus === 'inprogress'"
                             @input="oneTimePasscodeChanged"
                           />
-                          <div class="spinner-border text-primary ml-2" role="status" v-if="oneTimePasscodeStatus === 'inprogress'">
-                            <span class="sr-only">Loading...</span>
+                          <div class="spinner-border text-primary ms-2" role="status" v-if="oneTimePasscodeStatus === 'inprogress'">
+                            <span class="visually-hidden">Loading...</span>
                           </div>
                         </div>
                       </div>
@@ -155,7 +155,7 @@
               </b-row>
               <b-row v-if="!discoveryEnabled && !useLegacyVerificationCode" class="mt-3 mb-5">
                 <div class="col-md-4 p-4 method-block">
-                    <h4 class="text-center font-weight-bold wizard-page-title-font">{{ $t("Touch Screen") }}</h4>
+                    <h4 class="text-center fw-bold wizard-page-title-font">{{ $t("Touch Screen") }}</h4>
                     <div class="image-block">
                       <img src="@static/img/printer-wizard/klipperScreenMenu.png" style="max-width: 80%;" alt="">
                     </div>
@@ -166,7 +166,7 @@
                     </ol>
                 </div>
                 <div class="col-md-4 p-4 method-block">
-                    <h4 class="text-center font-weight-bold wizard-page-title-font">{{ $t("LCD Screen ") }}</h4>
+                    <h4 class="text-center fw-bold wizard-page-title-font">{{ $t("LCD Screen ") }}</h4>
                     <div class="image-block">
                       <img src="@static/img/printer-wizard/lcdScreenLarge.png" style="max-width: 80%;" alt="">
                     </div>
@@ -177,7 +177,7 @@
                     </ol>
                 </div>
                 <div class="col-md-4 p-4 method-block">
-                    <h4 class="text-center font-weight-bold wizard-page-title-font">{{ $t("Install Via SSH") }}</h4>
+                    <h4 class="text-center fw-bold wizard-page-title-font">{{ $t("Install Via SSH") }}</h4>
                     <div class="image-block">
                       <img src="@static/img/printer-wizard/commandLinePrompt.png" style="max-width: 80%;" alt="">
                     </div>
@@ -216,8 +216,7 @@ import moment from 'moment'
 import urls from '@config/server-urls'
 import { onPrinterLinked } from '@config/event-handler'
 // TODO: this should be configured as global. But for some reason it doesn't work.
-import Loading from 'vue-loading-overlay'
-import 'vue-loading-overlay/dist/vue-loading.css'
+import LoadingOverlay from '@src/components/LoadingOverlay.vue'
 import sortBy from 'lodash/sortBy'
 import PageLayout from '@src/components/PageLayout.vue'
 import MutedAlert from '@src/components/MutedAlert.vue'
@@ -227,7 +226,7 @@ import PrinterProgress from '../../components/printers/wizard/PrinterProgress.vu
 
 export default {
   components: {
-    Loading,
+    LoadingOverlay,
     PageLayout,
     DiscoveredPrinter,
     PrinterProgress,

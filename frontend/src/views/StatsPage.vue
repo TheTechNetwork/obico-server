@@ -4,26 +4,26 @@
     <template #topBarRight>
       <div class="action-panel">
         <!-- Grouping -->
-        <b-dropdown right no-caret toggle-class="action-btn icon-btn">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="action-btn icon-btn">
           <template #button-content>
             <i class="fas fa-chart-bar"></i>
           </template>
           <b-dropdown-text class="small text-secondary">{{ $t("GROUP BY") }}</b-dropdown-text>
-          <b-dropdown-item
+          <dropdown-option
             v-for="grouping in groupingOptions"
             :key="grouping.key"
-            @click.native.capture.stop.prevent="() => updateChartGrouping(grouping)"
+            @click="() => updateChartGrouping(grouping)"
           >
             <i
               class="fas fa-check text-primary"
               :style="{ visibility: activeGrouping === grouping.key ? 'visible' : 'hidden' }"
             ></i>
             <span>{{ grouping.title }}</span>
-          </b-dropdown-item>
+          </dropdown-option>
         </b-dropdown>
         <!-- Filtering -->
         <b-dropdown
-          right
+          placement="bottom-end"
           no-caret
           toggle-class="action-btn icon-btn"
           menu-class="scrollable"
@@ -42,7 +42,7 @@
           />
         </b-dropdown>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>
@@ -65,17 +65,17 @@
           >
             <template #grouping>
               <b-dropdown-text class="small text-secondary">{{ $t("GROUP BY") }}</b-dropdown-text>
-              <b-dropdown-item
+              <dropdown-option
                 v-for="grouping in groupingOptions"
                 :key="grouping.key"
-                @click.native.capture.stop.prevent="() => updateChartGrouping(grouping)"
+                @click="() => updateChartGrouping(grouping)"
               >
                 <i
                   class="fas fa-check text-primary"
                   :style="{ visibility: activeGrouping === grouping.key ? 'visible' : 'hidden' }"
                 ></i>
                 <span>{{ grouping.title }}</span>
-              </b-dropdown-item>
+              </dropdown-option>
             </template>
             <template #filtering>
               <filtering-dropdown

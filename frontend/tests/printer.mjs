@@ -111,7 +111,7 @@ async function print() {
   await page.locator('input.dz-hidden-input').setInputFiles({
     name: 'simulated.gcode', mimeType: 'text/plain', buffer: Buffer.from(gcode),
   })
-  await page.getByText('simulated.gcode').first().click()
+  await page.locator('.item', { hasText: 'simulated.gcode' }).first().click()
   await page.locator('.printer-item', { hasText: 'Ready' }).first().click()
   await page.getByRole('button', { name: /^Print on/ }).click()
   await page.getByRole('button', { name: 'Print!' }).click()

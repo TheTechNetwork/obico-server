@@ -43,7 +43,7 @@
           <i class="fas fa-trash-alt"></i>
         </a>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>
@@ -100,6 +100,7 @@
               :gcode="gcode"
               :is-cloud="isCloud"
               @refresh="onRefresh"
+              @command-sent="onClose?.()"
             />
           </b-col>
           <b-col :lg="isPopup ? 12 : 7">
@@ -190,6 +191,8 @@ export default {
       },
     },
   },
+
+  emits: ['goBack'],
 
   data() {
     return {

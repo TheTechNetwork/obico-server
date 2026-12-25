@@ -1,23 +1,53 @@
-import Vue from 'vue'
-import VueRouter from 'vue-router'
-import VueSwal from '@src/lib/vue-swal'
-import { BootstrapVue } from 'bootstrap-vue'
+import { createApp } from 'vue'
+import { createRouter, createWebHistory } from 'vue-router'
+import {
+  BAlert,
+  BButton,
+  BCard,
+  BCardText,
+  BCol,
+  BCollapse,
+  BContainer,
+  BDropdown,
+  BDropdownDivider,
+  BDropdownItem,
+  BDropdownText,
+  BForm,
+  BFormCheckbox,
+  BFormGroup,
+  BFormInput,
+  BFormRadio,
+  BFormRadioGroup,
+  BFormSelect,
+  BFormSelectOption,
+  BInputGroup,
+  BModal,
+  BNavItem,
+  BNavItemDropdown,
+  BNavbar,
+  BNavbarBrand,
+  BNavbarNav,
+  BNavbarToggle,
+  BRow,
+  BSpinner,
+  BTab,
+  BTabs,
+  BTooltip,
+  createBootstrap,
+} from 'bootstrap-vue-next'
+import { vBTooltip } from 'bootstrap-vue-next/directives/BTooltip'
 import '@mdi/font/css/materialdesignicons.css'
-import Sticky from 'vue-sticky-directive'
-import VueMoment from 'vue-moment'
-import '@src/lib/filters'
+import swal from '@src/lib/swal'
 import setupSentry from '@src/lib/sentry'
 import { initTheme } from '@src/lib/color-scheme-controller'
-import VuePluralize from 'vue-pluralize'
-import OnoffToggle from 'vue-onoff-toggle'
-import LoadScript from 'vue-plugin-load-script'
+import DropdownOption from '@src/components/DropdownOption.vue'
 import LoadingPlaceholder from '@src/components/LoadingPlaceholder.vue'
 import SyndicateAwareSVG from '@src/components/SyndicateAwareSVG.vue'
 import moment from 'moment'
 
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import I18NextVue from "i18next-vue";
+import I18NextVue from 'i18next-vue'
 import {
   faStar,
   faFileCode,
@@ -32,6 +62,7 @@ import {
   faCircleXmark,
   faPowerOff,
   faGear,
+  faWandMagicSparkles,
   faRotateRight,
   faLayerGroup,
   faChevronDown,
@@ -44,22 +75,62 @@ import { syndicateTextConstant } from '@src/config/syndicateText'
 import { getLocalPref } from '@src/lib/pref'
 import i18next from '@src/i18n/i18n.js'
 
-Vue.prototype.$syndicate = syndicate().name
-Vue.prototype.$syndicateText = syndicateTextConstant[syndicate().name||'base'] || syndicateTextConstant.base
+const globalComponents = {
+  BAlert,
+  BButton,
+  BCard,
+  BCardText,
+  BCol,
+  BCollapse,
+  BContainer,
+  BDropdown,
+  BDropdownDivider,
+  BDropdownItem,
+  BDropdownText,
+  BForm,
+  BFormCheckbox,
+  BFormGroup,
+  BFormInput,
+  BFormRadio,
+  BFormRadioGroup,
+  BFormSelect,
+  BFormSelectOption,
+  BInputGroup,
+  BModal,
+  BNavItem,
+  BNavItemDropdown,
+  BNavbar,
+  BNavbarBrand,
+  BNavbarNav,
+  BNavbarToggle,
+  BRow,
+  BSpinner,
+  BTab,
+  BTabs,
+  BTooltip,
+  DropdownOption,
+  FontAwesomeIcon,
+  LoadingPlaceholder,
+  SyndicateAwareSVG,
+}
 
-export default (store, routes, components) => {
-  initTheme()
-  setupSentry(Vue)
-  Vue.use(VueRouter)
-  Vue.use(BootstrapVue)
-  Vue.use(VueSwal)
-  Vue.use(Sticky)
-  Vue.use(VueMoment)
-  Vue.use(VuePluralize)
-  Vue.use(OnoffToggle)
-  Vue.use(LoadScript)
-  Vue.use(I18NextVue, { i18next });
-  Vue.mixin({
+const createObicoApp = (options) => {
+  const app = createApp(options)
+
+  app.config.globalProperties.$syndicate = syndicate().name
+  app.config.globalProperties.$syndicateText =
+    syndicateTextConstant[syndicate().name || 'base'] || syndicateTextConstant.base
+
+  setupSentry(app)
+  app.use(
+    createBootstrap({
+      // Some dialogs hold a whole page, which must not load until its dialog opens
+      components: { BModal: { lazy: true, unmountLazy: true } },
+    })
+  )
+  app.use(swal)
+  app.use(I18NextVue, { i18next })
+  app.mixin({
     methods: {
       errorDialog: function (errorObj, userMessage) {
         console.error('logError', errorObj)
@@ -88,24 +159,29 @@ export default (store, routes, components) => {
     },
   })
 
-  const router = new VueRouter({
-    mode: 'history',
-    routes,
+  app.directive('BTooltip', vBTooltip)
+  Object.entries(globalComponents).forEach(([name, component]) => app.component(name, component))
+
+  return app
+}
+
+export default (routes, components) => {
+  initTheme()
+
+  const router = createRouter({
+    history: createWebHistory(),
+    // Pages that Django puts in the template itself have no route of their own.
+    routes: [...routes, { path: '/:page(.*)*', component: { render: () => null } }],
   })
 
   // Apply saved language preference on navigation
-  router.beforeEach((to, from, next) => {
+  router.beforeEach(() => {
     const savedLanguage = getLocalPref('user-language', null)
 
     if (savedLanguage && savedLanguage !== i18next.language) {
       i18next.changeLanguage(savedLanguage)
     }
-
-    next()
   })
-
-  Vue.component('LoadingPlaceholder', LoadingPlaceholder)
-  Vue.component('SyndicateAwareSVG', SyndicateAwareSVG)
 
   library.add(
     faStar,
@@ -123,19 +199,20 @@ export default (store, routes, components) => {
     faCircleXmark,
     faPowerOff,
     faGear,
+    faWandMagicSparkles,
     faLayerGroup,
     faChevronDown,
     faRulerVertical,
     faCheck
   )
-  Vue.component('FontAwesomeIcon', FontAwesomeIcon)
 
   if (document.getElementById('app')) {
-    window.app = new Vue({
-      store,
-      router,
-      components,
-    }).$mount('#app')
+    const app = createObicoApp({ components }).use(router)
+
+    // Pages read $route as soon as they are created, and the router finds the route first
+    router.isReady().then(() => {
+      window.app = app.mount('#app')
+    })
   }
 
   // FIXME: make start of the week dynamic when/if it will be done in the backend

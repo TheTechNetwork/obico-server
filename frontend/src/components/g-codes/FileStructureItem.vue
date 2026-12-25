@@ -7,8 +7,8 @@
     <div v-if="selectable" class="checkbox-wrapper" :class="{ isSelected }">
       <b-form-checkbox
         size="md"
-        :checked="isSelected"
-        @click.native.capture.stop.prevent="isSelected = !isSelected"
+        v-model="isSelected"
+        @click.stop
       ></b-form-checkbox>
     </div>
     <div class="item-info">
@@ -53,8 +53,9 @@
     </div>
     <div
       v-if="!isMoveModal && ((!isFolder && (isCloud || targetPrinter)) || (isFolder && isCloud))"
+      @click.stop
     >
-      <b-dropdown right no-caret toggle-class="icon-btn py-0">
+      <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn py-0">
         <template #button-content>
           <i class="fas fa-ellipsis-v"></i>
         </template>
@@ -111,6 +112,8 @@ export default {
       default: false,
     },
   },
+
+  emits: ['click', 'print', 'renameItem', 'moveItem', 'deleteItem', 'selectedChanged'],
 
   data: function () {
     return {
@@ -255,11 +258,11 @@ export default {
   justify-content: flex-end
   margin-left: -.5rem
   margin-right: .5rem
-  ::v-deep .custom-checkbox .custom-control-label::before
+  :deep(.form-check-input)
     border-radius: var(--border-radius-xs)
     border-color: var(--color-divider)
   &.isSelected
-    ::v-deep .custom-checkbox .custom-control-label::before
+    :deep(.form-check-input)
       border-color: #00C4B4
   @media (max-width: 576px)
     display: none

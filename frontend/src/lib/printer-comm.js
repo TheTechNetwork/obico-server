@@ -1,6 +1,6 @@
 'use strict'
 import assign from 'lodash/assign'
-import Vue from 'vue'
+import swal from '@src/lib/swal'
 import ifvisible from 'ifvisible'
 import pako from 'pako'
 import { toArrayBuffer, sanitizeEventText } from '@src/lib/utils'
@@ -77,7 +77,7 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
       self.onTerminalFeedReceived && self.onTerminalFeedReceived(msg.terminal_feed)
     } else if ('printer_event' in msg) {
       const printerEvent = msg.printer_event
-      Vue.swal.Toast.fire({
+      swal.Toast.fire({
         icon: printerEvent.event_class.toLowerCase(),
         titleText: printerEvent.event_title,
         html: sanitizeEventText(printerEvent.event_text),
@@ -182,7 +182,7 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
         setTimeout(function () {
           if (self.passthruQueue.has(refId)) {
             clearPrinterTransientState(self.printerId)
-            Vue.swal.Toast.fire({
+            swal.Toast.fire({
               icon: 'error',
               title: `${i18n.t('Failed to contact printer. Is it powered on and connected to Internet?')}`,
             })

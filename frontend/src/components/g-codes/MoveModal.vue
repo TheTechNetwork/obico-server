@@ -1,15 +1,17 @@
 <template>
   <b-modal
     id="b-modal-move"
+    ref="modal"
     :title="$t('Move item')"
     :ok-title="$t('Place Here')"
     :cancel-title="$t('Cancel')"
     :ok-disabled="isSameDir || patchLoading"
     scrollable
+    :body-attrs="{ id: 'b-modal-move-body' }"
     @ok="handleOk"
     @hidden="resetModal"
   >
-    <template #modal-title>
+    <template #title>
       <div class="title">
         <a
           v-if="parentFolder !== null"
@@ -29,7 +31,7 @@
         :files="files"
         :target-printer="targetPrinter"
         :loading="loading"
-        scroll-container-id="b-modal-move___BV_modal_body_"
+        scroll-container-id="b-modal-move-body"
         :no-more-folders="noMoreFolders"
         :no-more-files="true"
         :is-move-modal="true"
@@ -82,6 +84,8 @@ export default {
       default: '',
     },
   },
+
+  emits: ['moved'],
 
   data() {
     return {
@@ -198,11 +202,11 @@ export default {
           this.isOpen = false
           return
         }
-        this.$bvModal.show('b-modal-move')
+        this.$refs.modal.show()
       })
     },
     close() {
-      this.$bvModal.hide('b-modal-move')
+      this.$refs.modal.hide()
       this.resetModal()
     },
     resetModal() {

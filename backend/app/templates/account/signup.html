@@ -19,9 +19,9 @@
 
         {% if page_context.syndicate.name == 'base' or page_context.syndicate.name == 'jusprin' %}
         <div style="margin-bottom: 1rem; padding-left: 24px;">
-          <div class="custom-control custom-checkbox form-check-inline">
-            <input type="checkbox" class="custom-control-input" id="tos-checkbox" checked>
-            <label class="custom-control-label" style="font-size: 16px;" for="tos-checkbox">
+          <div class="form-check form-check-inline">
+            <input type="checkbox" class="form-check-input" id="tos-checkbox" checked>
+            <label class="form-check-label" style="font-size: 16px;" for="tos-checkbox">
 
             {% if page_context.syndicate.name == 'base' %}
               {% blocktrans with brand_name=page_context.syndicate.display_name %}
@@ -56,11 +56,9 @@
           <input type="hidden" name="recaptcha_token" id='recaptcha'>
           {% with WIDGET_ERROR_CLASS='field_error' WIDGET_REQUIRED_CLASS='field_required' %}
           <div class="input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
-                <i class="fas fa-envelope"></i>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
+              <i class="fas fa-envelope"></i>
+            </span>
             {% render_field form.email class="form-control" style="border-radius: 0 50px 50px 0;" aria-describedby="emailHelp" placeholder=email_placeholder %}
           </div>
           <div class="mb-3">
@@ -75,11 +73,9 @@
             {% endif %}
           </div>
           <div class="input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
-                <i class="fas fa-lock"></i>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
+              <i class="fas fa-lock"></i>
+            </span>
             {% render_field form.password1 class="form-control" style="border-radius: 0 50px 50px 0;" aria-describedby="password1Help" placeholder=password_placeholder %}
           </div>
           <div class="mb-3">
@@ -94,11 +90,9 @@
             {% endif %}
           </div>
           <div class="input-group">
-            <div class="input-group-prepend">
-              <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
-                <i class="fas fa-lock"></i>
-              </span>
-            </div>
+            <span class="input-group-text form-control" style="border-radius: 50% 0 0 50%;">
+              <i class="fas fa-lock"></i>
+            </span>
             {% render_field form.password2 class="form-control" style="border-radius: 0 50px 50px 0;" aria-describedby="password2Help" placeholder=password_again_placeholder %}
           </div>
           <div class="mb-3">
@@ -114,7 +108,7 @@
           {% if redirect_field_value %}
           <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
           {% endif %}
-          <button type="submit" class="btn btn-primary btn-block">{% trans "Sign Up" %}</button>
+          <button type="submit" class="btn btn-primary w-100">{% trans "Sign Up" %}</button>
           <div class="text-center pt-4 pb-2 w-100">
             {% trans "Already have an account?" %} <a class="link" href="{% url 'account_login' %}?{{request.GET.urlencode}}">
               {% trans "Sign In" %}
@@ -127,8 +121,8 @@
             </div>
             {% for provider in socialaccount_providers %}
               {% if provider.id == "google" %}
-              <a href="{% provider_login_url "google" method="oauth2" %}" class="btn btn-block google-btn text-white" role="button" aria-label="{% trans 'Continue with Google' %}">
-                <i class="fab fa-google mr-2"></i>{% trans "Continue with Google" %}
+              <a href="{% provider_login_url "google" method="oauth2" %}" class="btn w-100 google-btn text-white" role="button" aria-label="{% trans 'Continue with Google' %}">
+                <i class="fab fa-google me-2"></i>{% trans "Continue with Google" %}
               </a>
               {% endif %}
             {% endfor %}
@@ -148,15 +142,14 @@
 <script src="https://www.google.com/recaptcha/api.js?render={{ settings.RECAPTCHA_SITE_KEY }}"></script>
 <script>
   grecaptcha.ready(function() {
-      $('#signup_form').submit(function(e){
-          var form = this;
+      var form = document.getElementById('signup_form');
+      form.addEventListener('submit', function(e) {
           e.preventDefault()
           grecaptcha.execute('{{ settings.RECAPTCHA_SITE_KEY }}', {action: 'signup_form'}).then(function(token) {
-              $('#recaptcha').val(token)
+              document.getElementById('recaptcha').value = token
               form.submit()
           });
       })
-
   });
 </script>
 {% endif %}

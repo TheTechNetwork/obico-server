@@ -1,7 +1,7 @@
 <template>
   <section class="personalization">
     <h2 class="section-title">{{ $t("General") }}</h2>
-    <div class="form-group row mt-3">
+    <div class="mb-3 row mt-3">
       <label class="col-md-2 col-sm-3 col-form-label">{{ $t("Language") }}</label>
       <div class="col-sm-9 col-md-10">
         <b-form-select
@@ -9,27 +9,27 @@
           v-model="selectedLanguage"
           :options="languageOptions"
           class="form-control"
-          @change="onLanguageChange"
+          @update:model-value="onLanguageChange"
         ></b-form-select>
         <div v-if="showLanguageChangeMessage" class="mt-2">
           <div class="alert alert-warning mb-0" role="alert">
-            <i class="fas fa-exclamation-triangle mr-2"></i>
+            <i class="fas fa-exclamation-triangle me-2"></i>
             {{ $t("Language preference saved. Please refresh the page to apply the changes.") }}
           </div>
         </div>
       </div>
     </div>
-    <div class="form-group row mt-3">
+    <div class="mb-3 row mt-3">
       <label class="col-md-2 col-sm-3 col-form-label">{{ $t("Printers") }}</label>
       <div class="col-sm-9 col-md-10 col-form-label">
-        <div class="custom-control custom-checkbox form-check-inline system-theme-control">
+        <div class="form-check form-check-inline system-theme-control">
           <input
             id="id_theme_system"
             v-model="redirectEnabled"
             type="checkbox"
-            class="custom-control-input"
+            class="form-check-input"
           />
-          <label class="custom-control-label" for="id_theme_system">
+          <label class="form-check-label" for="id_theme_system">
             {{$t("Land directly on the printer control page if I have only 1 printer")}}
             <br />
             <span class="text-muted setting-description"

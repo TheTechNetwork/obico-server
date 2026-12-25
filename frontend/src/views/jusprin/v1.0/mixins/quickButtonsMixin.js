@@ -207,7 +207,7 @@ export default {
       const actionMessages = actions.map((action) => action.message)
       let topActions = this.quickButtonsStack[this.quickButtonsStack.length - 1] || []
       topActions = topActions.filter((action) => !actionMessages.includes(action.message))
-      this.$set(this.quickButtonsStack, this.quickButtonsStack.length - 1, topActions)
+      this.quickButtonsStack[this.quickButtonsStack.length - 1] = topActions
     },
     clearQuickButtons() {
       this.quickButtonsStack = []

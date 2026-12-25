@@ -47,5 +47,13 @@ export default {
       required: true,
     },
   },
+
+  emits: [
+    'createNotificationChannel',
+    'updateNotificationChannel',
+    'deleteNotificationChannel',
+    'clearErrorMessages',
+  ],
+
 }
 </script>

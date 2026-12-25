@@ -39,7 +39,7 @@
                   </i18next>
                 </div>
               </div>
-              <VueMarkdown v-else :html="false">{{ message.content }}</VueMarkdown>
+              <markdown-text v-else :text="message.content" />
               <gradient-fadable-container
                 v-if="
                   message.per_override_explanations && message.per_override_explanations.length > 0
@@ -69,7 +69,7 @@
                   <b v-if="Object.keys(changedParams(message)).length === 0">{{ $t("None") }}</b>
                   <div v-for="(value, key) in changedParams(message)" :key="key">
                     &nbsp;&nbsp;&nbsp;&nbsp;- {{ key }}:
-                    <span class="font-weight-bold">{{ value }}</span>
+                    <span class="fw-bold">{{ value }}</span>
                   </div>
                 </div>
               </gradient-fadable-container>
@@ -84,7 +84,7 @@
           <div v-if="message.suggested_printing_method" class="message-block mt-2">
             <div class="message-content">
               <div class="pt-2 pb-1">{{ $t("I suggest the following to achieve the best results:") }}</div>
-              <VueMarkdown :html="false">{{ message.suggested_printing_method }}</VueMarkdown>
+              <markdown-text :text="message.suggested_printing_method" />
             </div>
           </div>
           <div v-if="message.jusprinNotification" class="message-block mt-2">
@@ -129,7 +129,7 @@
         <div v-if="thinking" class="message assistant">
           <div class="message-block align-items-center">
             <div class="message-content thinking-animation">
-              <VueMarkdown :html="false">_{{ $t("Thinking...") }}_</VueMarkdown>
+              <markdown-text :text="`_${$t('Thinking...')}_`" />
             </div>
           </div>
         </div>
@@ -225,7 +225,7 @@
 </template>
 
 <script>
-import VueMarkdown from 'vue-markdown'
+import MarkdownText from '@src/components/MarkdownText.vue'
 import urls from '@config/server-urls'
 import QuickButtonComponent from './components/QuickButtonComponent.vue'
 import api from './lib/api'
@@ -242,7 +242,7 @@ import UpgradeModal from './components/UpgradeModal'
 export default {
   name: 'EmbeddedChatPage',
   components: {
-    VueMarkdown,
+    MarkdownText,
     QuickButtonComponent,
     GradientFadableContainer,
     ChatPanelHeader,
@@ -296,7 +296,7 @@ export default {
     },
   },
   watch: {
-    messages: 'onChatContentChanged',
+    messages: { handler: 'onChatContentChanged', deep: 1 },
     quickButtons: 'onChatContentChanged',
     userInput() {
       this.$nextTick(() => {
@@ -311,6 +311,8 @@ export default {
     },
   },
   created() {
+    // The slicer drives the chat through embedded_chat_js_funcs.html
+    window.jusprinEmbeddedChat = this
     const urlParams = new URLSearchParams(window.location.search)
     this.isDevMode = urlParams.get('devmode') === 'true'
   },

@@ -13,11 +13,11 @@
           <svg class="custom-svg-icon">
             <use href="#svg-hour-glass"></use>
           </svg>
-          <span id="user-credits" class="badge badge-light">{{ dhBadgeNum }}</span>
-          <span class="sr-only">{{ $t("AI Detection Hours") }}</span>
+          <span id="user-credits" class="badge text-bg-light">{{ dhBadgeNum }}</span>
+          <span class="visually-hidden">{{ $t("AI Detection Hours") }}</span>
         </a>
         <!-- Sorting -->
-        <b-dropdown right no-caret toggle-class="action-btn icon-btn" title="Sort By">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="action-btn icon-btn" title="Sort By">
           <template #button-content>
             <i class="fas fa-sort-amount-down"></i>
           </template>
@@ -30,7 +30,7 @@
         </b-dropdown>
         <!-- Filtering -->
         <b-dropdown
-          right
+          placement="bottom-end"
           no-caret
           toggle-class="action-btn icon-btn"
           menu-class="scrollable"
@@ -47,7 +47,7 @@
           />
         </b-dropdown>
         <!-- Mobile Menu -->
-        <b-dropdown right no-caret toggle-class="icon-btn d-md-none">
+        <b-dropdown placement="bottom-end" no-caret toggle-class="icon-btn d-md-none">
           <template #button-content>
             <i class="fas fa-ellipsis-v"></i>
           </template>
@@ -111,7 +111,7 @@
             <div class="alert alert-warning alert-dismissible fade show mb-3" role="alert">
               <div class="warning">
                 <div>
-                  {{ archivedPrinterNum }} {{ 'printer' | pluralize(archivedPrinterNum) }} {{ $t("have been archived.") }}
+                  {{ archivedPrinterNum }} {{ pluralize('printer', archivedPrinterNum) }} {{ $t("have been archived.") }}
                 </div>
                 <div>
                   <a href="/ent/printers/archived/" class="warning-action"
@@ -120,9 +120,7 @@
                   <a class="warning-action" @click="handleNeverShowAgain">{{ $t("Never Show Again") }}</a>
                 </div>
               </div>
-              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-              </button>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
             </div>
           </b-col>
         </b-row>
@@ -133,6 +131,7 @@
 
 <script>
 import axios from 'axios'
+import pluralize from 'pluralize'
 import sortBy from 'lodash/sortBy'
 import { getLocalPref, setLocalPref } from '@src/lib/pref'
 import { normalizedPrinter } from '@src/lib/normalizers'
@@ -276,6 +275,7 @@ export default {
   },
 
   methods: {
+    pluralize,
     fetchPrinters() {
       this.loading = true
       return axios
@@ -316,7 +316,7 @@ export default {
         return
       }
 
-      this.$set(this.printers, index, printer)
+      this.printers[index] = printer
     },
     resetGcodesModal() {
       this.selectedGcodeId = null
@@ -408,7 +408,7 @@ export default {
   height: 1.3rem
   width: 1.3rem
 
-::v-deep .dropdown-item .clickable-area
+:deep(.dropdown-item .clickable-area)
   margin: -0.25rem -1.5rem
   padding: 0.25rem 1.5rem
 </style>

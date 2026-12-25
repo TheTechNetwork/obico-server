@@ -60,12 +60,12 @@
                 <div class="lead py-4">{{ $t("{platformDisplayName} has not been linked to your {brandName} account.",{platformDisplayName,brandName:$syndicateText.brandName}) }}</div>
                 <div class="d-flex flex-column align-center justify-content-center">
                   <div>
-                    <a :href="wizardUrl" class="btn btn-primary btn-block mx-auto btn-lg"
+                    <a :href="wizardUrl" class="btn btn-primary w-100 mx-auto btn-lg"
                       >{{ $t("Link {platformDisplayName} Now",{platformDisplayName}) }}</a
                     >
                   </div>
                   <div>
-                    <div class="text-muted mx-auto text-center font-weight-light">
+                    <div class="text-muted mx-auto text-center fw-light">
                       {{$t("It's as easy as 1-2-3.")}}
                     </div>
                   </div>
@@ -96,7 +96,7 @@
             <div>
               <div class="lead text-center mt-3 mb-5">{{ $t("Tunnel Access Authorization") }}</div>
               <h4 class="my-4">
-                <span class="font-weight-bold">{{appDisplayName}}</span>
+                <span class="fw-bold">{{appDisplayName}}</span>
 
                 {{ $t('is requesting to access you {platformDisplayName} Tunnel.',{platformDisplayName}) }}
               </h4>
@@ -147,18 +147,18 @@
                 <p class="lead">
                   <i18next :translation="$t('Tunnel access by {localizedDom} (make sure you trust it)')">
                     <template #localizedDom>
-                      <span class="font-weight-bold">{{appDisplayName}}</span>
+                      <span class="fw-bold">{{appDisplayName}}</span>
                     </template>
                   </i18next>
                 </p>
                 <h5 v-if="printersToShow.length === 0">{{ $t("You have 0 active printers") }}</h5>
-                <h5 v-else-if="printersToShow.length === 1" class="font-weight-bold">
+                <h5 v-else-if="printersToShow.length === 1" class="fw-bold">
                   {{ printersToShow[0].name }}
                 </h5>
                 <select
                   v-else-if="printersToShow.length > 1"
                   v-model="printerToAuthorize"
-                  class="custom-select"
+                  class="form-select"
                 >
                   <option :value="null" selected disabled>{{ $t("Please select a printer") }}</option>
                   <option v-for="printer in printersToShow" :key="printer.id" :value="printer.id">
@@ -176,7 +176,7 @@
                     <span v-else>{{ $t("Authorize") }}</span>
                   </button>
                   <a
-                    class="btn btn-outline-secondary ml-2"
+                    class="btn btn-outline-secondary ms-2"
                     style="flex: 1"
                     href="/user_preferences/authorized_apps"
                     >{{ $t("Manage Apps") }}</a
@@ -186,7 +186,7 @@
             </div>
             <div class="mt-4">
               <p class="text-muted small mb-1">{{ $t("Security notes") }}:</p>
-              <ul class="text-muted small pl-4">
+              <ul class="text-muted small ps-4">
                 <li>
                   {{ $t("The app can only access the tunnel, not your {brandName} account info such as your email address.",{brandName:$syndicateText.brandName}) }}
                 </li>
@@ -253,9 +253,9 @@
             </div>
             <div>
               <div class="my-5 w-100">
-                <a class="btn btn-primary btn-block" :href="loginUrl">{{ $t("SIGN IN ") }}</a>
+                <a class="btn btn-primary w-100" :href="loginUrl">{{ $t("SIGN IN ") }}</a>
                 <div class="text-center pt-3 w-100">
-                  <div class="font-weight-light text-muted">{{ $t("- OR -") }}</div>
+                  <div class="fw-light text-muted">{{ $t("- OR -") }}</div>
                   <a class="btn" :href="signupUrl">{{ $t("SIGN UP") }}</a>
                 </div>
               </div>

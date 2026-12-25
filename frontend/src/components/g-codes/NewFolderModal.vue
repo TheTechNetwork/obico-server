@@ -1,6 +1,7 @@
 <template>
   <b-modal
     id="b-modal-new-folder"
+    ref="modal"
     :title="$t('Enter new folder name')"
     :ok-title="$t('Create')"
     :cancel-title="$t('Cancel')"
@@ -47,6 +48,8 @@ export default {
     },
   },
 
+  emits: ['created'],
+
   data() {
     return {
       newFolderName: '',
@@ -58,7 +61,7 @@ export default {
   methods: {
     show() {
       this.isOpen = true
-      this.$bvModal.show('b-modal-new-folder')
+      this.$refs.modal.show()
     },
     focusInput() {
       this.$refs.input.select()
@@ -92,7 +95,7 @@ export default {
         })
 
         this.$emit('created', newFolder.data.id)
-        this.$bvModal.hide('b-modal-new-folder')
+        this.$refs.modal.hide()
       } catch (e) {
         console.log(e)
         return
