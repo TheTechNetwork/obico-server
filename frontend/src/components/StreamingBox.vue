@@ -88,7 +88,7 @@
       <img
         class="webcamImage"
         :style="webcamStyle"
-        :src="require('@static/img/print-padded.png')"
+        src="@static/img/print-padded.png"
       />
       <img
         v-if="taggedSrc"

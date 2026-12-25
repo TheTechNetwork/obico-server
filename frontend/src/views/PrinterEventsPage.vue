@@ -37,7 +37,7 @@
         <b-row class="justify-content-center">
           <div class="col-sm-12 col-md-10 col-lg-8">
             <div v-if="!loading && printerEvents.length === 0" class="text-center">
-              <img :src="require('@static/img/vacation.gif')" class="w-25 my-4" />
+              <img src="@static/img/vacation.gif" class="w-25 my-4" />
               <h5 class="text-primary">{{ $t("Nothing to look here. Enjoy your vacation!") }}</h5>
             </div>
             <div v-else>

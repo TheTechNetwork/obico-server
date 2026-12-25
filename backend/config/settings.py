@@ -95,7 +95,6 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
     'api',
     'notifications',
-    'webpack_loader',
 ]
 
 if get_bool('SOCIAL_LOGIN', False):
@@ -413,22 +412,11 @@ EMAIL_USE_TLS = get_bool('EMAIL_USE_TLS', False)
 
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL')
 
-# webpack bundle stats
+# Load the frontend from the Vite dev server (`npm run serve`) instead of the build.
+# The name dates from webpack and stays because existing deployments set it.
 
 WEBPACK_LOADER_ENABLED = get_bool('WEBPACK_LOADER_ENABLED', False)
-WEBPACK_STATS_PATH = os.path.join(
-    BASE_DIR, '../frontend/webpack-stats.json')
-WEBPACK_LOADER = {
-    'DEFAULT': {
-        'CACHE': not DEBUG,
-        'BUNDLE_DIR_NAME': 'frontend/',  # must end with slash
-        'STATS_FILE': WEBPACK_STATS_PATH,
-        'POLL_INTERVAL': 0.5,
-        'TIMEOUT': None,
-        'IGNORE': [r'.+\.hot-update.js', r'.+\.map'],
-        'LOADER_CLASS': 'webpack_loader.loader.WebpackLoader',
-    }
-}
+VITE_DEV_SERVER_URL = 'http://localhost:7070'
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/2.1/howto/static-files/

@@ -40,7 +40,7 @@
               <div class="wizard-card-list py-4">
                 <div class="wizard-card-horizontal" @click="targetPlatformClicked('klipper-preinstalled')">
                     <div class="img-wrap">
-                      <img :src="require('@static/img/klipper_logo.jpg')" />
+                      <img src="@static/img/klipper_logo.jpg" />
                     </div>
                     <div class="text-wrap">
                       <h3 class="wizard-default-font">{{ $t("Pre-Installed Klipper Printer") }}</h3>
@@ -49,10 +49,10 @@
                   </div>
                   <div class="wizard-card-horizontal" @click="targetPlatformClicked('klipper-generic')">
                     <div class="img-wrap">
-                      <img :src="require('@static/img/klipper_logo.jpg')" />
+                      <img src="@static/img/klipper_logo.jpg" />
                       <div class="img-tip">
-                        <img :src="require('@static/img/mainsail_logo.png')" />
-                        <img :src="require('@static/img/fluidd_logo.png')" />
+                        <img src="@static/img/mainsail_logo.png" />
+                        <img src="@static/img/fluidd_logo.png" />
                       </div>
                     </div>
                     <div class="text-wrap">
@@ -62,7 +62,7 @@
                   </div>
                   <div class="wizard-card-horizontal" @click="targetPlatformClicked('octoprint')">
                     <div class="img-wrap">
-                      <img :src="require('@static/img/octoprint_logo.png')" />
+                      <img src="@static/img/octoprint_logo.png" />
                     </div>
 
                     <div class="text-wrap">

@@ -23,7 +23,7 @@
         </p>
         <img
           class="mw-100"
-          :src="require('@static/img/notification-guides/slack/slack_setup1.png')"
+          src="@static/img/notification-guides/slack/slack_setup1.png"
         />
         <br /><br />
         <p>{{ $t("2. There is no 2. You are all set. It's this simple. 😀") }}</p>
@@ -64,15 +64,15 @@
         <p>A:</p>
         <img
           class="mw-100 mb-2"
-          :src="require('@static/img/notification-guides/slack/slack_setup2.png')"
+          src="@static/img/notification-guides/slack/slack_setup2.png"
         />
         <img
           class="mw-100 mb-2"
-          :src="require('@static/img/notification-guides/slack/slack_setup3.png')"
+          src="@static/img/notification-guides/slack/slack_setup3.png"
         />
         <img
           class="mw-100 mb-2"
-          :src="require('@static/img/notification-guides/slack/slack_setup4.png')"
+          src="@static/img/notification-guides/slack/slack_setup4.png"
         />
         <br /><br />
         <p>{{ $t("Q: How do I remove the {brandName} Slack App from the entire workspace?",{brandName:$syndicateText.brandName}) }}</p>
