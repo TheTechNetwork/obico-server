@@ -6,7 +6,6 @@ import os
 import json
 from secrets import token_hex
 from django.db import models, IntegrityError
-from jsonfield import JSONField
 from django.utils.translation import gettext_lazy as _
 from django.db.models.signals import post_save
 from django.dispatch import receiver
@@ -15,7 +14,6 @@ from django.conf import settings
 from django.contrib.sites.shortcuts import get_current_site
 from safedelete.models import SafeDeleteModel
 from safedelete.managers import SafeDeleteManager
-from pushbullet import Pushbullet, errors
 from django.utils.html import format_html, mark_safe
 from django.contrib.auth.hashers import make_password
 from django.db.models import F, Q

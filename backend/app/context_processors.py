@@ -2,6 +2,7 @@ import re
 import logging
 from django.utils import translation
 from django.conf import settings
+from django.core.exceptions import ImproperlyConfigured
 
 from lib.syndicate import brand_from_request, brand_settings
 
@@ -34,6 +35,23 @@ def additional_context_export(request):
             'syndicate': syndicate_settings,
             'language': language,
         }
+    }
+
+
+class ExportedSettings(dict):
+    """The settings templates may read. Reading one that is not exported fails loudly."""
+
+    def __missing__(self, key):
+        if hasattr(self, key):
+            # Lets Django templates reach dict attributes such as `items`.
+            raise KeyError(key)
+        raise ImproperlyConfigured(
+            f'"{key}" is not accessible from templates: add it to settings.SETTINGS_EXPORT.')
+
+
+def settings_export(request):
+    return {
+        'settings': ExportedSettings({key: getattr(settings, key) for key in settings.SETTINGS_EXPORT}),
     }
 
 

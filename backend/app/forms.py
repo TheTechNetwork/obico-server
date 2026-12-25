@@ -7,7 +7,6 @@ from django.forms import ModelForm, Form, CharField, ChoiceField, Textarea, Hidd
 from allauth.account.forms import SignupForm, LoginForm, AddEmailForm
 import allauth.account.views
 import phonenumbers
-from pushbullet import Pushbullet, PushbulletError
 
 from .widgets import CustomRadioSelectWidget
 from .models import *

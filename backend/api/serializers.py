@@ -5,7 +5,6 @@ from django.conf import settings
 import re
 from pathlib import PureWindowsPath
 from django.utils.timezone import now
-from pushbullet import Pushbullet, PushbulletError
 import phonenumbers
 import json
 

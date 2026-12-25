@@ -4,8 +4,8 @@ import requests
 from django.conf import settings
 from rest_framework.serializers import ValidationError
 
-from pushbullet import Pushbullet, PushbulletError, PushError  # type: ignore
 from lib import syndicate
+from lib.pushbullet import Pushbullet, PushbulletError
 
 from notifications.plugin import (
     BaseNotificationPlugin,
@@ -24,7 +24,7 @@ class PushBulletNotificationPlugin(BaseNotificationPlugin):
             access_token = data['access_token'].strip()
             if access_token:
                 try:
-                    Pushbullet(access_token)
+                    Pushbullet(access_token).check_token()
                 except PushbulletError:
                     raise ValidationError('Invalid pushbullet access token.')
             return {'access_token': access_token}
@@ -46,7 +46,7 @@ class PushBulletNotificationPlugin(BaseNotificationPlugin):
         pb = Pushbullet(access_token)
         try:
             if not settings.SITE_IS_PUBLIC:
-                pb.upload_file(requests.get(file_url).content, 'Snapshot.jpg')
+                pb.upload_file(requests.get(file_url).content, 'Snapshot.jpg', 'image/jpeg')
         except:
             pass
 
