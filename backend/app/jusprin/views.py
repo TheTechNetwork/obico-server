@@ -73,7 +73,7 @@ class JusPrinPlateAnalysisViewSet(viewsets.ModelViewSet):
             user_id=str(request.user.id),
             session_id=request.data.get('chat_id'),
         ):
-            langfuse.set_current_trace_io(input=request.data.get('messages'))
+            langfuse.update_current_span(input=request.data.get('messages'))
             chat = request.data
             response = analyse_plate_step(chat, openai_client)
 
@@ -108,7 +108,7 @@ class JusPrinChatViewSet(viewsets.ModelViewSet):
             user_id=str(request.user.id),
             session_id=request.data.get('chat_id'),
         ):
-            langfuse.set_current_trace_io(input=request.data.get('messages'))
+            langfuse.update_current_span(input=request.data.get('messages'))
 
             chat = request.data
             response = run_chain_on_chat(chat, openai_client)
