@@ -82,6 +82,7 @@
 
 <script>
 import axios from 'axios'
+import urls from '@config/server-urls'
 import raised1 from '@src/components/first-layer-review/example-images/raisedRipples-2.jpg'
 import raised2 from '@src/components/first-layer-review/example-images/raisedRipples-3.jpg'
 import bubbling1 from '@src/components/first-layer-review/example-images/bubbling-1.jpg'
@@ -163,7 +164,7 @@ export default {
       const labelsString = this.labelsToString(this.labels)
 
       axios
-        .patch(`/ent/api/first_layer_inspection_image/${this.shot.id}/`, {
+        .patch(urls.firstLayerInspectionImage(this.shot.id), {
           labels: labelsString,
         })
         .then((response) => {
