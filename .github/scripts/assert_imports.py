@@ -26,7 +26,7 @@ import tempfile
 # celery all import their way here. Pure Python, so they ship no compiled
 # object of their own and the scan below would miss them. Web-specific, which
 # is why the docstring says which image this script is for.
-ENTRYPOINTS = {"django", "channels", "celery", "daphne"}
+ENTRYPOINTS = {"django", "celery", "daphne"}
 
 # Directories a wheel places beside its package. For .libs and .dist-info the
 # name is simply not a module and attributing anything to it would be wrong.

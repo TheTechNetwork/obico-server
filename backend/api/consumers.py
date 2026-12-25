@@ -5,9 +5,7 @@ import json
 import functools
 from typing import Callable, Optional, Union, Tuple
 
-from channels.generic.websocket import JsonWebsocketConsumer, WebsocketConsumer
 from django.conf import settings
-from asgiref.sync import async_to_sync
 import logging
 from sentry_sdk import capture_exception, capture_message, isolation_scope
 from django.core.exceptions import ObjectDoesNotExist
@@ -22,6 +20,8 @@ from .octoprint_messages import process_printer_status
 from app.models import *
 from lib.tunnelv2 import OctoprintTunnelV2Helper, TunnelAuthenticationError
 from lib.view_helpers import touch_user_last_active
+from lib.websockets.consumer import JsonWebsocketConsumer, WebsocketConsumer
+from lib.websockets.groups import group_add, group_discard, group_send
 from .serializers import *
 from .serializers import PublicPrinterSerializer, PrinterSerializer
 
@@ -132,7 +132,7 @@ class WebConsumer(JsonWebsocketConsumer):
 
         self.accept()
 
-        async_to_sync(self.channel_layer.group_add)(
+        group_add(
             channels.web_group_name(self.printer.id),
             self.channel_name
         )
@@ -153,7 +153,7 @@ class WebConsumer(JsonWebsocketConsumer):
         LOGGER.warn(
             "WebConsumer: Closed websocket with code: {}".format(close_code))
         if self.printer:
-            async_to_sync(self.channel_layer.group_discard)(
+            group_discard(
                 channels.web_group_name(self.printer.id),
                 self.channel_name
             )
@@ -251,7 +251,7 @@ class OctoPrintConsumer(WebsocketConsumer):
 
         self.accept()
 
-        async_to_sync(self.channel_layer.group_add)(
+        group_add(
             channels.octo_group_name(self.printer.id),
             self.channel_name
         )
@@ -270,7 +270,7 @@ class OctoPrintConsumer(WebsocketConsumer):
             'should_watch': self.printer.should_watch(),
         }})
 
-        async_to_sync(self.channel_layer.group_send)(
+        group_send(
             channels.octo_group_name(self.printer.id),
             {
                 'type': 'close.duplicates',
@@ -285,7 +285,7 @@ class OctoPrintConsumer(WebsocketConsumer):
         LOGGER.warn(
             "OctoPrintConsumer: Closed websocket with code: {}".format(close_code))
         if self.printer:
-            async_to_sync(self.channel_layer.group_discard)(
+            group_discard(
                 channels.octo_group_name(self.printer.id),
                 self.channel_name
             )
@@ -388,7 +388,7 @@ class JanusWebConsumer(WebsocketConsumer):
         self.printer = None
         self.printer = self.get_printer()
 
-        async_to_sync(self.channel_layer.group_add)(
+        group_add(
             channels.janus_web_group_name(self.printer.id),
             self.channel_name
         )
@@ -398,7 +398,7 @@ class JanusWebConsumer(WebsocketConsumer):
     def disconnect(self, close_code):
         LOGGER.warn("JanusWebConsumer: Closed with code: {}".format(close_code))
         if self.printer:
-            async_to_sync(self.channel_layer.group_discard)(
+            group_discard(
                 channels.janus_web_group_name(self.printer.id),
                 self.channel_name
             )
@@ -451,7 +451,7 @@ class OctoprintTunnelWebConsumer(WebsocketConsumer):
 
         self.ref = str(time.time())
 
-        async_to_sync(self.channel_layer.group_add)(
+        group_add(
             channels.octoprinttunnel_group_name(self.printer.id),
             self.channel_name,
         )
@@ -474,7 +474,7 @@ class OctoprintTunnelWebConsumer(WebsocketConsumer):
         if not self.printer:
             return
 
-        async_to_sync(self.channel_layer.group_discard)(
+        group_discard(
             channels.octoprinttunnel_group_name(self.printer.id),
             self.channel_name,
         )

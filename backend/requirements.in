@@ -7,13 +7,11 @@ apprise==2.4.0
 asgiref==3.14.0
 cachetools==8.0.5
 celery[redis]==5.7.0
-channels-redis==4.3.0
-channels[daphne]==4.3.2
 colorlog==6.12.0
 crispy-bootstrap4==2026.2
+daphne==4.2.3
 dj-database-url==3.2.0
 django-allauth[socialaccount]==65.23.3
-django-channels-presence @ git+https://github.com/TheSpaghettiDetective/django-channels-presence.git@24c15f229372a16c7e8d6e160de89f4817d96c3f
 django-debug-toolbar==9.0.0
 django-hijack==3.9.0
 django-ipware==9.0.1
@@ -36,6 +34,7 @@ importlib-metadata==10.2.0
 inotify-simple==2.0.1
 instructor==1.18.0
 langfuse==5.3.0
+msgpack==1.2.4
 newrelic==14.5.0
 numpy==2.5.5
 openai==3.76.1
