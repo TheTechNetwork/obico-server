@@ -47,7 +47,7 @@ import moment from 'moment'
 
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import I18NextVue from 'i18next-vue'
+import I18NextVue from '@src/i18n/vue-plugin'
 import {
   faStar,
   faFileCode,

@@ -68,8 +68,8 @@ export default function PrinterComm(printerId, wsUri, callbacks) {
 
   self.onPassThruReceived = function (msg) {
     const refId = msg.ref
-    if (refId && self.passthruQueue.get(refId)) {
-      const callback = self.passthruQueue.get(refId)
+    const callback = self.passthruQueue.get(refId)
+    if (typeof callback === 'function') {
       self.passthruQueue.delete(refId)
       callback(msg.error, msg.ret)
     } else if ('terminal_feed' in msg) {
