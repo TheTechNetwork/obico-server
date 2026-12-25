@@ -59,6 +59,9 @@ services:
       DEBUG: 'True'
       FLASK_APP: 'server.py'
       # ML_API_TOKEN:
+      # The server downloads pictures only from these hosts (comma-separated).
+      # Add yours if pictures are kept elsewhere, such as storage.googleapis.com.
+      ML_API_ALLOWED_HOSTS: '${ML_API_ALLOWED_HOSTS-${INTERNAL_MEDIA_HOST-http://web:3334}}'
     tty: true
     # --timeout because the model is loaded at import, inside worker boot: the
     # 30s default has the arbiter kill the worker and respawn it forever, and

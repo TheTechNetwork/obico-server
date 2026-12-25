@@ -11,11 +11,12 @@ Changes from upstream:
 - Rootless (65534), catatonit as init, runs on a read-only root; model baked in and
   checksum-verified.
 - Constant-time bearer-token check (`ml_api/auth.py`).
-- Optional `ML_API_ALLOWED_HOSTS` (comma-separated `host` or `host:port`): `/p/` refuses
-  image URLs on any other host (`ml_api/server.py`).
+- `ML_API_ALLOWED_HOSTS` (comma-separated `host` or `host:port`) is required: `/p/` downloads
+  images from those hosts only, follows no redirects, and refuses every image when it is
+  not set (`ml_api/image_url.py`). `docker-compose.yml` and the chart set it to the web
+  service. Bambuddy and other standalone users set it to where their snapshots are.
 
-Run it on 127.0.0.1 or a private network with `ML_API_TOKEN` set: `/p/` fetches the URL
-it is given.
+Run it on 127.0.0.1 or a private network with `ML_API_TOKEN` set.
 
 ## Tracking upstream
 

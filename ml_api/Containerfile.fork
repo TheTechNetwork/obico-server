@@ -46,7 +46,7 @@ RUN mkdir -p /model_cache/ml_api/onnx \
     && apt-get purge --assume-yes --auto-remove curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY auth.py deadline.py detect.py server.py wsgi.py /app/
+COPY auth.py deadline.py detect.py image_url.py server.py wsgi.py /app/
 COPY lib /app/lib
 COPY model /app/model
 

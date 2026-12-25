@@ -3,7 +3,6 @@
 import math
 import os
 import time
-from urllib.parse import urlsplit
 
 import requests
 from requests.exceptions import HTTPError
@@ -17,16 +16,24 @@ _gcs_session = None
 _gcs_session_pid = None
 
 
-def get_image(url, **kwargs):
+def raise_unless_ok(response):
+    """Refuse errors, and redirects too: those could lead to a host that is not allowed."""
+    response.raise_for_status()
+    if response.is_redirect:
+        raise HTTPError('The image address redirects', response=response)
+
+
+def get_image(image, **kwargs):
     """Reuse GCS connections, creating the session only after worker fork."""
     global _gcs_session, _gcs_session_pid
-    if urlsplit(url).hostname != 'storage.googleapis.com':
-        return requests.get(url, **kwargs)
+    kwargs.update(auth=image.auth, allow_redirects=False)
+    if image.host != 'storage.googleapis.com':
+        return requests.get(image.url, **kwargs)
     pid = os.getpid()
     if _gcs_session is None or _gcs_session_pid != pid:
         _gcs_session = requests.Session()
         _gcs_session_pid = pid
-    return _gcs_session.get(url, **kwargs)
+    return _gcs_session.get(image.url, **kwargs)
 
 
 def parse_deadline(raw):
@@ -51,7 +58,7 @@ def _retryable(exc):
     return isinstance(exc, HTTPError) and exc.response is not None and exc.response.status_code >= 500
 
 
-def get_with_deadline(url, deadline, timeout):
+def get_with_deadline(image, deadline, timeout):
     """Fetch an image with at most one immediate retry while time remains.
 
     `requests` read timeouts apply to each socket read rather than the whole
@@ -63,8 +70,8 @@ def get_with_deadline(url, deadline, timeout):
             raise DeadlineExpired()
         bounded_timeout = (min(timeout[0], remaining), min(timeout[1], remaining))
         try:
-            response = get_image(url, timeout=bounded_timeout)
-            response.raise_for_status()
+            response = get_image(image, timeout=bounded_timeout)
+            raise_unless_ok(response)
             if expired(deadline):
                 response.close()
                 raise DeadlineExpired()

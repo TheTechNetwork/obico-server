@@ -690,8 +690,7 @@ jobs:
           .github/scripts/assert_inference_healthy.sh "${TAG}" \
             gunicorn --bind 0.0.0.0:3333 --workers 1 --timeout 120 wsgi
 
-      # The one Python test in the repository, and it covers the backoff
-      # decorator in server.py whose pin this change touches. Run inside the
+      # Covers the retries and the allowed image hosts. Run inside the
       # image so it exercises the dependency set that shipped, not a set
       # resolved fresh on the runner.
       - name: Run the ml-api unit tests
@@ -702,7 +701,7 @@ jobs:
           set -euo pipefail
           docker run --rm "${TAG}" sh -c \
             'pip install --quiet --disable-pip-version-check pytest \
-             && python -m pytest --quiet test_server_retry.py test_onnx_provider.py'
+             && python -m pytest --quiet test_image_url.py test_server_retry.py test_onnx_provider.py'
 
       - name: Assert OpenCV is the same major as the other variants
         if: matrix.name == 'ml-api-cpu'

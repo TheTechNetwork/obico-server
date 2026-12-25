@@ -167,6 +167,10 @@ mlApi:
   # http://ml-api:3333) or make sure AI detection is off on every printer —
   # otherwise picture uploads that request detection will error.
   externalHost: ""
+  # -- More hosts (host or host:port) the ml-api may download pictures from. The
+  # bundled web service is always allowed. Add your storage host if pictures are
+  # kept elsewhere, e.g. ["storage.googleapis.com"].
+  allowedHosts: []
   # -- Run the CUDA (GPU) inference image instead of the slim CPU default. When
   # true the ml-api container uses image.mlApi.gpu and requests the accelerator
   # from gpuResources; requires an NVIDIA GPU and device plugin on the node. The

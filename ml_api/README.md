@@ -7,8 +7,10 @@ Obico itself uses this server for every printer it watches. Many other projects 
 ## Run it
 
 ```bash
-docker run -d --name obico-ml-api -p 3333:3333 ghcr.io/thespaghettidetective/obico-ml-api-cpu:release
+docker run -d --name obico-ml-api -p 3333:3333 -e ML_API_ALLOWED_HOSTS=192.168.1.50 ghcr.io/thetechnetwork/obico-ml-api:rolling
 ```
+
+`ML_API_ALLOWED_HOSTS` is the address of your camera, or whatever serves the snapshots. The server refuses pictures from anywhere else.
 
 The model loads in a few seconds. When `curl http://localhost:3333/hc/` prints `ok`, the server is ready.
 
@@ -43,6 +45,7 @@ The server runs one worker and handles one snapshot at a time. Obico checks each
 
 Set these with `docker run -e NAME=value`:
 
+- `ML_API_ALLOWED_HOSTS` (required): the hosts the server may download pictures from, separated by commas, such as `192.168.1.50,camera.lan:8080`. Without a port, any port on that host is allowed. The server does not follow redirects. When this is not set, every picture is refused with `403`.
 - `ML_API_TOKEN`: when set, every request to `/p/` must carry the header `Authorization: Bearer <token>`, or it gets `401`. Use it if the server is reachable by anyone other than you. `/hc/` stays open.
 - `SENTRY_DSN`: send errors to your own [Sentry](https://sentry.io) project.
 
@@ -80,6 +83,7 @@ A picture with nothing wrong in it returns `{"detections": []}`.
 | `200` | The picture was checked. `detections` may be empty. |
 | `400` | The picture could not be downloaded or read, or `X-Deadline` is not a number. `message` says why. |
 | `401` | `ML_API_TOKEN` is set and the request did not carry it. |
+| `403` | The picture's host is not in `ML_API_ALLOWED_HOSTS`. |
 | `422` | The request had no `img` parameter. |
 | `503` | `X-Deadline` passed before the answer was ready. |
 
