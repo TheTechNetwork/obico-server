@@ -46,7 +46,10 @@
     "websocket-driver": "^0.8.3",
     "xml-js": "npm:@unabandoned/xml-js@^2.0.1",
     "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
-    "send": "npm:@unabandoned/send@^2.1.0"
+    "send": "npm:@unabandoned/send@^2.1.0",
+    "debug": "npm:@unabandoned/debug@^5.0.0",
+    "http-errors": "npm:@unabandoned/http-errors@^3.0.0",
+    "mime-types": "npm:@unabandoned/mime-types@^4.0.0"
   },
   "browserslist": {
     "production": [
