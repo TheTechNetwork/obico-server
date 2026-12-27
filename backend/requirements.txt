@@ -118,7 +118,7 @@ django==6.1.4
     #   django-slick-reporting
     #   django-widget-tweaks
     #   djangorestframework
-django-allauth==65.23.3
+django-allauth==65.23.4
     # via -r requirements.in
 django-crispy-forms==2.7
     # via
@@ -391,7 +391,7 @@ pyopenssl==26.5.1
     # via twisted
 pyparsing==3.3.4
     # via httplib2
-pytelegrambotapi==4.38.0
+pytelegrambotapi==4.38.1
     # via -r requirements.in
 python-dateutil==2.9.0.post0
     # via
