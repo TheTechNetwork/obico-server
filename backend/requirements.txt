@@ -16,7 +16,7 @@ amqp==5.4.2
     # via kombu
 annotated-doc==0.0.7
     # via typer
-annotated-types==0.8.0
+annotated-types==0.9.0
     # via pydantic
 anyio==4.16.0
     # via
@@ -412,7 +412,7 @@ redis==8.2.1
     #   -r requirements.in
     #   django-redis
     #   kombu
-regex==2026.12.23
+regex==2026.12.31
     # via instructor
 requests==2.34.2
     # via
@@ -471,7 +471,7 @@ twisted==26.10.0
     #   daphne
 txaio==26.12.1
     # via autobahn
-typer==0.29.5
+typer==0.30.1
     # via instructor
 typing-extensions==4.16.0
     # via
