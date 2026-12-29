@@ -265,7 +265,7 @@ jwcrypto==1.6.4
     # via django-oauth-toolkit
 kombu==5.7.0
     # via celery
-langfuse==5.3.0
+langfuse==5.4.0
     # via -r requirements.in
 lazy-importer==0.1.0
     # via importlib-metadata
