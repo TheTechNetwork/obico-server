@@ -215,7 +215,7 @@ hpack==4.2.0
     # via h2
 httpcore==1.0.9
     # via httpx
-httpcore2==2.18.3
+httpcore2==2.18.4
     # via httpx2
 httplib2==0.32.1
     # via
@@ -227,7 +227,7 @@ httpx==0.28.1
     #   firebase-admin
     #   instructor
     #   langfuse
-httpx2==2.18.3
+httpx2==2.18.4
     # via
     #   -r requirements.in
     #   openai
@@ -288,7 +288,7 @@ multidict==7.3.0
     #   yarl
 newrelic==14.5.0
     # via -r requirements.in
-numpy==2.5.5
+numpy==2.6.0
     # via -r requirements.in
 oauthlib==4.0.1
     # via
