@@ -32,7 +32,7 @@
     "vue": "^3.5.48",
     "vue-draggable-plus": "^0.6.1",
     "vue-router": "^5.7.7",
-    "vue3-carousel": "^0.19.0",
+    "vue3-carousel": "^0.20.0",
     "webrtc-adapter": "^9.0.6"
   },
   "devDependencies": {
@@ -42,7 +42,7 @@
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-vue": "10.14.0",
     "globals": "17.15.1",
-    "i18next-cli": "1.100.0",
+    "i18next-cli": "1.100.1",
     "playwright-core": "1.66.1",
     "prettier": "3.10.3",
     "sass": "1.109.0",
